@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>GAME FIGHT BJJ — Tactical Mat Log & 3D Studio v2.8.2</title>
+  <title>GAME FIGHT BJJ — Tactical Mat Log & 3D Studio v2.9.1</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -431,6 +431,44 @@
       background: #0d0e11 !important;
     }
 
+
+    /* Clean Dark UI Enhancements (v2.9.1) */
+    .cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #12141a;
+      border: 1px solid #222630;
+      border-left-width: 4px;
+      border-radius: 8px;
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .cat-row:active { background: #191d26; }
+    .prompt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #12141a;
+      border: 1px solid #232732;
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .prompt-row:active { background: #1b1f29; }
+    .ach-card {
+      background: #12141a;
+      border: 1px solid #232732;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+
     /* ==================== STUDIO 3D TATAMI VIEWER ==================== */
     .studio3d-box {
       background: #153e3b;
@@ -481,7 +519,7 @@
   <div id="welcome-screen" class="app-shell" style="padding: 24px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 16px;">
       <div id="welcome-logo-slot" style="width: 104px; height: 104px; margin: 0 auto 12px;"></div>
-      <span class="tag tag-red">Game Fight BJJ • v2.8.2</span>
+      <span class="tag tag-red">Game Fight BJJ • v2.9.1</span>
       <h1 id="welcome-heading" class="heading-xl" style="margin-top: 8px;">Game Fight Mat Log</h1>
       <p id="welcome-sub" class="dim" style="margin-top: 4px;">Studio 3D grappling models, roll tracking & Coach Rafa.</p>
     </div>
@@ -614,6 +652,25 @@
           <button type="button" class="btn btn-ghost btn-sm" onclick="switchTab('tools'); setToolSub('teamsync', document.querySelectorAll('#tab-tools .chip')[2]);">🤝 Coach Sync</button>
         </div>
 
+        <!-- Category Breakdown Quick-Launcher -->
+        <div class="panel">
+          <div class="row-between mb-2">
+            <span class="heading-md">Technique Categories</span>
+            <span class="kicker" id="home-total-lib-count">Library</span>
+          </div>
+          <div id="home-cat-breakdown"></div>
+        </div>
+
+        <!-- Achievements & Belt Progression -->
+        <div class="panel">
+          <div class="row-between mb-2">
+            <span class="heading-md">Achievements & Belt Progression</span>
+            <span class="tag tag-amber" id="home-ach-badge">0 / 5 Unlocked</span>
+          </div>
+          <div id="home-belt-next-moves" class="inset mb-2" style="font-size:12px;"></div>
+          <div id="home-achievements-list"></div>
+        </div>
+
         <div class="panel">
           <div class="row-between mb-2">
             <span class="heading-md">Top Moves Hit</span>
@@ -715,6 +772,10 @@
               <div class="heading-lg">Coach Rafa</div>
             </div>
             <button type="button" class="btn btn-sm btn-ghost" onclick="runAiCoach()">Refresh</button>
+          </div>
+          <div class="mb-2">
+            <div class="kicker mb-1" style="color:#93c5fd;">Ask Coach Rafa (Tap a Prompt)</div>
+            <div id="rafa-quick-prompts"></div>
           </div>
           <div id="ai-coach-output"></div>
         </div>
@@ -1170,7 +1231,7 @@
       <path d="M 105 84 L 154 84 L 151 98 L 121 98 L 121 109 L 145 109 L 142 122 L 121 122 L 121 146 L 105 146 Z" fill="#111318"/>
     </svg>`;
 
-    // ==================== POSITION-ACCURATE 3D STUDIO & REAL TEAMMATE VIDEO ENGINE (v2.8.2) ====================
+    // ==================== DEEP-DIVE POSITION-ACCURATE 3D GRAPPLING & DRILL ENGINE (v2.9.1) ====================
     let active3DAnimId = null;
     let viewer3DState = {
       yaw: 0.62,
@@ -1240,7 +1301,7 @@
       return frames[0];
     }
 
-    // Specific Multi-Phase Keyframes for Named Moves
+    // Dedicated Keyframe Sequences for Core Chokes, Armlocks, Sweeps & Passes
     const TECHNIQUE_KEYFRAMES = {
       rev_triangle: {
         defaultCam: { yaw: 0.55, pitch: 0.62 },
@@ -1470,10 +1531,170 @@
       canvasEl.ontouchmove = e => { if (e.touches[0]) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); } };
       canvasEl.ontouchend = onUp;
 
+      const w = canvasEl.clientWidth || 320;
+      const h = 275;
+      const phaseEl = document.getElementById("studio3d-phase-label");
+      const scrubEl = document.getElementById("studio3d-scrubber");
+
+      function computePoseForState(p, mId, mType, pos, isSoloFlag) {
+        const s = Math.sin(p * Math.PI);
+        const pose = {
+          uPos: [0, 0.24, 0], uRot: [0, 0, 0], uTorso: [0, 0, 0],
+          uLSh: [0, 0, 0], uLEl: [0, 0, 0], uRSh: [0, 0, 0], uREl: [0, 0, 0],
+          uLHip: [-1.3, 0, -0.2], uLKnee: [1.3, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.3, 0, 0],
+          tPos: [0, 0.24, 0], tRot: [0, 0, 0], tTorso: [0, 0, 0],
+          tLSh: [0, 0, 0], tLEl: [0, 0, 0], tRSh: [0, 0, 0], tREl: [0, 0, 0],
+          tLHip: [-1.3, 0, -0.2], tLKnee: [1.3, 0, 0], tRHip: [-1.3, 0, 0.2], tRKnee: [1.3, 0, 0],
+          label: p < 0.5 ? "1/2 • Setup & Positioning" : "2/2 • Execution & Finish"
+        };
+
+        const useKF = !isSoloFlag && TECHNIQUE_KEYFRAMES[mId] &&
+          ((mId === "rnc" && pos === "Back Control") ||
+           (mId !== "rnc" && (pos === "Side Control" || pos === "Mount" || pos === "")));
+
+        if (useKF) {
+          return evalKeyframes(TECHNIQUE_KEYFRAMES[mId].frames, p);
+        }
+
+        if (isSoloFlag) {
+          if (mId === "ex1") {
+            pose.label = p < 0.5 ? "1/2 • Bridge Onto Shoulder" : "2/2 • Shoot Hips Back (Shrimp)";
+            pose.tPos = [-0.2 + s * 0.45, 0.2 + s * 0.1, 0];
+            pose.tRot = [0, 0, -Math.PI / 2];
+            pose.tTorso = [0, 0.55 * s, 0];
+            pose.tLHip = [-1.6, 0, 0]; pose.tLKnee = [1.9, 0, 0];
+            pose.tRHip = [-1.6, 0, 0]; pose.tRKnee = [1.9, 0, 0];
+            pose.tLSh = [-0.8, 0, 0.3]; pose.tLEl = [-1.6, 0, 0];
+            pose.tRSh = [-0.8, 0, -0.3]; pose.tREl = [-1.6, 0, 0];
+          } else if (mId === "ex2") {
+            pose.label = p < 0.5 ? "1/2 • Kuzushi Pull & Step" : "2/2 • Hip Pivot & Reap Entry";
+            pose.tPos = [-0.15 + s * 0.25, 0.88 - s * 0.12, 0];
+            pose.tRot = [0, 0.65 * s, 0];
+            pose.tTorso = [0.22 * s, 0, 0];
+            pose.tRHip = [-s * 1.25, 0, 0.2]; pose.tRKnee = [s * 0.7, 0, 0];
+            pose.tRSh = [-1.35, 0.35, 0]; pose.tREl = [-1.1, 0, 0];
+            pose.tLSh = [-1.25, -0.25, 0]; pose.tLEl = [-1.0, 0, 0];
+          } else if (mId === "ex3" || mId === "ex23") {
+            pose.label = p < 0.5 ? "1/2 • Post Hand & Frame Face" : "2/2 • Sweep Hip & Stand Base";
+            pose.tPos = [0, 0.24 + s * 0.65, 0];
+            pose.tTorso = [0.45 * (1 - s), 0, 0];
+            pose.tLHip = [-1.3 + s * 1.1, 0, -0.2]; pose.tLKnee = [1.4 - s * 1.2, 0, 0];
+            pose.tRHip = [-1.2 + s * 1.0, 0, 0.2]; pose.tRKnee = [1.3 - s * 1.1, 0, 0];
+          } else if (mId === "ex4") {
+            pose.label = p < 0.5 ? "1/2 • Tuck Chin & Invert Over Shoulder" : "2/2 • Roll Through to Guard Base";
+            pose.tPos = [0, 0.34 + s * 0.32, 0];
+            pose.tRot = [p * Math.PI * 2, 0, 0];
+            pose.tLHip = [-2.1, 0, 0]; pose.tLKnee = [2.2, 0, 0];
+            pose.tRHip = [-2.1, 0, 0]; pose.tRKnee = [2.2, 0, 0];
+          } else if (mId === "ex10") {
+            const sw = Math.sin(p * Math.PI * 2);
+            pose.label = "90/90 Hip Switches • Smooth Internal/External Rotation";
+            pose.tPos = [0, 0.22, 0];
+            pose.tTorso = [0, sw * 0.45, 0];
+            pose.tLHip = [-1.35, sw * 0.85, -0.35]; pose.tLKnee = [1.57, 0, 0];
+            pose.tRHip = [-1.35, sw * 0.85, 0.35]; pose.tRKnee = [1.57, 0, 0];
+          } else if (mId === "ex11" || mId === "ex17") {
+            pose.label = p < 0.5 ? "1/2 • Pin Knee & Reach Across" : "2/2 • Open Thoracic Chest Rotation";
+            pose.tPos = [0, 0.22, 0];
+            pose.tRot = [0, 0, Math.PI / 2];
+            pose.tTorso = [0, -0.3 + s * 1.3, 0];
+            pose.tLSh = [0, 0, -1.4 - s * 1.2];
+            pose.tLHip = [-1.5, 0, 0]; pose.tLKnee = [1.57, 0, 0];
+          } else {
+            pose.label = p < 0.5 ? "1/2 • Stance & Tension Setup" : "2/2 • Controlled Rep & Reset";
+            pose.tPos = [-0.2 + s * 0.32, 0.88 - s * 0.24, 0];
+            pose.tTorso = [0.22 * s, 0, 0];
+            pose.tLHip = [-s * 1.05, 0, -0.15]; pose.tLKnee = [s * 1.25, 0, 0];
+            pose.tRHip = [s * 0.45, 0, 0.15]; pose.tRKnee = [s * 0.75, 0, 0];
+            pose.tLSh = [-1.15, 0.2, 0]; pose.tRSh = [-1.15, -0.2, 0];
+          }
+          return pose;
+        }
+
+        if (pos === "Side Control") {
+          pose.label = p < 0.5 ? "1/2 • Side Control Chest & Hip Pin" : `2/2 • ${mType.toUpperCase()} Mechanic From Side`;
+          pose.uPos = [0.08, 0.17, 0.06];
+          pose.uRot = [0, 0, 1.57];
+          pose.uLSh = [0.1, 0, 1.25]; pose.uLEl = [-0.6, 0, 0];
+          pose.uRSh = [-0.2, 0, -1.35]; pose.uREl = [-0.8, 0, 0];
+          pose.uLHip = [-0.25, 0, -0.15]; pose.uLKnee = [0.35, 0, 0];
+          pose.uRHip = [-0.3, 0, 0.15]; pose.uRKnee = [0.4, 0, 0];
+
+          pose.tPos = [-0.12 + s * 0.06, 0.34 - s * 0.05, -0.36 + s * 0.04];
+          pose.tRot = [0.38, 0, 0];
+          pose.tTorso = [0.55 + s * 0.2, -0.15, 0];
+          pose.tLHip = [-0.25, 0, -0.25]; pose.tLKnee = [1.65, 0, 0];
+          pose.tRHip = [-0.25, 0, 0.25]; pose.tRKnee = [1.65, 0, 0];
+          pose.tLSh = [-1.2 - s * 0.25, 0.3, 0.25]; pose.tLEl = [-1.25 - s * 0.35, 0, 0];
+          pose.tRSh = [-1.25 - s * 0.2, -0.3, -0.25]; pose.tREl = [-1.2 - s * 0.35, 0, 0];
+        } else if (pos === "Mount") {
+          pose.label = p < 0.5 ? "1/2 • Mount Hip & Chest Control" : `2/2 • ${mType.toUpperCase()} Execution From Mount`;
+          pose.uPos = [0.15, 0.17, 0];
+          pose.uRot = [0, 0, 1.57];
+          pose.uLHip = [-0.25, 0, -0.15]; pose.uLKnee = [0.35, 0, 0];
+          pose.uRHip = [-0.25, 0, 0.15]; pose.uRKnee = [0.35, 0, 0];
+
+          pose.tPos = [0.08, 0.41, 0];
+          pose.tRot = [0, 1.57, 0];
+          pose.tTorso = [0.58 + s * 0.18, 0, 0];
+          pose.tLHip = [-0.45, 0, -0.58]; pose.tLKnee = [1.65, 0, 0];
+          pose.tRHip = [-0.45, 0, 0.58]; pose.tRKnee = [1.65, 0, 0];
+          pose.tLSh = [-1.25 - s * 0.2, 0.25, 0.2]; pose.tLEl = [-1.3, 0, 0];
+          pose.tRSh = [-1.25 - s * 0.2, -0.25, -0.2]; pose.tREl = [-1.3, 0, 0];
+        } else if (pos === "Turtle") {
+          pose.label = p < 0.5 ? "1/2 • Turtle Base & Breakdown" : `2/2 • ${mType.toUpperCase()} Entry From Turtle`;
+          pose.uPos = [0.18, 0.34, 0.08];
+          pose.uRot = [0, -1.57, 0];
+          pose.uTorso = [1.25, 0, 0];
+          pose.uLHip = [-1.57, 0, -0.2]; pose.uLKnee = [1.65, 0, 0];
+          pose.uRHip = [-1.57, 0, 0.2]; pose.uRKnee = [1.65, 0, 0];
+          pose.uLSh = [-1.2, 0, 0.15]; pose.uRSh = [-1.2, 0, -0.15];
+
+          pose.tPos = [-0.22 + s * 0.08, 0.35, -0.25];
+          pose.tRot = [0.35, 0.4, 0];
+          pose.tTorso = [0.65 + s * 0.15, 0, 0];
+          pose.tLHip = [-0.3, 0, -0.25]; pose.tLKnee = [1.65, 0, 0];
+          pose.tRHip = [-0.3, 0, 0.25]; pose.tRKnee = [1.65, 0, 0];
+          pose.tLSh = [-1.35, 0.3, 0.25]; pose.tLEl = [-1.45 - s * 0.25, 0, 0];
+          pose.tRSh = [-1.35, -0.3, -0.25]; pose.tREl = [-1.45 - s * 0.25, 0, 0];
+        } else if (pos === "Back Control") {
+          pose.label = p < 0.5 ? "1/2 • Back Control Hooks & Seatbelt" : `2/2 • ${mType.toUpperCase()} Finish From Back`;
+          pose.uPos = [0, 0.22, 0.22];
+          pose.tPos = [0, 0.24, -0.22];
+          pose.tLHip = [-1.4, -0.35, -0.3]; pose.tRHip = [-1.4, 0.35, 0.3];
+          pose.tRSh = [-1.25, 0.4, -0.3]; pose.tREl = [-1.75 - s * 0.35, 0, 0];
+          pose.tLSh = [-1.4, -0.3, 0.4]; pose.tLEl = [-1.55 - s * 0.25, 0, 0];
+        } else if (pos === "Standing / Judo") {
+          pose.label = p < 0.5 ? "1/2 • Standing Grip-Fight & Kuzushi" : `2/2 • ${mType.toUpperCase()} Throw / Takedown`;
+          pose.tPos = [-0.42 + s * 0.24, 0.92 - s * 0.18, 0];
+          pose.tRot = [0, 1.57, 0];
+          pose.tTorso = [0.25 + s * 0.2, 0, 0];
+          pose.tRSh = [-1.2, 0, 0]; pose.tLSh = [-1.2, 0, 0];
+          pose.uPos = [0.28 + s * 0.12, 0.92 - s * 0.38, 0];
+          pose.uRot = [0, -1.57, -s * 1.15];
+        } else {
+          pose.label = p < 0.5 ? `1/2 • ${pos || 'Guard'} Off-Balance & Angle` : `2/2 • ${mType.toUpperCase()} Execution From Guard`;
+          pose.tPos = [-0.35, 0.2, 0];
+          pose.tRot = [0, 0, -Math.PI / 2.25];
+          pose.tLHip = [-1.55 - s * 0.25, -0.25, -0.15]; pose.tLKnee = [1.55, 0, 0];
+          pose.tRHip = [-1.35 - s * 0.25, 0.25, 0.15]; pose.tRKnee = [1.45, 0, 0];
+          pose.uPos = [0.28, 0.35, 0];
+          pose.uRot = [0, -1.57, 0];
+          pose.uLHip = [-0.3, 0, 0]; pose.uLKnee = [1.6, 0, 0];
+          pose.uRHip = [-0.3, 0, 0]; pose.uRKnee = [1.6, 0, 0];
+          pose.uTorso = [0.65, 0, 0];
+          if (mId === "kimura") {
+            pose.uRSh = [-0.3 - s * 0.85, 0, -1.4];
+            pose.uREl = [1.57, 0, 0];
+          }
+          pose.tLSh = [-1.25, 0.2, 0.15]; pose.tLEl = [-1.2, 0, 0];
+          pose.tRSh = [-1.25, -0.2, -0.15]; pose.tREl = [-1.2, 0, 0];
+        }
+        return pose;
+      }
+
       if (window.THREE) {
         try {
-          const w = canvasEl.clientWidth || 320;
-          const h = 275;
           const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: false });
           renderer.setSize(w, h, false);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1636,9 +1857,6 @@
           scene.add(tori.root);
           if (!viewer3DState.isSolo) scene.add(uke.root);
 
-          const phaseEl = document.getElementById("studio3d-phase-label");
-          const scrubEl = document.getElementById("studio3d-scrubber");
-
           function applyPose(g, posArr, rotArr, torsoArr, lSh, lEl, rSh, rEl, lHip, lKnee, rHip, rKnee) {
             g.root.position.set(...posArr);
             g.root.rotation.set(...rotArr);
@@ -1657,147 +1875,17 @@
               if (scrubEl) scrubEl.value = Math.round(viewer3DState.progress * 100);
             }
 
-            const p = viewer3DState.progress;
-            const mId = viewer3DState.moveId;
-            const mType = viewer3DState.type;
-            const pos = viewer3DState.position;
+            const kf = computePoseForState(
+              viewer3DState.progress,
+              viewer3DState.moveId,
+              viewer3DState.type,
+              viewer3DState.position,
+              viewer3DState.isSolo
+            );
 
-            // Use exact keyframe suite when move matches its primary position
-            const useKeyframeSuite = !viewer3DState.isSolo && TECHNIQUE_KEYFRAMES[mId] &&
-              ((mId === "rnc" && pos === "Back Control") ||
-               (mId !== "rnc" && (pos === "Side Control" || pos === "Mount" || pos === "")));
-
-            if (useKeyframeSuite) {
-              const kf = evalKeyframes(TECHNIQUE_KEYFRAMES[mId].frames, p);
-              applyPose(uke, kf.uPos, kf.uRot, kf.uTorso, kf.uLSh, kf.uLEl, kf.uRSh, kf.uREl, kf.uLHip, kf.uLKnee, kf.uRHip, kf.uRKnee);
-              applyPose(tori, kf.tPos, kf.tRot, kf.tTorso, kf.tLSh, kf.tLEl, kf.tRSh, kf.tREl, kf.tLHip, kf.tLKnee, kf.tRHip, kf.tRKnee);
-              if (phaseEl && kf.label) phaseEl.textContent = kf.label;
-            } else {
-              const s = Math.sin(p * Math.PI);
-              [tori, uke].forEach(g => {
-                g.root.position.set(0, 0.24, 0);
-                g.root.rotation.set(0, 0, 0);
-                g.torso.rotation.set(0, 0, 0);
-                g.lShoulder.rotation.set(0, 0, 0); g.lElbow.rotation.set(0, 0, 0);
-                g.rShoulder.rotation.set(0, 0, 0); g.rElbow.rotation.set(0, 0, 0);
-                g.lHip.rotation.set(-1.3, 0, -0.2); g.lKnee.rotation.set(1.3, 0, 0);
-                g.rHip.rotation.set(-1.3, 0, 0.2); g.rKnee.rotation.set(1.3, 0, 0);
-              });
-
-              if (viewer3DState.isSolo) {
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? "1/2 • Solo Drill Setup & Load" : "2/2 • Drive & Extension";
-                if (mId === "ex1") {
-                  tori.root.position.set(-0.2 + s * 0.45, 0.2 + s * 0.1, 0);
-                  tori.root.rotation.set(0, 0, -Math.PI / 2);
-                  tori.torso.rotation.y = 0.55 * s;
-                  tori.lHip.rotation.set(-1.6, 0, 0); tori.lKnee.rotation.set(1.9, 0, 0);
-                  tori.rHip.rotation.set(-1.6, 0, 0); tori.rKnee.rotation.set(1.9, 0, 0);
-                } else if (mId === "ex3" || mId === "ex23") {
-                  tori.root.position.set(0, 0.24 + s * 0.65, 0);
-                  tori.torso.rotation.x = 0.45 * (1 - s);
-                  tori.lHip.rotation.set(-1.3 + s * 1.1, 0, -0.2); tori.lKnee.rotation.set(1.4 - s * 1.2, 0, 0);
-                  tori.rHip.rotation.set(-1.2 + s * 1.0, 0, 0.2); tori.rKnee.rotation.set(1.3 - s * 1.1, 0, 0);
-                } else if (mId === "ex4") {
-                  tori.root.position.set(0, 0.34 + s * 0.32, 0);
-                  tori.root.rotation.x = p * Math.PI * 2;
-                  tori.lHip.rotation.set(-2.1, 0, 0); tori.lKnee.rotation.set(2.2, 0, 0);
-                  tori.rHip.rotation.set(-2.1, 0, 0); tori.rKnee.rotation.set(2.2, 0, 0);
-                } else if (mId === "ex10") {
-                  const sw = Math.sin(p * Math.PI * 2);
-                  tori.root.position.set(0, 0.22, 0);
-                  tori.torso.rotation.y = sw * 0.45;
-                  tori.lHip.rotation.set(-1.35, sw * 0.85, -0.35); tori.lKnee.rotation.set(1.57, 0, 0);
-                  tori.rHip.rotation.set(-1.35, sw * 0.85, 0.35); tori.rKnee.rotation.set(1.57, 0, 0);
-                } else {
-                  tori.root.position.set(-0.2 + s * 0.35, 0.92 - s * 0.28, 0);
-                  tori.lHip.rotation.set(-s * 1.1, 0, -0.15); tori.lKnee.rotation.set(s * 1.3, 0, 0);
-                  tori.rHip.rotation.set(s * 0.5, 0, 0.15); tori.rKnee.rotation.set(s * 0.8, 0, 0);
-                }
-              } else if (pos === "Side Control") {
-                // True Side Control Geometry: Uke supine on mat, Tori perpendicular chest-to-chest on knees/hips
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? "1/2 • Side Control Chest-to-Chest Pin" : "2/2 • Isolate & Finish From Side Control";
-                uke.root.position.set(0.08, 0.17, 0.06);
-                uke.root.rotation.set(0, 0, 1.57);
-                uke.lShoulder.rotation.set(0.1, 0, 1.25); uke.lElbow.rotation.set(-0.6, 0, 0);
-                uke.rShoulder.rotation.set(-0.2, 0, -1.35); uke.rElbow.rotation.set(-0.8, 0, 0);
-                uke.lHip.rotation.set(-0.25, 0, -0.15); uke.lKnee.rotation.set(0.35, 0, 0);
-                uke.rHip.rotation.set(-0.3, 0, 0.15); uke.rKnee.rotation.set(0.4, 0, 0);
-
-                tori.root.position.set(-0.12 + s * 0.06, 0.34 - s * 0.05, -0.36 + s * 0.04);
-                tori.root.rotation.set(0.38, 0, 0);
-                tori.torso.rotation.set(0.55 + s * 0.18, -0.15, 0);
-                tori.lHip.rotation.set(-0.25, 0, -0.25); tori.lKnee.rotation.set(1.65, 0, 0);
-                tori.rHip.rotation.set(-0.25, 0, 0.25); tori.rKnee.rotation.set(1.65, 0, 0);
-                tori.lShoulder.rotation.set(-1.2 - s * 0.25, 0.3, 0.25); tori.lElbow.rotation.set(-1.25 - s * 0.35, 0, 0);
-                tori.rShoulder.rotation.set(-1.25 - s * 0.2, -0.3, -0.25); tori.rElbow.rotation.set(-1.2 - s * 0.35, 0, 0);
-              } else if (pos === "Mount") {
-                // True Mount Geometry: Uke supine on mat, Tori mounted over Uke's torso
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? "1/2 • High Mount Hip & Shoulder Control" : "2/2 • Submission / Escape Execution";
-                uke.root.position.set(0.15, 0.17, 0);
-                uke.root.rotation.set(0, 0, 1.57);
-                uke.lHip.rotation.set(-0.25, 0, -0.15); uke.lKnee.rotation.set(0.35, 0, 0);
-                uke.rHip.rotation.set(-0.25, 0, 0.15); uke.rKnee.rotation.set(0.35, 0, 0);
-
-                tori.root.position.set(0.08, 0.41, 0);
-                tori.root.rotation.set(0, 1.57, 0);
-                tori.torso.rotation.set(0.58 + s * 0.18, 0, 0);
-                tori.lHip.rotation.set(-0.45, 0, -0.58); tori.lKnee.rotation.set(1.65, 0, 0);
-                tori.rHip.rotation.set(-0.45, 0, 0.58); tori.rKnee.rotation.set(1.65, 0, 0);
-                tori.lShoulder.rotation.set(-1.25 - s * 0.2, 0.25, 0.2); tori.lElbow.rotation.set(-1.3, 0, 0);
-                tori.rShoulder.rotation.set(-1.25 - s * 0.2, -0.25, -0.2); tori.rElbow.rotation.set(-1.3, 0, 0);
-              } else if (pos === "Turtle") {
-                // True Turtle Geometry: Uke on hands and knees, Tori attacking from side/front headlock
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? "1/2 • Turtle Breakdown & Front Headlock" : "2/2 • Thread Choke / Hook Entry";
-                uke.root.position.set(0.18, 0.34, 0.08);
-                uke.root.rotation.set(0, -1.57, 0);
-                uke.torso.rotation.set(1.25, 0, 0);
-                uke.lHip.rotation.set(-1.57, 0, -0.2); uke.lKnee.rotation.set(1.65, 0, 0);
-                uke.rHip.rotation.set(-1.57, 0, 0.2); uke.rKnee.rotation.set(1.65, 0, 0);
-                uke.lShoulder.rotation.set(-1.2, 0, 0.15); uke.rShoulder.rotation.set(-1.2, 0, -0.15);
-
-                tori.root.position.set(-0.22 + s * 0.08, 0.35, -0.25);
-                tori.root.rotation.set(0.35, 0.4, 0);
-                tori.torso.rotation.set(0.65 + s * 0.15, 0, 0);
-                tori.lHip.rotation.set(-0.3, 0, -0.25); tori.lKnee.rotation.set(1.65, 0, 0);
-                tori.rHip.rotation.set(-0.3, 0, 0.25); tori.rKnee.rotation.set(1.65, 0, 0);
-                tori.lShoulder.rotation.set(-1.35, 0.3, 0.25); tori.lElbow.rotation.set(-1.45 - s * 0.25, 0, 0);
-                tori.rShoulder.rotation.set(-1.35, -0.3, -0.25); tori.rElbow.rotation.set(-1.45 - s * 0.25, 0, 0);
-              } else if (pos === "Back Control") {
-                // True Back Control Geometry: Tori behind Uke with hooks & seatbelt
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? "1/2 • Back Control Hooks & Seatbelt" : "2/2 • Choke / Trap Finish";
-                uke.root.position.set(0, 0.22, 0.22);
-                tori.root.position.set(0, 0.24, -0.22);
-                tori.lHip.rotation.set(-1.4, -0.35, -0.3); tori.rHip.rotation.set(-1.4, 0.35, 0.3);
-                tori.rShoulder.rotation.set(-1.25, 0.4, -0.3); tori.rElbow.rotation.set(-1.75 - s * 0.35, 0, 0);
-                tori.lShoulder.rotation.set(-1.4, -0.3, 0.4); tori.lElbow.rotation.set(-1.55 - s * 0.25, 0, 0);
-              } else if (pos === "Standing / Judo") {
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? "1/2 • Standing Grip-Fight & Kuzushi" : "2/2 • Entry & Throw / Takedown";
-                tori.root.position.set(-0.42 + s * 0.24, 0.92 - s * 0.18, 0);
-                tori.root.rotation.set(0, 1.57, 0);
-                tori.torso.rotation.x = 0.25 + s * 0.2;
-                tori.rShoulder.rotation.set(-1.2, 0, 0); tori.lShoulder.rotation.set(-1.2, 0, 0);
-                uke.root.position.set(0.28 + s * 0.12, 0.92 - s * 0.38, 0);
-                uke.root.rotation.set(0, -1.57, -s * 1.15);
-              } else {
-                // Guard Positions (Closed Guard, Half Guard, Z-Guard, Butterfly, Spider, DLR, X-Guard, Rubber, K-Guard, Leg Entanglements)
-                if (phaseEl) phaseEl.textContent = p < 0.5 ? `1/2 • ${pos || 'Guard'} Frames & Hip Angle` : `2/2 • Submission / Sweep Execution`;
-                tori.root.position.set(-0.35, 0.2, 0);
-                tori.root.rotation.set(0, 0, -Math.PI / 2.25);
-                tori.lHip.rotation.set(-1.55 - s * 0.25, -0.25, -0.15); tori.lKnee.rotation.set(1.55, 0, 0);
-                tori.rHip.rotation.set(-1.35 - s * 0.25, 0.25, 0.15); tori.rKnee.rotation.set(1.45, 0, 0);
-                uke.root.position.set(0.28, 0.35, 0);
-                uke.root.rotation.set(0, -1.57, 0);
-                uke.lHip.rotation.set(-0.3, 0, 0); uke.lKnee.rotation.set(1.6, 0, 0);
-                uke.rHip.rotation.set(-0.3, 0, 0); uke.rKnee.rotation.set(1.6, 0, 0);
-                uke.torso.rotation.x = 0.65;
-                if (mId === "kimura") {
-                  uke.rShoulder.rotation.set(-0.3 - s * 0.85, 0, -1.4);
-                  uke.rElbow.rotation.set(1.57, 0, 0);
-                }
-                tori.lShoulder.rotation.set(-1.25, 0.2, 0.15); tori.lElbow.rotation.set(-1.2, 0, 0);
-                tori.rShoulder.rotation.set(-1.25, -0.2, -0.15); tori.rElbow.rotation.set(-1.2, 0, 0);
-              }
-            }
+            applyPose(uke, kf.uPos, kf.uRot, kf.uTorso, kf.uLSh, kf.uLEl, kf.uRSh, kf.uREl, kf.uLHip, kf.uLKnee, kf.uRHip, kf.uRKnee);
+            applyPose(tori, kf.tPos, kf.tRot, kf.tTorso, kf.tLSh, kf.tLEl, kf.tRSh, kf.tREl, kf.tLHip, kf.tLKnee, kf.tRHip, kf.tRKnee);
+            if (phaseEl && kf.label) phaseEl.textContent = kf.label;
 
             const dist = 2.65;
             camera.position.x = Math.sin(viewer3DState.yaw) * Math.cos(viewer3DState.pitch) * dist;
@@ -1812,21 +1900,23 @@
         } catch (err) {}
       }
 
-      // Offline Software 3D Perspective Fallback (Respects Side Control, Mount, Turtle, Guard & Back Control)
+      // Full-Pose 2.5D Studio Mannequin Renderer (Matches Every Position & Drill Without Seatbelt Fallbacks)
       const ctx = canvasEl.getContext("2d");
-      canvasEl.width = canvasEl.clientWidth || 320;
-      canvasEl.height = 275;
+      canvasEl.width = w;
+      canvasEl.height = h;
+
       function project3D(x, y, z) {
         const cy = Math.cos(viewer3DState.yaw), sy = Math.sin(viewer3DState.yaw);
         const cp = Math.cos(viewer3DState.pitch), sp = Math.sin(viewer3DState.pitch);
         const x1 = x * cy - z * sy;
         const z1 = x * sy + z * cy;
         const y2 = (y - 0.5) * cp - z1 * sp;
-        const z2 = (y - 0.5) * sp + z1 * cp + 3.1;
-        const scale = 265 / Math.max(0.5, z2);
+        const z2 = (y - 0.5) * sp + z1 * cp + 3.0;
+        const scale = 270 / Math.max(0.5, z2);
         return { sx: canvasEl.width / 2 + x1 * scale, sy: canvasEl.height / 2 - y2 * scale, r: scale };
       }
-      function drawCapsule3D(p1, p2, rad, color) {
+
+      function drawLimb25D(p1, p2, rad, color) {
         const a = project3D(p1[0], p1[1], p1[2]);
         const b = project3D(p2[0], p2[1], p2[2]);
         ctx.strokeStyle = color;
@@ -1837,13 +1927,64 @@
         ctx.lineTo(b.sx, b.sy);
         ctx.stroke();
       }
+
+      function drawMannequin25D(kf, isTori) {
+        const bodyCol = isTori ? "#e5e7eb" : "#23262e";
+        const hipPt = isTori ? kf.tPos : kf.uPos;
+        const torsoRot = isTori ? kf.tTorso : kf.uTorso;
+        const lHipA = isTori ? kf.tLHip : kf.uLHip;
+        const lKneeA = isTori ? kf.tLKnee : kf.uLKnee;
+        const rHipA = isTori ? kf.tRHip : kf.uRHip;
+        const rKneeA = isTori ? kf.tRKnee : kf.uRKnee;
+
+        const shoulderPt = [
+          hipPt[0] + Math.sin(torsoRot[1]) * 0.45,
+          hipPt[1] + Math.cos(torsoRot[0]) * 0.46,
+          hipPt[2] + Math.sin(torsoRot[0]) * 0.45
+        ];
+        const headPt = [shoulderPt[0], shoulderPt[1] + 0.22, shoulderPt[2]];
+
+        const lKneePt = [hipPt[0] - 0.14 + Math.sin(lHipA[1]) * 0.35, hipPt[1] - Math.cos(lHipA[0]) * 0.38, hipPt[2] + Math.sin(lHipA[0]) * 0.38];
+        const lFootPt = [lKneePt[0], lKneePt[1] - Math.cos(lKneeA[0]) * 0.34, lKneePt[2] + Math.sin(lKneeA[0]) * 0.34];
+
+        const rKneePt = [hipPt[0] + 0.14 + Math.sin(rHipA[1]) * 0.35, hipPt[1] - Math.cos(rHipA[0]) * 0.38, hipPt[2] + Math.sin(rHipA[0]) * 0.38];
+        const rFootPt = [rKneePt[0], rKneePt[1] - Math.cos(rKneeA[0]) * 0.34, rKneePt[2] + Math.sin(rKneeA[0]) * 0.34];
+
+        drawLimb25D(hipPt, lKneePt, 0.09, bodyCol);
+        drawLimb25D(lKneePt, lFootPt, 0.068, bodyCol);
+        drawLimb25D(hipPt, rKneePt, 0.09, bodyCol);
+        drawLimb25D(rKneePt, rFootPt, 0.068, bodyCol);
+        drawLimb25D(hipPt, shoulderPt, 0.145, bodyCol);
+
+        const lHandPt = [shoulderPt[0] - 0.28, shoulderPt[1] - 0.18 + Math.sin(viewer3DState.progress * Math.PI) * 0.14, shoulderPt[2] + 0.18];
+        const rHandPt = [shoulderPt[0] + 0.28, shoulderPt[1] - 0.18 - Math.sin(viewer3DState.progress * Math.PI) * 0.14, shoulderPt[2] + 0.18];
+        drawLimb25D(shoulderPt, lHandPt, 0.06, bodyCol);
+        drawLimb25D(shoulderPt, rHandPt, 0.06, bodyCol);
+
+        const hp = project3D(headPt[0], headPt[1], headPt[2]);
+        ctx.fillStyle = bodyCol;
+        ctx.beginPath();
+        ctx.arc(hp.sx, hp.sy, 0.135 * hp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       function loopSoftware3D() {
         active3DAnimId = requestAnimationFrame(loopSoftware3D);
         if (viewer3DState.playing) {
-          viewer3DState.progress += 0.005;
+          viewer3DState.progress += 0.0045;
           if (viewer3DState.progress > 1) viewer3DState.progress = 0;
+          if (scrubEl) scrubEl.value = Math.round(viewer3DState.progress * 100);
         }
-        const s = Math.sin(viewer3DState.progress * Math.PI);
+
+        const kf = computePoseForState(
+          viewer3DState.progress,
+          viewer3DState.moveId,
+          viewer3DState.type,
+          viewer3DState.position,
+          viewer3DState.isSolo
+        );
+        if (phaseEl && kf.label) phaseEl.textContent = kf.label;
+
         ctx.fillStyle = "#267871";
         ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
 
@@ -1856,15 +1997,8 @@
           ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
         }
 
-        // Supine Charcoal Uke + Perpendicular Light Grey Tori
-        drawCapsule3D([-0.25, 0.22, 0.1], [0.35, 0.22, 0.1], 0.15, "#23262e");
-        const uHead = project3D(0.5, 0.25, 0.1);
-        ctx.fillStyle = "#23262e"; ctx.beginPath(); ctx.arc(uHead.sx, uHead.sy, 0.14 * uHead.r, 0, Math.PI * 2); ctx.fill();
-
-        drawCapsule3D([-0.15, 0.26, -0.35], [-0.15, 0.75, -0.32], 0.14, "#e5e7eb");
-        drawCapsule3D([0.2, 0.25, 0.1], [-0.08, 0.24 + s * 0.18, -0.24], 0.06, "#374151");
-        const tHead = project3D(-0.15, 0.96, -0.3);
-        ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.arc(tHead.sx, tHead.sy, 0.14 * tHead.r, 0, Math.PI * 2); ctx.fill();
+        if (!viewer3DState.isSolo) drawMannequin25D(kf, false);
+        drawMannequin25D(kf, true);
       }
       loopSoftware3D();
     }
@@ -2505,7 +2639,7 @@
         cues: ["Use body weight and hip drop—not just arm pull", "Cover back of neck immediately when hands touch mat"],
         mistakes: ["Pulling straight down while standing square in front"]
       },
-      // --- EXPANDED SUBMISSIONS (v2.8.2) ---
+      // --- EXPANDED SUBMISSIONS (v2.9.1) ---
       { id: "crucifix", name: "Crucifix Choke & Armbar", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Turtle", "Back Control"],
         entries: {
@@ -2573,7 +2707,7 @@
         mistakes: ["Attempting Twister in IBJJF tournaments (strictly illegal)"]
       },
 
-      // --- EXPANDED SWEEPS & ESCAPES (v2.8.2) ---
+      // --- EXPANDED SWEEPS & ESCAPES (v2.9.1) ---
       { id: "lumberjack_sweep", name: "Lumberjack / Tripod & Sickle Sweep", cat: "Sweep", rule: "Both", diagram: "sweep",
         positions: ["Closed Guard", "De La Riva / RDLR", "Butterfly Guard"],
         entries: {
@@ -2660,7 +2794,7 @@
         mistakes: ["Pulling backward instead of driving your shoulder forward into Uke"]
       },
 
-      // --- EXPANDED GUARD PASSES (v2.8.2) ---
+      // --- EXPANDED GUARD PASSES (v2.9.1) ---
       { id: "longstep_pass", name: "Long-Step & Backstep Pass", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["De La Riva / RDLR", "Half Guard", "Deep Half / Z-Guard"],
         entries: {
@@ -3203,11 +3337,30 @@
 
       const subByCounts = {};
       const passedByCounts = {};
+      let manualSweepsCount = 0;
+      let manualTakedownsCount = 0;
+      const noteThemes = { guard: 0, pins: 0, frames: 0, finishing: 0, cardio: 0 };
+      const allNoteSnippets = [];
+
       state.diary.forEach(e => {
         const sb = (e.subBy || e.caughtPos || "").trim();
         const pb = (e.passedBy || "").trim();
         if (sb) subByCounts[sb] = (subByCounts[sb] || 0) + 1;
         if (pb) passedByCounts[pb] = (passedByCounts[pb] || 0) + 1;
+
+        const swLabel = (e.sweepName || "").toLowerCase();
+        if (e.sweepId === "unnamed_sweep" || swLabel.includes("unnamed sweep")) manualSweepsCount++;
+        if (e.sweepId === "unnamed_takedown" || swLabel.includes("unnamed takedown")) manualTakedownsCount++;
+
+        const txt = (e.notes || "").toLowerCase();
+        if (txt) {
+          allNoteSnippets.push(e.notes);
+          if (txt.includes("sweep") || txt.includes("swept") || txt.includes("guard") || txt.includes("half") || txt.includes("butterfly") || txt.includes("open")) noteThemes.guard++;
+          if (txt.includes("side control") || txt.includes("mount") || txt.includes("back") || txt.includes("turtle") || txt.includes("pin") || txt.includes("escape")) noteThemes.pins++;
+          if (txt.includes("frame") || txt.includes("posture") || txt.includes("shrimp") || txt.includes("hip escape") || txt.includes("base")) noteThemes.frames++;
+          if (txt.includes("choke") || txt.includes("arm") || txt.includes("sub") || txt.includes("finish") || txt.includes("tap") || txt.includes("caught")) noteThemes.finishing++;
+          if (txt.includes("tired") || txt.includes("gassed") || txt.includes("cardio") || txt.includes("breath") || txt.includes("grip")) noteThemes.cardio++;
+        }
       });
 
       const topSubLeak = Object.entries(subByCounts).sort((a, b) => b[1] - a[1])[0];
@@ -3522,7 +3675,7 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
     }
 
 
-    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v2.8.2) ====================
+    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v2.9.1) ====================
     const MOTIVATIONAL_QUOTES = [
       { text: "A black belt is a white belt who never quit.", author: "Brazilian Jiu-Jitsu Proverb" },
       { text: "Flow with the go. When the opponent pushes, pull; when they pull, push.", author: "Master Rickson Gracie" },
@@ -4162,6 +4315,8 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
       const subHitOptions = `<option value="">-- None --</option>` +
         MOVES_DB.filter(m => m.cat === "Submission").map(m => `<option value="${m.id}">${m.name}</option>`).join("");
       const sweepHitOptions = `<option value="">-- None --</option>` +
+        `<option value="unnamed_sweep">Unnamed Sweep / Reversal (No Name Needed)</option>` +
+        `<option value="unnamed_takedown">Unnamed Takedown / Throw (No Name Needed)</option>` +
         MOVES_DB.filter(m => m.cat !== "Submission").map(m => `<option value="${m.id}">${m.name} (${m.cat})</option>`).join("");
       const subByOptions = `<option value="">-- None --</option>` +
         SUB_OPTIONS_LIST.map(s => `<option value="${s}">${s}</option>`).join("");
@@ -4210,7 +4365,11 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
       }
 
       let sweepName = "";
-      if (sweepId) {
+      if (sweepId === "unnamed_sweep") {
+        sweepName = "Unnamed Sweep / Reversal";
+      } else if (sweepId === "unnamed_takedown") {
+        sweepName = "Unnamed Takedown / Throw";
+      } else if (sweepId) {
         const foundSw = MOVES_DB.find(m => m.id === sweepId);
         sweepName = foundSw ? foundSw.name : "";
         if (!state.moveHits[sweepId]) state.moveHits[sweepId] = { train: 0, comp: 0 };
@@ -4295,7 +4454,12 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
       adjustDiaryCounters(oldEntry, -1);
 
       const foundSub = subId ? MOVES_DB.find(m => m.id === subId) : null;
-      const foundSw = sweepId ? MOVES_DB.find(m => m.id === sweepId) : null;
+      const foundSw = (sweepId && sweepId !== "unnamed_sweep" && sweepId !== "unnamed_takedown")
+        ? MOVES_DB.find(m => m.id === sweepId)
+        : null;
+      const resolvedSweepName = sweepId === "unnamed_sweep"
+        ? "Unnamed Sweep / Reversal"
+        : (sweepId === "unnamed_takedown" ? "Unnamed Takedown / Throw" : (foundSw ? foundSw.name : ""));
 
       const updatedEntry = {
         id: oldEntry.id,
@@ -4305,7 +4469,7 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
         subName: foundSub ? foundSub.name : "",
         subBy,
         sweepId,
-        sweepName: foundSw ? foundSw.name : "",
+        sweepName: resolvedSweepName,
         passedBy,
         notes
       };
@@ -4358,6 +4522,93 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
         : `<p class="dim">No roll logs yet. Select Date, Sub Hit/By, and Sweeps Hit/Passed By above.</p>`;
     }
 
+
+    // ==================== CATEGORY BREAKDOWN, ACHIEVEMENTS & COACH PROMPTS (v2.9.1) ====================
+    const RAFA_PROMPTS = [
+      { label: "Weekly analysis", query: "Give me a full breakdown of my sessions, top attacks, and defensive leaks this week." },
+      { label: "Where are the holes in my game?", query: "Which submissions catch me most and which guard passes beat me?" },
+      { label: "What should I focus on this week?", query: "Pick my top 2 priorities for classes and open mat this week." },
+      { label: "Build me a game plan for open mat", query: "Give me a 3-step game plan from standing/guard to finish for open mat." }
+    ];
+
+    function renderFlowRollWidgets() {
+      const catBox = document.getElementById("home-cat-breakdown");
+      const countLbl = document.getElementById("home-total-lib-count");
+      if (catBox) {
+        const cats = [
+          { name: "Submission", label: "Submissions", color: "#ef4444" },
+          { name: "Sweep", label: "Sweeps & Escapes", color: "#22c55e" },
+          { name: "Guard Pass", label: "Guard Passes", color: "#3b82f6" },
+          { name: "Judo Throw", label: "Judo Throws", color: "#a855f7" },
+          { name: "Takedown", label: "Takedowns", color: "#f59e0b" }
+        ];
+        if (countLbl) countLbl.textContent = `${MOVES_DB.length} Techniques`;
+        catBox.innerHTML = cats.map(c => {
+          const n = MOVES_DB.filter(m => m.cat === c.name).length;
+          return `
+            <div class="cat-row" style="border-left-color:${c.color};" onclick="switchTab('positions'); setMoveFilter('cat','${c.name}',null);">
+              <div>
+                <div style="font-size:14.5px;font-weight:800;color:#f4f4f6;">${c.label}</div>
+                <div style="font-size:11.5px;color:#9ca3af;">${n} techniques</div>
+              </div>
+              <span style="color:#9ca3af;font-size:16px;font-weight:900;">›</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const nextMovesBox = document.getElementById("home-belt-next-moves");
+      const achList = document.getElementById("home-achievements-list");
+      const achBadge = document.getElementById("home-ach-badge");
+
+      let totalHits = 0;
+      Object.values(state.moveHits || {}).forEach(h => { totalHits += (h.train || 0) + (h.comp || 0); });
+      const sessions = (state.diary || []).length;
+
+      if (nextMovesBox) {
+        nextMovesBox.innerHTML = `
+          <div class="kicker mb-1" style="color:#5eead4;">Next Techniques to Focus (${state.profile.belt || 'White'} Belt)</div>
+          <div style="display:grid;gap:4px;">
+            <div><span style="color:#fb7185;font-weight:800;">Submission:</span> Armbar / Triangle / Kimura</div>
+            <div><span style="color:#5eead4;font-weight:800;">Sweep:</span> Scissor / Hip Bump / Half-Guard Underhook</div>
+            <div><span style="color:#fde047;font-weight:800;">Escape:</span> Hip Escape (Shrimp) & Elbow-Knee</div>
+          </div>
+        `;
+      }
+
+      const achievements = [
+        { title: "First Step on the Mats", desc: "Log your first sparring or drilling session", done: sessions >= 1 },
+        { title: "Mat Habit (3 Sessions)", desc: "Log 3 training sessions in your diary", done: sessions >= 3 },
+        { title: "Dedicated Grappler (10 Sessions)", desc: "Log 10 sessions in your diary", done: sessions >= 10 },
+        { title: "First Finish Logged", desc: "Hit at least 1 move in training or competition", done: totalHits >= 1 },
+        { title: "Sharp Arsenal (10 Moves Hit)", desc: "Log 10 total move hits across training & comp", done: totalHits >= 10 }
+      ];
+      const unlocked = achievements.filter(a => a.done).length;
+      if (achBadge) achBadge.textContent = `${unlocked} / ${achievements.length} Unlocked`;
+
+      if (achList) {
+        achList.innerHTML = achievements.map(a => `
+          <div class="ach-card row-between">
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:${a.done ? '#f4f4f6' : '#9ca3af'};">${a.title}</div>
+              <div style="font-size:11.5px;color:#6b7280;">${a.desc}</div>
+            </div>
+            <span class="tag ${a.done ? 'tag-tatami' : 'tag-steel'}">${a.done ? '✓ Done' : 'Locked'}</span>
+          </div>
+        `).join("");
+      }
+
+      const qBox = document.getElementById("rafa-quick-prompts");
+      if (qBox) {
+        qBox.innerHTML = RAFA_PROMPTS.map(p => `
+          <div class="prompt-row" onclick="runAiCoach('${p.query.replace(/'/g, "")}')">
+            <span>✦ ${p.label}</span>
+            <span style="color:#9ca3af;">›</span>
+          </div>
+        `).join("");
+      }
+    }
+
     // ==================== COACH RAFA ====================
     function runAiCoach() {
       const athleteName = state.profile.name || "Champ";
@@ -4388,6 +4639,9 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
 
       const goodPoints = [];
       if (topMove) goodPoints.push(`Your A-game weapon <strong>${topMove.name}</strong> (${topMove.total} total hits) is working reliably on the mats.`);
+      if (manualSweepsCount > 0) goodPoints.push(`You logged <strong>${manualSweepsCount} unnamed sweep(s)/reversal(s)</strong>—off-balancing and sweeping live partners counts even when you don't know the textbook name yet.`);
+      if (manualTakedownsCount > 0) goodPoints.push(`You logged <strong>${manualTakedownsCount} unnamed takedown(s)/throw(s)</strong>—getting rounds onto the mat on your terms builds real momentum.`);
+      if (allNoteSnippets.length > 0) goodPoints.push(`Read your latest session note: <em>"${allNoteSnippets[0]}"</em>—good self-awareness after rolling.`);
       if (plannedDays.length > 0) goodPoints.push(`Solid structure: ${plannedDays.length} session(s) planned this week (${completedDays.length} ticked off).`);
       if (state.diary.length >= 2) goodPoints.push(`You've logged ${state.diary.length} sessions—giving Coach Rafa enough roll history to spot real trends.`);
       if (goodPoints.length === 0) goodPoints.push(`Welcome to the corner, ${athleteName}. Log your first couple of sparring sessions so I can read your game.`);
@@ -4395,7 +4649,10 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
       const workOnPoints = [];
       if (topSubLeak) workOnPoints.push(`You've been caught with <strong>${topSubLeak[0]}</strong> (${topSubLeak[1]}x in your logs)—drill early posture and frame defense before the lock settles.`);
       if (topPassLeak) workOnPoints.push(`Your guard has been passed via <strong>${topPassLeak[0]}</strong> (${topPassLeak[1]}x)—start positional sparring from bottom guard focusing on hip escapes and knee-shield recovery.`);
-      if (workOnPoints.length === 0) workOnPoints.push("Select which submissions catch you and which passes beat your guard in the Diary dropdowns so I can map your defensive priorities.");
+      if (noteThemes.frames > 0) workOnPoints.push(`Your session notes mention frames/posture/escapes—prioritise forearm-to-bone frames and hip escapes before fighting for grips.`);
+      if (noteThemes.guard > 0) workOnPoints.push(`Your session notes highlight guard/sweep exchanges—keep winning inside space and off-balancing before sweeping.`);
+      if (noteThemes.cardio > 0) workOnPoints.push(`Your notes flag fatigue/breathing—slow your breathing in bad spots and avoid burning arms on static holds.`);
+      if (workOnPoints.length === 0) workOnPoints.push("Write a quick note after rolling (even without naming moves) or pick what caught/passed you so I can tailor your focus.");
 
       const improvePoints = [];
       if (reminder.needsReminder) improvePoints.push(`<strong>Log Reminder:</strong> ${reminder.msg}`);
@@ -4651,6 +4908,7 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
       renderBasics();
       renderTeamSync();
       renderBeltRoadmap();
+      renderFlowRollWidgets();
       renderNoGiAndRules();
     }
 
@@ -4879,6 +5137,7 @@ Guard Passed Most By (1-to-1 Focus): ${s.passedMostBy}`;
       renderBasics();
       renderTeamSync();
       renderBeltRoadmap();
+      renderFlowRollWidgets();
       renderNoGiAndRules();
     }
 
