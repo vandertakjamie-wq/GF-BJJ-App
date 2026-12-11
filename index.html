@@ -906,6 +906,58 @@
     </div>
   </div>
 
+  <!-- Diary Roll Edit Modal -->
+  <div id="diary-edit-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'diary-edit-modal')">
+    <div class="modal-sheet">
+      <div class="flex-between mb-3">
+        <span style="font-size: 17px; font-weight: 800;">Edit Training / Comp Roll</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('diary-edit-modal')">Close</button>
+      </div>
+      <div class="grid-2 mb-2">
+        <div>
+          <label>Date</label>
+          <input type="date" id="edit-log-date" />
+        </div>
+        <div>
+          <label>Session Type</label>
+          <select id="edit-log-type">
+            <option value="Gi Class">Gi Class</option>
+            <option value="No-Gi Class">No-Gi Class</option>
+            <option value="Open Mat">Open Mat</option>
+            <option value="Competition">Competition</option>
+            <option value="Judo / Takedowns">Judo / Takedowns</option>
+            <option value="Drilling / Solo">Drilling / Solo</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2 mb-2">
+        <div>
+          <label>Sub Hit</label>
+          <select id="edit-log-sub-hit"></select>
+        </div>
+        <div>
+          <label>Sub Caught By</label>
+          <input type="text" id="edit-log-sub-by" placeholder="e.g. Triangle, Armbar, RNC" />
+        </div>
+      </div>
+      <div class="grid-2 mb-2">
+        <div>
+          <label>Sweeps / Throws Hit</label>
+          <select id="edit-log-sweep-hit"></select>
+        </div>
+        <div>
+          <label>Guard Passed By</label>
+          <input type="text" id="edit-log-passed-by" placeholder="e.g. Knee-Cut, Toreando, Smash" />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label>Quick Mat Note (Optional)</label>
+        <input type="text" id="edit-log-notes" placeholder="e.g. Felt sharp in half guard..." />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="saveEditedDiaryEntry()">Update Roll Log</button>
+    </div>
+  </div>
+
   <!-- Optional Three.js CDN with Built-In 3D Perspective Canvas Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
@@ -2601,16 +2653,19 @@
     }
 
     function populateMoveSelect() {
-      const subSel = document.getElementById("log-sub-hit");
-      const sweepSel = document.getElementById("log-sweep-hit");
-      if (subSel) {
-        subSel.innerHTML = `<option value="">-- None --</option>` +
-          MOVES_DB.filter(m => m.cat === "Submission").map(m => `<option value="${m.id}">${m.name}</option>`).join("");
-      }
-      if (sweepSel) {
-        sweepSel.innerHTML = `<option value="">-- None --</option>` +
-          MOVES_DB.filter(m => m.cat !== "Submission").map(m => `<option value="${m.id}">${m.name} (${m.cat})</option>`).join("");
-      }
+      const subOptions = `<option value="">-- None --</option>` +
+        MOVES_DB.filter(m => m.cat === "Submission").map(m => `<option value="${m.id}">${m.name}</option>`).join("");
+      const sweepOptions = `<option value="">-- None --</option>` +
+        MOVES_DB.filter(m => m.cat !== "Submission").map(m => `<option value="${m.id}">${m.name} (${m.cat})</option>`).join("");
+
+      ["log-sub-hit", "edit-log-sub-hit"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = subOptions;
+      });
+      ["log-sweep-hit", "edit-log-sweep-hit"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = sweepOptions;
+      });
     }
 
     function saveDiaryEntry() {
@@ -2655,14 +2710,107 @@
       refreshAllUI();
     }
 
+    let editingDiaryId = null;
+
+    function adjustDiaryCounters(entry, delta) {
+      if (!entry) return;
+      const mode = entry.type === "Competition" ? "comp" : "train";
+      const subMoveId = entry.subId || entry.moveId;
+      if (subMoveId && state.moveHits[subMoveId]) {
+        state.moveHits[subMoveId][mode] = Math.max(0, (state.moveHits[subMoveId][mode] || 0) + delta);
+      } else if (subMoveId && delta > 0) {
+        state.moveHits[subMoveId] = { train: mode === "train" ? 1 : 0, comp: mode === "comp" ? 1 : 0 };
+      }
+      if (entry.sweepId) {
+        if (!state.moveHits[entry.sweepId]) state.moveHits[entry.sweepId] = { train: 0, comp: 0 };
+        state.moveHits[entry.sweepId][mode] = Math.max(0, (state.moveHits[entry.sweepId][mode] || 0) + delta);
+      }
+    }
+
+    function openEditDiaryModal(entryId) {
+      const entry = state.diary.find(e => e.id === entryId);
+      if (!entry) return;
+      editingDiaryId = entryId;
+      populateMoveSelect();
+      document.getElementById("edit-log-date").value = entry.date || "";
+      document.getElementById("edit-log-type").value = entry.type || "Gi Class";
+      document.getElementById("edit-log-sub-hit").value = entry.subId || entry.moveId || "";
+      document.getElementById("edit-log-sub-by").value = entry.subBy || entry.caughtPos || "";
+      document.getElementById("edit-log-sweep-hit").value = entry.sweepId || "";
+      document.getElementById("edit-log-passed-by").value = entry.passedBy || "";
+      document.getElementById("edit-log-notes").value = entry.notes || "";
+      document.getElementById("diary-edit-modal").classList.remove("hidden");
+    }
+
+    function saveEditedDiaryEntry() {
+      const idx = state.diary.findIndex(e => e.id === editingDiaryId);
+      if (idx === -1) return;
+      const oldEntry = state.diary[idx];
+
+      const date = document.getElementById("edit-log-date").value || oldEntry.date;
+      const type = document.getElementById("edit-log-type").value;
+      const subId = document.getElementById("edit-log-sub-hit").value;
+      const subBy = document.getElementById("edit-log-sub-by").value.trim();
+      const sweepId = document.getElementById("edit-log-sweep-hit").value;
+      const passedBy = document.getElementById("edit-log-passed-by").value.trim();
+      const notes = document.getElementById("edit-log-notes").value.trim();
+
+      if (!subId && !subBy && !sweepId && !passedBy && !notes) {
+        alert("Keep at least one roll detail or delete the entry instead.");
+        return;
+      }
+
+      // Roll back previous move hit counters, then apply updated ones
+      adjustDiaryCounters(oldEntry, -1);
+
+      const foundSub = subId ? MOVES_DB.find(m => m.id === subId) : null;
+      const foundSw = sweepId ? MOVES_DB.find(m => m.id === sweepId) : null;
+
+      const updatedEntry = {
+        id: oldEntry.id,
+        date,
+        type,
+        subId,
+        subName: foundSub ? foundSub.name : "",
+        subBy,
+        sweepId,
+        sweepName: foundSw ? foundSw.name : "",
+        passedBy,
+        notes
+      };
+
+      adjustDiaryCounters(updatedEntry, 1);
+      state.diary[idx] = updatedEntry;
+      saveState();
+      closeModal("diary-edit-modal");
+      refreshAllUI();
+    }
+
+    function deleteDiaryEntry(entryId) {
+      const idx = state.diary.findIndex(e => e.id === entryId);
+      if (idx === -1) return;
+      if (!confirm("Delete this roll from your Training & Competition History? This will also update your move hit counters.")) return;
+      const removed = state.diary[idx];
+      adjustDiaryCounters(removed, -1);
+      state.diary.splice(idx, 1);
+      saveState();
+      refreshAllUI();
+    }
+
     function renderDiaryHistory() {
       const box = document.getElementById("diary-history-list");
       box.innerHTML = state.diary.length
         ? state.diary.map(entry => `
           <div class="card-sub mb-2">
             <div class="flex-between mb-1">
-              <span class="badge ${entry.type === 'Competition' ? 'badge-red' : 'badge-blue'}">${entry.type}</span>
-              <span class="muted" style="font-size:11px;">${entry.date}</span>
+              <div class="flex-center">
+                <span class="badge ${entry.type === 'Competition' ? 'badge-red' : 'badge-blue'}">${entry.type}</span>
+                <span class="muted" style="font-size:11px;">${entry.date}</span>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="btn btn-sm btn-outline" style="padding:4px 8px;font-size:11px;" onclick="openEditDiaryModal(${entry.id})">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline" style="padding:4px 8px;font-size:11px;border-color:rgba(225,29,72,0.45);color:#fda4af;" onclick="deleteDiaryEntry(${entry.id})">Delete</button>
+              </div>
             </div>
             <div class="grid-2" style="font-size:12px;margin-top:4px;">
               <div>
