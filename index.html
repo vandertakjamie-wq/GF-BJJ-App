@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Team Training & Technical Hub v2.3</title>
+  <title>Game Fight BJJ — Team Training & Technical Hub v2.4</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -312,6 +312,15 @@
     }
     .gdpr-box strong { color: #6ee7b7; }
 
+    /* Coach Rafa Reminder Banner */
+    .coach-nudge {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(225, 29, 72, 0.14) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
     /* Famous Fights List */
     .fight-pill {
       background: rgba(9, 10, 15, 0.72);
@@ -336,6 +345,16 @@
     }
     .flow-arrow { text-align: center; color: #fbbf24; font-size: 12px; font-weight: 800; }
 
+    /* Ruleset Matrix Table */
+    .rule-grid { display: grid; gap: 6px; margin-top: 8px; }
+    .rule-row {
+      background: rgba(9, 10, 15, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
     /* ==================== INTERACTIVE 3D VIEWER STAGE ==================== */
     .viewer3d-wrap {
       background: radial-gradient(circle at 50% 30%, #1c2436 0%, #090b10 100%);
@@ -346,7 +365,7 @@
     }
     .viewer3d-canvas {
       width: 100%;
-      height: 225px;
+      height: 235px;
       display: block;
       touch-action: none;
       cursor: grab;
@@ -361,16 +380,6 @@
       background: rgba(12, 15, 22, 0.92);
       border-top: 1px solid var(--border);
     }
-
-    /* Compact drill animation stage */
-    .anim-stage {
-      width: 100%;
-      height: 126px;
-      background: radial-gradient(circle at 50% 35%, #1c2230 0%, #0d1017 100%);
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
-    }
   </style>
 </head>
 <body>
@@ -379,14 +388,14 @@
   <div id="welcome-screen" class="app-container" style="padding: 24px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 16px;">
       <div id="welcome-logo-slot" style="width: 114px; height: 114px; margin: 0 auto 12px; filter: drop-shadow(0 10px 24px rgba(225,29,72,0.35));"></div>
-      <span class="badge badge-red">Official Team Training Hub • v2.3</span>
+      <span class="badge badge-red">Official Team Training Hub • v2.4</span>
       <h1 id="welcome-heading" style="font-size: 26px; font-weight: 900; margin-top: 8px; letter-spacing: -0.4px;">Game Fight BJJ</h1>
-      <p id="welcome-sub" class="muted" style="margin-top: 4px;">Interactive 3D grappling models, roll tracking & Coach Rafa performance insights.</p>
+      <p id="welcome-sub" class="muted" style="margin-top: 4px;">Lifelike 3D grappling models, expanded Gi & No-Gi techniques, belt legality & Coach Rafa.</p>
     </div>
 
     <!-- UK GDPR & Local Privacy Notice -->
     <div class="gdpr-box">
-      <strong>🔒 Privacy & UK GDPR Notice:</strong> Your name, belt rank, training diary, and move counters are stored <strong>100% locally on your own phone</strong> (in your browser's local storage). Zero data is sent to external servers or cloud databases, and the app creator has <strong>no access</strong> to your personal logs. You can export or wipe your data anytime in <em>Tools → Backup</em>.
+      <strong>🔒 Privacy & UK GDPR Notice:</strong> Your name, belt rank, training diary, and move counters are stored <strong>100% locally on your own phone</strong> (in your browser's local storage). No data is sent to external servers or cloud databases, and the app creator has <strong>no access</strong> to your personal logs. You can export or erase your data anytime in <em>Tools → Backup</em>.
     </div>
 
     <!-- First-Time Setup Card -->
@@ -470,6 +479,9 @@
 
       <!-- ===== TAB 1: PREMIUM DECLUTTERED HOME DASHBOARD ===== -->
       <section id="tab-home">
+        <!-- Coach Rafa Roll-Logging Reminder Banner -->
+        <div id="coach-rafa-reminder" class="coach-nudge hidden"></div>
+
         <div class="card card-hero">
           <div class="flex-between mb-2">
             <div>
@@ -518,19 +530,20 @@
         </details>
       </section>
 
-      <!-- ===== TAB 2: 3D SUBMISSIONS, SWEEPS, JUDO THROWS & TAKEDOWNS ===== -->
+      <!-- ===== TAB 2: 3D SUBMISSIONS, SWEEPS, PASSES, JUDO THROWS & TAKEDOWNS ===== -->
       <section id="tab-positions" class="hidden">
         <div class="card">
           <div class="flex-between mb-2">
             <span style="font-weight: 900; font-size: 16.5px;">3D Techniques, Throws & Guards</span>
-            <span class="badge badge-red" id="move-count-badge">Moves</span>
+            <span class="badge badge-red" id="move-count-badge">55+ Moves</span>
           </div>
-          <input type="text" id="move-search" placeholder="Search Kimura, Americana, Rubber Guard, X-Guard, Uchi Mata..." oninput="renderMoves()" class="mb-2" />
+          <input type="text" id="move-search" placeholder="Search Kimura, Darce, Knee-Cut, Rubber Guard, Uchi Mata..." oninput="renderMoves()" class="mb-2" />
 
           <div class="pill-row mb-2" id="move-cat-pills">
             <button type="button" class="pill active" onclick="setMoveFilter('cat','All',this)">All</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Submission',this)">Submissions</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Sweep',this)">Sweeps & Escapes</button>
+            <button type="button" class="pill" onclick="setMoveFilter('cat','Guard Pass',this)">Guard Passes</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Judo Throw',this)">Judo Throws</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Takedown',this)">Takedowns</button>
           </div>
@@ -568,16 +581,14 @@
             <div>
               <span class="badge badge-amber mb-1">AI Cornerman</span>
               <div style="font-weight: 900; font-size: 16.5px;">Coach Rafa — Mat Evaluation</div>
-              <div class="muted" style="font-size: 11.5px;">Tracks patterns over time & pushes you past comfort zones</div>
+              <div class="muted" style="font-size: 11.5px;">Reminds you to log rolls, spots habits & pushes comfort zones</div>
             </div>
             <button type="button" class="btn btn-sm btn-primary" onclick="runAiCoach()">Ask Coach Rafa</button>
           </div>
-          <div id="ai-coach-output">
-            <p class="muted">Log your sparring rolls below and fill in your weekly classes, then tap <strong>Ask Coach Rafa</strong> for personalized corner feedback on your habits, comfort-zone moves, and defensive gaps.</p>
-          </div>
+          <div id="ai-coach-output"></div>
         </div>
 
-        <!-- Simplified, Structured Sparring & Session Diary -->
+        <!-- Simplified, Structured Sparring & Session Diary with Dropdowns -->
         <div class="card">
           <div class="section-title"><span>Log Sparring & Class Diary</span></div>
           <div class="grid-2 mb-2">
@@ -600,12 +611,12 @@
 
           <div class="grid-2 mb-2">
             <div>
-              <label>Sub Hit (Select or Type)</label>
+              <label>Sub Hit</label>
               <select id="log-sub-hit"></select>
             </div>
             <div>
               <label>Sub Caught By</label>
-              <input type="text" id="log-sub-by" placeholder="e.g. Triangle, Armbar, RNC" />
+              <select id="log-sub-by"></select>
             </div>
           </div>
 
@@ -616,7 +627,7 @@
             </div>
             <div>
               <label>Guard Passed By</label>
-              <input type="text" id="log-passed-by" placeholder="e.g. Knee-Cut, Toreando, Smash" />
+              <select id="log-passed-by"></select>
             </div>
           </div>
 
@@ -628,7 +639,7 @@
           <button type="button" class="btn btn-primary btn-block" onclick="saveDiaryEntry()">Save Roll Log</button>
         </div>
 
-        <!-- Logged Entries History -->
+        <!-- Logged Entries History (with Edit & Delete) -->
         <div class="card">
           <div class="section-title"><span>Training & Competition History</span></div>
           <div id="diary-history-list"></div>
@@ -671,13 +682,13 @@
         <div id="exercises-list"></div>
       </section>
 
-      <!-- ===== TAB 5: TOOLS, TIMER & LEGENDS / COACHES LIBRARY ===== -->
+      <!-- ===== TAB 5: TOOLS, TIMER, BELT LEGALITY RULES & LEGENDS ===== -->
       <section id="tab-tools" class="hidden">
         <div class="pill-row mb-3">
           <button type="button" class="pill active" onclick="setToolSub('timer',this)">⏱️ Round Timer</button>
+          <button type="button" class="pill" onclick="setToolSub('rules',this)">📜 Rules & Belt Legality</button>
           <button type="button" class="pill" onclick="setToolSub('study',this)">🎓 Legends & Coaches (21)</button>
           <button type="button" class="pill" onclick="setToolSub('nogi',this)">⚡ No-Gi Systems</button>
-          <button type="button" class="pill" onclick="setToolSub('rules',this)">📜 Rulesets</button>
           <button type="button" class="pill" onclick="setToolSub('backup',this)">💾 Backup</button>
         </div>
 
@@ -708,7 +719,23 @@
           </div>
         </div>
 
-        <!-- SUB 2: LEGENDS & COACHES LIBRARY -->
+        <!-- SUB 2: EXPANDED COMPETITION RULESETS & BELT LEGALITY -->
+        <div id="tool-rules" class="hidden">
+          <div class="card">
+            <div class="section-title"><span>Competition Rules & Belt Legality</span></div>
+            <p class="muted mb-2" style="font-size:12px;">Filter by your belt rank to see exact IBJJF Gi, IBJJF No-Gi, ADCC & Sub-Only allowed vs. illegal techniques.</p>
+            <div class="pill-row" id="rules-belt-pills">
+              <button type="button" class="pill active" onclick="setRulesBeltFilter('All',this)">All Belts</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('White',this)">White Belt</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('Blue',this)">Blue Belt</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('Purple',this)">Purple Belt</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('Brown / Black',this)">Brown / Black</button>
+            </div>
+          </div>
+          <div id="rulesets-list"></div>
+        </div>
+
+        <!-- SUB 3: LEGENDS & COACHES LIBRARY -->
         <div id="tool-study" class="hidden">
           <div class="card">
             <div class="section-title"><span>Legends & Game Fight Coaches</span></div>
@@ -724,14 +751,9 @@
           <div id="study-list"></div>
         </div>
 
-        <!-- SUB 3: NO-GI SYSTEMS -->
+        <!-- SUB 4: NO-GI SYSTEMS -->
         <div id="tool-nogi" class="hidden">
           <div id="nogi-systems-list"></div>
-        </div>
-
-        <!-- SUB 4: COMPETITION RULESETS -->
-        <div id="tool-rules" class="hidden">
-          <div id="rulesets-list"></div>
         </div>
 
         <!-- SUB 5: BACKUP & PRIVACY -->
@@ -794,7 +816,7 @@
     </div>
   </div>
 
-  <!-- Move Detail, Interactive 3D Grappling Model & Flowchart Modal -->
+  <!-- Move Detail, Lifelike 3D Grappling Model & Flowchart Modal -->
   <div id="move-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'move-modal')">
     <div class="modal-sheet" id="move-modal-body"></div>
   </div>
@@ -906,7 +928,7 @@
     </div>
   </div>
 
-  <!-- Diary Roll Edit Modal -->
+  <!-- Diary Roll Edit Modal (Dropdowns for Caught By & Passed By) -->
   <div id="diary-edit-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'diary-edit-modal')">
     <div class="modal-sheet">
       <div class="flex-between mb-3">
@@ -937,7 +959,7 @@
         </div>
         <div>
           <label>Sub Caught By</label>
-          <input type="text" id="edit-log-sub-by" placeholder="e.g. Triangle, Armbar, RNC" />
+          <select id="edit-log-sub-by"></select>
         </div>
       </div>
       <div class="grid-2 mb-2">
@@ -947,7 +969,7 @@
         </div>
         <div>
           <label>Guard Passed By</label>
-          <input type="text" id="edit-log-passed-by" placeholder="e.g. Knee-Cut, Toreando, Smash" />
+          <select id="edit-log-passed-by"></select>
         </div>
       </div>
       <div class="mb-3">
@@ -958,7 +980,7 @@
     </div>
   </div>
 
-  <!-- Optional Three.js CDN with Built-In 3D Perspective Canvas Fallback -->
+  <!-- Optional Three.js CDN with Built-In Lifelike 3D Perspective Canvas Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     // ==================== GAME FIGHT SVG EMBLEM ====================
@@ -994,7 +1016,7 @@
       <path d="M 105 84 L 154 84 L 151 98 L 121 98 L 121 109 L 145 109 L 142 122 L 121 122 L 121 146 L 105 146 Z" fill="#111318"/>
     </svg>`;
 
-    // ==================== INTERACTIVE 3D ARTICULATED GRAPPLING ENGINE ====================
+    // ==================== LIFELIKE 3D HUMAN GRAPPLING ENGINE ====================
     let active3DAnimId = null;
     let viewer3DState = { yaw: 0.55, pitch: 0.42, playing: true, dragging: false, lastX: 0, lastY: 0, type: "choke" };
 
@@ -1020,13 +1042,13 @@
       viewer3DState.type = moveType || "choke";
       viewer3DState.playing = true;
       viewer3DState.yaw = 0.52;
-      viewer3DState.pitch = 0.38;
+      viewer3DState.pitch = 0.36;
 
       const onDown = (x, y) => { viewer3DState.dragging = true; viewer3DState.lastX = x; viewer3DState.lastY = y; };
       const onMove = (x, y) => {
         if (!viewer3DState.dragging) return;
         viewer3DState.yaw -= (x - viewer3DState.lastX) * 0.012;
-        viewer3DState.pitch = Math.max(0.12, Math.min(1.38, viewer3DState.pitch + (y - viewer3DState.lastY) * 0.01));
+        viewer3DState.pitch = Math.max(0.1, Math.min(1.38, viewer3DState.pitch + (y - viewer3DState.lastY) * 0.01));
         viewer3DState.lastX = x;
         viewer3DState.lastY = y;
       };
@@ -1039,95 +1061,153 @@
       canvasEl.ontouchmove = e => { if (e.touches[0]) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); } };
       canvasEl.ontouchend = onUp;
 
-      // Try WebGL Three.js first; fallback cleanly to built-in 3D perspective software renderer if offline
       if (window.THREE) {
         try {
           const w = canvasEl.clientWidth || 320;
-          const h = 225;
+          const h = 235;
           const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
           renderer.setSize(w, h, false);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+          const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
 
-          // Lights
-          scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-          const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
-          dirLight.position.set(4, 8, 5);
-          scene.add(dirLight);
-          const rimLight = new THREE.PointLight(0xe11d48, 0.8, 12);
-          rimLight.position.set(-3, 3, -3);
+          // Studio Three-Point Lighting
+          scene.add(new THREE.AmbientLight(0xffffff, 0.58));
+          const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.05);
+          keyLight.position.set(4, 9, 5);
+          scene.add(keyLight);
+          const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+          fillLight.position.set(-5, 4, 3);
+          scene.add(fillLight);
+          const rimLight = new THREE.PointLight(0xe11d48, 0.85, 14);
+          rimLight.position.set(-3, 3, -4);
           scene.add(rimLight);
 
           // 3D Tatami Mat + Grid
-          const matGeo = new THREE.BoxGeometry(5.2, 0.14, 5.2);
-          const matMesh = new THREE.Mesh(matGeo, new THREE.MeshStandardMaterial({ color: 0x161b26, roughness: 0.7 }));
+          const matGeo = new THREE.BoxGeometry(5.4, 0.14, 5.4);
+          const matMesh = new THREE.Mesh(matGeo, new THREE.MeshStandardMaterial({ color: 0x151a24, roughness: 0.72 }));
           matMesh.position.y = -0.07;
           scene.add(matMesh);
-          const grid = new THREE.GridHelper(5, 10, 0xe11d48, 0x262f42);
+          const grid = new THREE.GridHelper(5.2, 12, 0xe11d48, 0x242d40);
           grid.position.y = 0.01;
           scene.add(grid);
 
-          // Articulated Human Builder (Tori = Crimson, Uke = Royal Blue)
-          function makeLimb(len, rad, mat) {
-            const g = new THREE.CylinderGeometry(rad, rad * 0.85, len, 14);
+          // Lifelike Humanoid Builder (Skin head/neck/hands/feet, Rashguard/Gi torso, Joints, Eyes, Hair/Ears)
+          function makeTaperedLimb(len, rTop, rBot, mat) {
+            const g = new THREE.CylinderGeometry(rTop, rBot, len, 18);
             g.translate(0, -len / 2, 0);
-            return new THREE.Mesh(g, mat);
+            const mesh = new THREE.Mesh(g, mat);
+            const joint = new THREE.Mesh(new THREE.SphereGeometry(rTop * 0.98, 16, 16), mat);
+            mesh.add(joint);
+            return mesh;
           }
-          function buildGrappler(hexColor, beltHex) {
-            const mat = new THREE.MeshStandardMaterial({ color: hexColor, roughness: 0.38, metalness: 0.12 });
+
+          function buildLifelikeGrappler(kitHex, accentHex, skinHex, hairHex, beltHex) {
+            const kitMat = new THREE.MeshStandardMaterial({ color: kitHex, roughness: 0.45, metalness: 0.08 });
+            const pantsMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.55 });
+            const skinMat = new THREE.MeshStandardMaterial({ color: skinHex, roughness: 0.42 });
+            const hairMat = new THREE.MeshStandardMaterial({ color: hairHex, roughness: 0.75 });
             const beltMat = new THREE.MeshStandardMaterial({ color: beltHex, roughness: 0.5 });
+
             const root = new THREE.Group();
 
-            const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.24, 16), mat);
+            // Pelvis / Shorts
+            const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.22, 0.24, 20), pantsMat);
             root.add(pelvis);
 
-            const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.255, 0.08, 16), beltMat);
-            belt.position.y = 0.06;
+            // Belt with tied knot
+            const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.245, 0.065, 20), beltMat);
+            belt.position.y = 0.08;
             pelvis.add(belt);
+            const knot = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.08, 0.08), beltMat);
+            knot.position.set(0, 0.08, 0.24);
+            pelvis.add(knot);
 
-            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.23, 0.62, 16), mat);
-            torso.position.y = 0.38;
+            // Sculpted Torso + Chest + Shoulders
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.58, 20), kitMat);
+            torso.position.y = 0.37;
             pelvis.add(torso);
 
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 18, 18), mat);
-            head.position.y = 0.48;
-            torso.add(head);
+            const chest = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 16), kitMat);
+            chest.scale.set(1.06, 0.72, 0.78);
+            chest.position.set(0, 0.14, 0.04);
+            torso.add(chest);
 
-            // Shoulders & Arms
-            const lShoulder = new THREE.Group(); lShoulder.position.set(-0.33, 0.24, 0); torso.add(lShoulder);
-            const lUpper = makeLimb(0.36, 0.075, mat); lShoulder.add(lUpper);
-            const lElbow = new THREE.Group(); lElbow.position.y = -0.36; lUpper.add(lElbow);
-            const lFore = makeLimb(0.34, 0.065, mat); lElbow.add(lFore);
+            // Neck
+            const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.14, 16), skinMat);
+            neck.position.y = 0.33;
+            torso.add(neck);
 
-            const rShoulder = new THREE.Group(); rShoulder.position.set(0.33, 0.24, 0); torso.add(rShoulder);
-            const rUpper = makeLimb(0.36, 0.075, mat); rShoulder.add(rUpper);
-            const rElbow = new THREE.Group(); rElbow.position.y = -0.36; rUpper.add(rElbow);
-            const rFore = makeLimb(0.34, 0.065, mat); rElbow.add(rFore);
+            // Head + Hair Cap + Ears + Eyes + Nose
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.165, 22, 22), skinMat);
+            head.scale.set(0.92, 1.08, 0.98);
+            head.position.y = 0.16;
+            neck.add(head);
 
-            // Hips & Legs
-            const lHip = new THREE.Group(); lHip.position.set(-0.15, -0.08, 0); pelvis.add(lHip);
-            const lThigh = makeLimb(0.46, 0.095, mat); lHip.add(lThigh);
-            const lKnee = new THREE.Group(); lKnee.position.y = -0.46; lThigh.add(lKnee);
-            const lShin = makeLimb(0.44, 0.075, mat); lKnee.add(lShin);
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+            hair.rotation.x = -0.22;
+            head.add(hair);
 
-            const rHip = new THREE.Group(); rHip.position.set(0.15, -0.08, 0); pelvis.add(rHip);
-            const rThigh = makeLimb(0.46, 0.095, mat); rHip.add(rThigh);
-            const rKnee = new THREE.Group(); rKnee.position.y = -0.46; rThigh.add(rKnee);
-            const rShin = makeLimb(0.44, 0.075, mat); rKnee.add(rShin);
+            const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+            const lEye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 10), eyeMat);
+            lEye.position.set(-0.055, 0.02, 0.152);
+            const rEye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 10), eyeMat);
+            rEye.position.set(0.055, 0.02, 0.152);
+            const nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.05, 10), skinMat);
+            nose.rotation.x = Math.PI / 2;
+            nose.position.set(0, -0.015, 0.168);
+            const lEar = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), skinMat);
+            lEar.scale.set(0.45, 1, 0.75);
+            lEar.position.set(-0.155, 0, 0);
+            const rEar = lEar.clone();
+            rEar.position.set(0.155, 0, 0);
+            head.add(lEye, rEye, nose, lEar, rEar);
 
-            return { root, pelvis, torso, head, lShoulder, lElbow, rShoulder, rElbow, lHip, lKnee, rHip, rKnee };
+            // Left Arm (Short-sleeve rashguard upper, skin forearm & articulated hand)
+            const lShoulder = new THREE.Group(); lShoulder.position.set(-0.32, 0.22, 0); torso.add(lShoulder);
+            const lUpper = makeTaperedLimb(0.34, 0.082, 0.068, kitMat); lShoulder.add(lUpper);
+            const lElbow = new THREE.Group(); lElbow.position.y = -0.34; lUpper.add(lElbow);
+            const lFore = makeTaperedLimb(0.31, 0.064, 0.048, skinMat); lElbow.add(lFore);
+            const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.054, 14, 14), skinMat);
+            lHand.scale.set(0.85, 1.25, 0.65); lHand.position.y = -0.33; lElbow.add(lHand);
+
+            // Right Arm
+            const rShoulder = new THREE.Group(); rShoulder.position.set(0.32, 0.22, 0); torso.add(rShoulder);
+            const rUpper = makeTaperedLimb(0.34, 0.082, 0.068, kitMat); rShoulder.add(rUpper);
+            const rElbow = new THREE.Group(); rElbow.position.y = -0.34; rUpper.add(rElbow);
+            const rFore = makeTaperedLimb(0.31, 0.064, 0.048, skinMat); rElbow.add(rFore);
+            const rHand = new THREE.Mesh(new THREE.SphereGeometry(0.054, 14, 14), skinMat);
+            rHand.scale.set(0.85, 1.25, 0.65); rHand.position.y = -0.33; rElbow.add(rHand);
+
+            // Left Leg (Grappling spats thigh, skin calf & foot)
+            const lHip = new THREE.Group(); lHip.position.set(-0.14, -0.09, 0); pelvis.add(lHip);
+            const lThigh = makeTaperedLimb(0.45, 0.105, 0.08, pantsMat); lHip.add(lThigh);
+            const lKnee = new THREE.Group(); lKnee.position.y = -0.45; lThigh.add(lKnee);
+            const lShin = makeTaperedLimb(0.43, 0.076, 0.054, skinMat); lKnee.add(lShin);
+            const lFoot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.18), skinMat);
+            lFoot.position.set(0, -0.44, 0.045); lKnee.add(lFoot);
+
+            // Right Leg
+            const rHip = new THREE.Group(); rHip.position.set(0.14, -0.09, 0); pelvis.add(rHip);
+            const rThigh = makeTaperedLimb(0.45, 0.105, 0.08, pantsMat); rHip.add(rThigh);
+            const rKnee = new THREE.Group(); rKnee.position.y = -0.45; rThigh.add(rKnee);
+            const rShin = makeTaperedLimb(0.43, 0.076, 0.054, skinMat); rKnee.add(rShin);
+            const rFoot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.18), skinMat);
+            rFoot.position.set(0, -0.44, 0.045); rKnee.add(rFoot);
+
+            return { root, pelvis, torso, neck, head, lShoulder, lElbow, rShoulder, rElbow, lHip, lKnee, rHip, rKnee };
           }
 
-          const tori = buildGrappler(0xe11d48, 0x111318);
-          const uke = buildGrappler(0x2563eb, 0xf8fafc);
+          // Tori (Game Fight Crimson Rashguard, Black Shorts, Warm Skin) vs Uke (Royal Blue Rashguard, Navy Shorts)
+          const tori = buildLifelikeGrappler(0xe11d48, 0x111827, 0xd99b78, 0x1f2937, 0x111318);
+          const uke = buildLifelikeGrappler(0x2563eb, 0x1e293b, 0xe2ae8c, 0x3f2e21, 0xf8fafc);
           scene.add(tori.root);
           scene.add(uke.root);
 
-          // Target Pressure Ring
+          // Target Pressure Halo
           const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(0.24, 0.025, 10, 28),
+            new THREE.TorusGeometry(0.22, 0.02, 12, 32),
             new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
           );
           scene.add(ring);
@@ -1135,14 +1215,14 @@
           let t = 0;
           function animate3D() {
             active3DAnimId = requestAnimationFrame(animate3D);
-            if (viewer3DState.playing) t += 0.04;
-            const s = (Math.sin(t) + 1) / 2; // 0..1 smooth cycle
+            if (viewer3DState.playing) t += 0.038;
+            const s = (Math.sin(t) + 1) / 2;
 
-            // Reset default seated posture
             [tori, uke].forEach(g => {
               g.root.position.set(0, 0.25, 0);
               g.root.rotation.set(0, 0, 0);
               g.torso.rotation.set(0, 0, 0);
+              g.neck.rotation.set(0, 0, 0);
               g.lShoulder.rotation.set(0, 0, 0); g.lElbow.rotation.set(0, 0, 0);
               g.rShoulder.rotation.set(0, 0, 0); g.rElbow.rotation.set(0, 0, 0);
               g.lHip.rotation.set(-1.3, 0, -0.2); g.lKnee.rotation.set(1.3, 0, 0);
@@ -1152,6 +1232,7 @@
             const mType = viewer3DState.type;
             if (mType === "choke") {
               uke.root.position.set(0, 0.22, 0.22);
+              uke.neck.rotation.x = 0.18 * s;
               tori.root.position.set(0, 0.24, -0.22);
               tori.lHip.rotation.set(-1.4, -0.35, -0.3);
               tori.rHip.rotation.set(-1.4, 0.35, 0.3);
@@ -1160,13 +1241,13 @@
               tori.lShoulder.rotation.set(-1.4, -0.3, 0.4);
               tori.lElbow.rotation.set(-1.5 - s * 0.25, 0, 0);
               ring.position.set(0, 0.88, 0.22);
-              ring.rotation.x = Math.PI / 2;
-              ring.scale.setScalar(1 - s * 0.25);
+              ring.rotation.set(Math.PI / 2, 0, 0);
+              ring.scale.setScalar(1 - s * 0.22);
             } else if (mType === "armlock") {
               uke.root.position.set(0.35, 0.22, 0);
               uke.root.rotation.z = Math.PI / 2;
               uke.lShoulder.rotation.set(0, 0, -1.4);
-              uke.lElbow.rotation.set(0, 0, -0.2 + s * 0.25);
+              uke.lElbow.rotation.set(0, 0, -0.15 + s * 0.28);
               tori.root.position.set(-0.25, 0.2 + s * 0.18, 0);
               tori.root.rotation.z = -Math.PI / 2.2;
               tori.lHip.rotation.set(-1.5, 0, -0.15);
@@ -1199,14 +1280,14 @@
               tori.torso.rotation.y = s * 0.45;
               ring.position.set(-0.15, 0.36, 0.1);
               ring.rotation.set(0, Math.PI / 2, 0);
-            } else if (mType === "sweep") {
+            } else if (mType === "sweep" || mType === "pass") {
               tori.root.position.set(-0.25, 0.2, 0);
               tori.root.rotation.z = -Math.PI / 2.2;
               tori.lHip.rotation.set(-1.2 - s * 0.5, 0, 0);
               uke.root.position.set(0.25 - s * 0.35, 0.65 + Math.sin(s * Math.PI) * 0.25, 0);
               uke.root.rotation.z = s * 2.4;
               ring.position.set(0.15, 0.55, 0);
-              ring.rotation.x = Math.PI / 2;
+              ring.rotation.set(Math.PI / 2, 0, 0);
             } else if (mType === "judo") {
               tori.root.position.set(-0.18, 0.92, 0);
               tori.root.rotation.y = 0.4 + s * 0.6;
@@ -1216,7 +1297,6 @@
               uke.root.rotation.z = -s * 2.1;
               ring.position.set(0.15, 0.85, 0.1);
             } else {
-              // Wrestling takedown
               tori.root.position.set(-0.65 + s * 0.55, 0.92 - s * 0.32, 0);
               tori.torso.rotation.x = 0.45;
               tori.rShoulder.rotation.set(-1.2, 0, 0);
@@ -1226,25 +1306,23 @@
               ring.position.set(0.1, 0.55, 0);
             }
 
-            const dist = 3.1;
+            const dist = 3.05;
             camera.position.x = Math.sin(viewer3DState.yaw) * Math.cos(viewer3DState.pitch) * dist;
             camera.position.y = Math.max(0.35, Math.sin(viewer3DState.pitch) * dist + 0.4);
             camera.position.z = Math.cos(viewer3DState.yaw) * Math.cos(viewer3DState.pitch) * dist;
-            camera.lookAt(0, 0.55, 0);
+            camera.lookAt(0, 0.58, 0);
 
             renderer.render(scene, camera);
           }
           animate3D();
           return;
-        } catch (err) {
-          // Fall through to software 3D renderer
-        }
+        } catch (err) {}
       }
 
-      // Offline Software 3D Perspective Projection Fallback
+      // Offline Software 3D Perspective Fallback with Skin Tone, Rashguard & Facial Features
       const ctx = canvasEl.getContext("2d");
       canvasEl.width = canvasEl.clientWidth || 320;
-      canvasEl.height = 225;
+      canvasEl.height = 235;
       let t = 0;
       function project3D(x, y, z) {
         const cy = Math.cos(viewer3DState.yaw), sy = Math.sin(viewer3DState.yaw);
@@ -1253,7 +1331,7 @@
         const z1 = x * sy + z * cy;
         const y2 = (y - 0.55) * cp - z1 * sp;
         const z2 = (y - 0.55) * sp + z1 * cp + 3.2;
-        const scale = 260 / Math.max(0.5, z2);
+        const scale = 265 / Math.max(0.5, z2);
         return { sx: canvasEl.width / 2 + x1 * scale, sy: canvasEl.height / 2 - y2 * scale, r: scale };
       }
       function drawCapsule3D(p1, p2, rad, color) {
@@ -1267,13 +1345,25 @@
         ctx.lineTo(b.sx, b.sy);
         ctx.stroke();
       }
+      function drawLifelikeHead3D(x, y, z, skinColor, hairColor) {
+        const p = project3D(x, y, z);
+        const rad = 0.14 * p.r;
+        ctx.fillStyle = skinColor;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = hairColor;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy - rad * 0.15, rad * 1.02, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = "#111827";
+        ctx.beginPath();
+        ctx.arc(p.sx - rad * 0.3, p.sy, rad * 0.12, 0, Math.PI * 2);
+        ctx.arc(p.sx + rad * 0.3, p.sy, rad * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+      }
       function loopSoftware3D() {
         active3DAnimId = requestAnimationFrame(loopSoftware3D);
-        if (viewer3DState.playing) t += 0.04;
+        if (viewer3DState.playing) t += 0.038;
         const s = (Math.sin(t) + 1) / 2;
         ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
 
-        // Draw 3D floor grid
         ctx.strokeStyle = "rgba(255,255,255,0.08)";
         ctx.lineWidth = 1;
         for (let g = -1.5; g <= 1.5; g += 0.5) {
@@ -1283,16 +1373,14 @@
           ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
         }
 
-        // Draw Uke (Blue) and Tori (Crimson) in 3D space
         const ukeShift = viewer3DState.type === "sweep" ? s * 0.45 : 0;
         drawCapsule3D([0.2 - ukeShift, 0.25 + ukeShift, 0], [0.2 - ukeShift, 0.85, 0], 0.13, "#2563eb");
-        const uHead = project3D(0.2 - ukeShift, 1.05, 0);
-        ctx.fillStyle = "#60a5fa"; ctx.beginPath(); ctx.arc(uHead.sx, uHead.sy, 0.13 * uHead.r, 0, Math.PI * 2); ctx.fill();
+        drawLifelikeHead3D(0.2 - ukeShift, 1.06, 0, "#e2ae8c", "#3f2e21");
 
         drawCapsule3D([-0.22, 0.25, -0.15], [-0.22, 0.88, -0.15], 0.13, "#e11d48");
-        drawCapsule3D([-0.22, 0.78, -0.15], [0.18 - s * 0.1, 0.86, 0.08], 0.06, "#fb7185");
-        const tHead = project3D(-0.22, 1.08, -0.15);
-        ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(tHead.sx, tHead.sy, 0.13 * tHead.r, 0, Math.PI * 2); ctx.fill();
+        drawCapsule3D([-0.22, 0.78, -0.15], [0.02, 0.82, 0.02], 0.065, "#e11d48");
+        drawCapsule3D([0.02, 0.82, 0.02], [0.18 - s * 0.08, 0.86, 0.08], 0.052, "#d99b78");
+        drawLifelikeHead3D(-0.22, 1.09, -0.15, "#d99b78", "#1f2937");
       }
       loopSoftware3D();
     }
@@ -1333,8 +1421,9 @@
       "Leg Entanglements"
     ];
 
-    // ==================== EXPANDED MOVE DATABASE ====================
+    // ==================== EXPANDED GI & NO-GI MOVE DATABASE (36+ TECHNIQUES) ====================
     const MOVES_DB = [
+      // --- SUBMISSIONS (GI & NO-GI) ---
       { id: "kimura", name: "Kimura (Double Wristlock)", cat: "Submission", rule: "Both", diagram: "kimura",
         positions: ["Closed Guard", "Half Guard", "Deep Half / Z-Guard", "Side Control", "Mount", "Back Control", "Turtle", "Standing / Judo"],
         entries: {
@@ -1376,17 +1465,6 @@
         flow: ["Cross-Collar Choke / Hip Bump threat", "Partner posts or defends neck → Pivot 90° to High Guard Armbar", "If partner stacks → Switch to Triangle or Flower Sweep"],
         cues: ["Pinch knees tightly together", "Point partner's thumb straight to the ceiling", "Drive hips upward while pulling wrist to chest"],
         mistakes: ["Crossing ankles when stacked", "Leaving space between hips and shoulder"]
-      },
-      { id: "gogoplata", name: "Gogoplata & Omoplata Chain", cat: "Submission", rule: "Both", diagram: "choke",
-        positions: ["Rubber Guard", "Closed Guard", "Spider & Lasso"],
-        entries: {
-          "Rubber Guard": "Climb to High Guard / Mission Control, pull shin in front of partner's throat (Gogoplata), or kick out to Omoplata.",
-          "Closed Guard": "Overhook one arm, climb high guard, foot on hip to angle into Omoplata or shin choke.",
-          "Spider & Lasso": "Shallow lasso + opposite foot on bicep, shoot hips high into Omoplata."
-        },
-        flow: ["Rubber Guard Mission Control", "Partner postures → Clear to New York / Chill Dog", "Finish Gogoplata OR pivot out to Omoplata Sweep"],
-        cues: ["Hug your own ankle/shin tightly behind partner's head", "Control partner's far hip during Omoplata so they cannot forward-roll"],
-        mistakes: ["Forcing flexibility without angling hips 90°"]
       },
       { id: "rnc", name: "Rear Naked Choke (Mata Leão)", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Back Control", "Turtle"],
@@ -1448,6 +1526,25 @@
         cues: ["Drive side of head into temple to seal the arm", "Drop chest low to mat"],
         mistakes: ["Squeezing high on knees with pure bicep strength"]
       },
+      { id: "northsouth", name: "North-South Choke", cat: "Submission", rule: "Both", diagram: "choke",
+        positions: ["Side Control"],
+        entries: {
+          "Side Control": "Circle from side control to North-South, slide choking arm deep under neck, sprawl hips flat to mat, and drop ribcage onto side of face."
+        },
+        flow: ["Side Control → Circle to North-South", "Partner turns head away → Drop choking bicep under neck", "Sprawl hips flat & squeeze ribcage"],
+        cues: ["Sprawl hips completely flat—do not stay on knees", "Turn slightly toward choking-arm side"],
+        mistakes: ["Staying high on knees leaving air gap under neck"]
+      },
+      { id: "buggy", name: "Buggy Choke & Von Flue Choke", cat: "Submission", rule: "Both", diagram: "choke",
+        positions: ["Side Control", "Half Guard"],
+        entries: {
+          "Side Control": "Von Flue (Top): Trap partner's guillotine arm from top side and drive shoulder into carotid. Buggy (Bottom): Overhook head, throw near leg over back, lock behind knee.",
+          "Half Guard": "Pass half guard while partner clings to headlock → Von Flue finish."
+        },
+        flow: ["Bottom player holds headlock → Top traps arm & drives shoulder (Von Flue)", "Or bottom player frames head → Locks Buggy Choke"],
+        cues: ["Keep shoulder pressure tight directly onto carotid", "Avoid forcing Buggy if opponent has deep cross-face"],
+        mistakes: ["Letting trapped arm slip free"]
+      },
       { id: "bowarrow", name: "Bow & Arrow / Cross-Collar Choke", cat: "Submission", rule: "Gi", diagram: "choke",
         positions: ["Back Control", "Closed Guard", "Mount", "Turtle"],
         entries: {
@@ -1460,28 +1557,16 @@
         cues: ["Four fingers deep behind neck", "Pull elbows down to hips, never flare outward"],
         mistakes: ["Shallow collar grip near chest"]
       },
-      { id: "heelhook_in", name: "Inside Heel Hook & Straight Ankle Lock", cat: "Submission", rule: "No-Gi", diagram: "leglock",
-        positions: ["Leg Entanglements", "X-Guard & SLX", "K-Guard", "Deep Half / Z-Guard"],
+      { id: "baseball_paper", name: "Baseball Bat & Paper Cutter Choke", cat: "Submission", rule: "Gi", diagram: "choke",
+        positions: ["Side Control", "Mount", "Half Guard"],
         entries: {
-          "Leg Entanglements": "From Inside Sankaku (Saddle/411), expose heel into forearm pit, pinch knees above knee line, bridge hips.",
-          "X-Guard & SLX": "Enter Single-Leg X for Straight Ankle Lock, or reap across into Saddle for Heel Hook.",
-          "K-Guard": "From bottom K-Guard, invert underneath hips directly into Inside Sankaku.",
-          "Deep Half / Z-Guard": "Reverse-X entry from Z-guard straight into leg entanglement."
+          "Side Control": "Paper Cutter: Thumb-in collar grip behind neck from North-South/Side, slide cross-collar forearm across throat, drop elbow to mat. Baseball Bat: Palm-up/palm-down collar grips, spin to knee-on-belly/north-south.",
+          "Mount": "Baseball Bat collar grip from mount/knee-on-belly.",
+          "Half Guard": "Bait half-guard pass with deep Baseball Bat collar grips."
         },
-        flow: ["Shin-to-Shin / K-Guard / Z-Guard entry", "Single-Leg X (Ashi Garami) → Threaten Ankle Lock", "Partner clears boot → Transition to Saddle / Inside Heel Hook"],
-        cues: ["Trap knee line securely between thighs", "Place bony wrist under Achilles or cup heel tightly"],
-        mistakes: ["Twisting with arms while knee line is free"]
-      },
-      { id: "kneebar", name: "Kneebar & Toe Hold", cat: "Submission", rule: "Both", diagram: "leglock",
-        positions: ["Leg Entanglements", "Half Guard", "De La Riva / RDLR"],
-        entries: {
-          "Leg Entanglements": "From 50/50 or Honey Hole, isolate leg straight between pinched thighs and extend hips.",
-          "Half Guard": "Backstep from top half guard directly into kneebar or figure-4 toe hold.",
-          "De La Riva / RDLR": "Counter Berimbolo / DLR hook with figure-4 foot grip."
-        },
-        flow: ["Top Half Guard / 50-50", "Backstep over hips → Kneebar", "If partner bends knee → Catch figure-4 Toe Hold"],
-        cues: ["Align kneecap directly into groin fulcrum", "Pinch knees tightly"],
-        mistakes: ["Reaching for toe hold while back is exposed"]
+        flow: ["Side Control / Knee-on-Belly", "Feed thumb-in collar behind neck → Drop forearm (Paper Cutter)", "If partner turns in → Spin into Baseball Bat Choke"],
+        cues: ["Keep elbows tight together as you spin", "Pin near arm with hip/knee"],
+        mistakes: ["Leaving space for partner to turn onto their side"]
       },
       { id: "ezekiel", name: "Ezekiel & Loop Choke", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Mount", "Closed Guard", "Butterfly Guard", "Back Control"],
@@ -1494,6 +1579,65 @@
         flow: ["Collar Grip / Mount Control", "Partner postures or protects chin → Shoot Loop or Ezekiel", "Roll under or drop hips to finish"],
         cues: ["Snap forehead down before looping arm", "Keep hip pressure heavy in mount"],
         mistakes: ["Attempting Ezekiel from top guard without head control"]
+      },
+      { id: "gogoplata", name: "Gogoplata & Omoplata Chain", cat: "Submission", rule: "Both", diagram: "choke",
+        positions: ["Rubber Guard", "Closed Guard", "Spider & Lasso"],
+        entries: {
+          "Rubber Guard": "Climb to High Guard / Mission Control, pull shin in front of partner's throat (Gogoplata), or kick out to Omoplata.",
+          "Closed Guard": "Overhook one arm, climb high guard, foot on hip to angle into Omoplata or shin choke.",
+          "Spider & Lasso": "Shallow lasso + opposite foot on bicep, shoot hips high into Omoplata."
+        },
+        flow: ["Rubber Guard Mission Control", "Partner postures → Clear to New York / Chill Dog", "Finish Gogoplata OR pivot out to Omoplata Sweep"],
+        cues: ["Hug your own ankle/shin tightly behind partner's head", "Control partner's far hip during Omoplata so they cannot forward-roll"],
+        mistakes: ["Forcing flexibility without angling hips 90°"]
+      },
+      { id: "heelhook_in", name: "Inside & Outside Heel Hook", cat: "Submission", rule: "No-Gi", diagram: "leglock",
+        positions: ["Leg Entanglements", "X-Guard & SLX", "K-Guard", "Deep Half / Z-Guard"],
+        entries: {
+          "Leg Entanglements": "From Inside Sankaku (Saddle/411), expose heel into forearm pit, pinch knees above knee line, bridge hips. Outside Ashi for Outside Heel Hook.",
+          "X-Guard & SLX": "Enter Single-Leg X and reap across into Saddle for Inside Heel Hook.",
+          "K-Guard": "From bottom K-Guard, invert underneath hips directly into Inside Sankaku.",
+          "Deep Half / Z-Guard": "Reverse-X entry from Z-guard straight into leg entanglement."
+        },
+        flow: ["Shin-to-Shin / K-Guard / Z-Guard entry", "Single-Leg X → Reap to Inside Sankaku (Saddle)", "Pinch knees above knee line & rotate heel"],
+        cues: ["Trap knee line securely between thighs", "Cup heel with bony wrist—never let heel slip"],
+        mistakes: ["Twisting with arms while knee line is free"]
+      },
+      { id: "anklelock", name: "Straight Ankle Lock & Estima Lock", cat: "Submission", rule: "Both", diagram: "leglock",
+        positions: ["Leg Entanglements", "X-Guard & SLX", "Spider & Lasso", "De La Riva / RDLR"],
+        entries: {
+          "Leg Entanglements": "From Single-Leg X (Ashi Garami), place bony wrist under Achilles tendon, turn onto hip, and arch.",
+          "X-Guard & SLX": "Sweep from SLX directly into belly-down or side Straight Ankle Lock.",
+          "Spider & Lasso": "Estima Lock: Trap partner's foot against your abdomen when they step up in Spider/Lasso.",
+          "De La Riva / RDLR": "Catch ankle when passer steps across centerline."
+        },
+        flow: ["Single-Leg X / Open Guard", "Place forearm blade on Achilles → Arch back", "If partner puts boot on mat → Switch to Belly-Down finish or Estima Lock"],
+        cues: ["Place blade of forearm right above the heel bone", "Pinch knees and put outside foot on hip"],
+        mistakes: ["Wrapping too high on the calf muscle"]
+      },
+      { id: "kneebar", name: "Kneebar, Toe Hold & Calf Slicer", cat: "Submission", rule: "Both", diagram: "leglock",
+        positions: ["Leg Entanglements", "Half Guard", "De La Riva / RDLR", "Back Control"],
+        entries: {
+          "Leg Entanglements": "From 50/50 or Honey Hole, isolate leg straight between pinched thighs and extend hips.",
+          "Half Guard": "Backstep from top half guard directly into kneebar or figure-4 toe hold.",
+          "De La Riva / RDLR": "Counter Berimbolo / DLR hook with figure-4 foot grip.",
+          "Back Control": "From truck/twister hook, place shin behind knee for Calf Slicer."
+        },
+        flow: ["Top Half Guard / 50-50 / Truck", "Backstep over hips → Kneebar", "If partner bends knee → Catch figure-4 Toe Hold or Calf Slicer"],
+        cues: ["Align kneecap directly into groin fulcrum", "Pinch knees tightly"],
+        mistakes: ["Reaching for toe hold while back is exposed"]
+      },
+      { id: "wristlock", name: "Wristlock (Kote Gaeshi)", cat: "Submission", rule: "Both", diagram: "armlock",
+        positions: ["Closed Guard", "Side Control", "Mount", "Back Control"],
+        entries: {
+          "Closed Guard": "Trap partner's elbow against your chest as they post on your biceps, fold hand inward.",
+          "Side Control": "Catch wrist during Kimura or Americana defense.",
+          "Mount": "Pin elbow to mat when partner frames on your chest.",
+          "Back Control": "Fold defending hand when partner peels your seatbelt."
+        },
+        flow: ["Opponent posts hand on chest or defends Kimura", "Pin elbow so arm cannot retreat → Fold knuckles toward forearm"],
+        cues: ["Immobilize the elbow first", "Apply smooth, controlled pressure"],
+        mistakes: ["Cranking the hand without trapping the elbow"]
       },
 
       // --- SWEEPS & ESCAPES ---
@@ -1598,6 +1742,15 @@
         cues: ["Pull partner's weight onto top shin before chopping ankle", "Follow straight up to Mount"],
         mistakes: ["Sweeping flat on back without shrimping out first"]
       },
+      { id: "flower_sweep", name: "Flower / Pendulum Sweep", cat: "Sweep", rule: "Both", diagram: "sweep",
+        positions: ["Closed Guard"],
+        entries: {
+          "Closed Guard": "Control one sleeve across centerline, underhook far leg, swing free leg like a pendulum, and come up to mount."
+        },
+        flow: ["Cross-Sleeve Control → Underhook far leg & cut 90° angle", "Swing pendulum leg → Sweep straight to Mount (+4)"],
+        cues: ["Cut 90° angle so your head is near partner's knee", "Swing top leg wide and heavy"],
+        mistakes: ["Underhooking the leg without cutting the hip angle"]
+      },
       { id: "oldschool", name: "Old School / Dogfight Sweep", cat: "Sweep", rule: "Both", diagram: "sweep",
         positions: ["Half Guard", "Deep Half / Z-Guard"],
         entries: {
@@ -1617,6 +1770,54 @@
         flow: ["Build Neck & Hip Frames → Bridge onto shoulder", "Shrimp hips out → Recover Knee-Shield / Closed Guard", "Immediately attack sweep or submission"],
         cues: ["Frames on bones (neck/hip), never hugging around partner", "Bridge high onto shoulders before shrimping"],
         mistakes: ["Pushing partner's chest with straight arms (armbar danger)"]
+      },
+
+      // --- GUARD PASSES (GI & NO-GI) ---
+      { id: "kneecut_pass", name: "Knee-Cut Pass (Knee Slice)", cat: "Guard Pass", rule: "Both", diagram: "pass",
+        positions: ["Half Guard", "De La Riva / RDLR", "Deep Half / Z-Guard"],
+        entries: {
+          "Half Guard": "Win underhook and cross-face/collar grip, staple bottom shin, slide lead knee across thigh to mat (+3 Pass).",
+          "De La Riva / RDLR": "Strip DLR hook, step into headquarters position, and slice knee across.",
+          "Deep Half / Z-Guard": "Weave arm inside knee shield and slice across into side control."
+        },
+        flow: ["Headquarters Position → Win Underhook + Collar/Head Control", "Slide lead knee across thigh → Side Control (+3 Pass)", "If blocked by knee shield → Switch to Long-Step or Backstep"],
+        cues: ["Win the underhook on the passing side before dropping hip", "Keep active toes and heavy chest pressure"],
+        mistakes: ["Diving forward with head low without underhook (D'Arce/back-take risk)"]
+      },
+      { id: "toreando_pass", name: "Toreando & Leg-Drag Pass", cat: "Guard Pass", rule: "Both", diagram: "pass",
+        positions: ["Spider & Lasso", "De La Riva / RDLR", "Butterfly Guard", "X-Guard & SLX"],
+        entries: {
+          "Spider & Lasso": "Strip grips, control both ankles/shins, pin legs to one side (Toreando) or drag across centerline (Leg-Drag).",
+          "De La Riva / RDLR": "Clear DLR hook, push ankle across hip into Leg-Drag (+3 Pass).",
+          "Butterfly Guard": "Stand up with shin grips and steer legs laterally into Knee-on-Belly.",
+          "X-Guard & SLX": "Peel hip foot off and leg-drag across."
+        },
+        flow: ["Double Ankle/Pant Control → Lateral Toreando Fake", "Drag leg across hip (Leg-Drag +3 Pass)", "If partner turtles → Take Back Control (+4)"],
+        cues: ["Keep arms straight to frame shins while circling hips", "Pin bottom hip immediately upon clearing legs"],
+        mistakes: ["Bending over flat-footed allowing guard player to re-grip collars"]
+      },
+      { id: "overunder_pass", name: "Over-Under & Double-Under Stack Pass", cat: "Guard Pass", rule: "Both", diagram: "pass",
+        positions: ["Closed Guard", "Half Guard", "Deep Half / Z-Guard", "Butterfly Guard"],
+        entries: {
+          "Closed Guard": "Open guard, shoot one arm over thigh and one arm under opposite leg (Over-Under), glue head to hip, walk around.",
+          "Half Guard": "Scoop bottom leg into Over-Under pressure pass.",
+          "Deep Half / Z-Guard": "Collapse knee shield and lock Over-Under hips.",
+          "Butterfly Guard": "Scoop under both butterfly hooks for Double-Under stack pass (+3)."
+        },
+        flow: ["Open Guard → Lock Over-Under Hips", "Glue ear to hip & sprawl free leg back → Pass to Side (+3)", "Transition straight to Mount or Arm Triangle"],
+        cues: ["Glue your forehead/ear tightly into partner's hip so they cannot frame", "Keep hips low and walk around—never lift partner up"],
+        mistakes: ["Leaving your head high in front of partner's chest (triangle/kimura risk)"]
+      },
+      { id: "bodylock_pass", name: "No-Gi Bodylock & Camping Pass", cat: "Guard Pass", rule: "No-Gi", diagram: "pass",
+        positions: ["Butterfly Guard", "Half Guard", "Deep Half / Z-Guard"],
+        entries: {
+          "Butterfly Guard": "Pummel inside double underhooks, clasp hands around waist (Bodylock), tripod hips high, and step over legs.",
+          "Half Guard": "Lock hands around hips from top half and tripod out of knee shield.",
+          "Deep Half / Z-Guard": "Collapse Z-guard by locking around waist and pinning hips flat."
+        },
+        flow: ["Seated Guard Hand-Fight → Lock Bodylock around waist", "Tripod hips high & clear butterfly hooks → Side/Mount (+3/+4)", "Chain straight into Arm Triangle"],
+        cues: ["Keep forehead tucked below partner's chin", "Pin both hips to the mat before stepping over"],
+        mistakes: ["Getting extended backward onto your heels by butterfly hooks"]
       },
 
       // --- JUDO THROWS (NAGE-WAZA) ---
@@ -1727,6 +1928,44 @@
         cues: ["Use body weight and hip drop—not just arm pull", "Cover back of neck immediately when hands touch mat"],
         mistakes: ["Pulling straight down while standing square in front"]
       }
+    ];
+
+    // ==================== DIARY DROPDOWN OPTIONS ====================
+    const SUB_OPTIONS_LIST = [
+      "Rear Naked Choke (RNC)",
+      "Armbar (Juji Gatame)",
+      "Triangle Choke",
+      "Kimura",
+      "Americana",
+      "Guillotine Choke",
+      "D'Arce Choke",
+      "Anaconda Choke",
+      "Arm Triangle",
+      "Cross-Collar Choke",
+      "Bow & Arrow Choke",
+      "Ezekiel Choke",
+      "Loop Choke",
+      "Baseball Bat / Paper Cutter",
+      "North-South Choke",
+      "Omoplata / Gogoplata",
+      "Straight Ankle Lock",
+      "Inside / Outside Heel Hook",
+      "Kneebar / Toe Hold",
+      "Wristlock"
+    ];
+
+    const PASS_OPTIONS_LIST = [
+      "Knee-Cut Pass",
+      "Toreando Pass",
+      "Leg-Drag Pass",
+      "Over-Under Pass",
+      "Double-Under Stack Pass",
+      "Bodylock Pass",
+      "Long-Step / Backstep Pass",
+      "Smash / Folding Pass",
+      "Headquarters / Tripod Pass",
+      "X-Pass",
+      "Half-Guard Cross-Face Pass"
     ];
 
     // ==================== 25 DEEP-DEPTH EXERCISES ====================
@@ -2160,15 +2399,42 @@
       }
     ];
 
+    // ==================== EXPANDED COMPETITION RULES & BELT LEGALITY ====================
     const RULESETS_DB = [
-      { org: "IBJJF (Gi & No-Gi)", scoring: "Takedown / Throw 2 • Sweep 2 • Knee on Belly 2 • Guard Pass 3 • Mount 4 • Back Control 4",
-        legality: "White: Straight ankle locks only. Blue/Purple: + Wristlocks & Kneebars/Toe Holds (Brown+). Heel hooks & twisting leg locks illegal in Gi; legal in Adult Brown/Black No-Gi." },
-      { org: "ADCC Submission Fighting", scoring: "No points in first half (finals: first 10 mins). Second half: Takedown 2/4 • Pass 3 • Mount 2 • Back 3. Guard pull = -1 pt.",
-        legality: "All submissions legal including inside/outside heel hooks, spine locks (twister), and neck cranks." },
-      { org: "Submission-Only (EBI / WNO)", scoring: "Regulation is submission-only. EBI uses Overtime rounds from Back Control or Spiderweb Armbar (fastest escape/sub wins).",
-        legality: "All chokes, joint locks, heel hooks, and slicers legal (slamming prohibited)." },
-      { org: "AJP (Abu Dhabi Jiu-Jitsu Pro)", scoring: "Takedown 2 • Sweep 2 • Pass 3 • Mount 4 • Back 4. Shorter 5-6 min high-pace rounds.",
-        legality: "Similar to IBJJF belt progression; strict stalling penalties." }
+      {
+        org: "IBJJF Gi — Adult Belt Legality & Match Times",
+        scoring: "Takedown / Throw: 2 • Sweep: 2 • Knee on Belly: 2 • Guard Pass: 3 • Mount: 4 • Back Control / Hooks: 4",
+        belts: [
+          { rank: "White", time: "5 mins", allowed: "All chokes (except hand-over-mouth), Armbars, Kimuras, Americanas, Omoplatas, Triangles, Straight Ankle Locks.", banned: "NO Wristlocks, NO Bicep/Calf Slicers, NO Kneebars, NO Toe Holds, NO Heel Hooks, NO Jumping Guard (juvenile/white), NO Guard Slamming, NO Scissor Takedown (Kani Basami), NO Cervical/Neck Cranks, NO Reaping the knee." },
+          { rank: "Blue", time: "6 mins", allowed: "Everything at White Belt + Wristlocks + Jumping Guard (Adult).", banned: "NO Bicep/Calf Slicers, NO Kneebars, NO Toe Holds, NO Heel Hooks, NO Reaping the knee, NO Neck Cranks, NO Slamming." },
+          { rank: "Purple", time: "7 mins", allowed: "Everything at Blue Belt + Wristlocks.", banned: "NO Bicep/Calf Slicers, NO Kneebars, NO Toe Holds, NO Heel Hooks, NO Reaping the knee, NO Neck Cranks, NO Slamming." },
+          { rank: "Brown / Black", time: "8m (Brown) / 10m (Black)", allowed: "Everything at Purple + Wristlocks, Bicep Slicers, Calf Slicers, Kneebars, and Toe Holds.", banned: "NO Heel Hooks (inside or outside), NO Twisting Knee Locks, NO Reaping the knee (in Gi), NO Neck Cranks, NO Slamming." }
+        ]
+      },
+      {
+        org: "IBJJF No-Gi — Adult Belt Legality & Match Times",
+        scoring: "Same point values as IBJJF Gi. No grabbing shorts/rashguard; heel hooks & knee reaping unlocked at Adult Brown & Black.",
+        belts: [
+          { rank: "White", time: "5 mins", allowed: "Chokes, Armbars, Kimuras, Americanas, Triangles, Guillotines, D'Arces, Straight Ankle Locks.", banned: "NO Wristlocks, NO Slicers, NO Kneebars, NO Toe Holds, NO Heel Hooks, NO Reaping, NO Jumping Guard, NO Slamming." },
+          { rank: "Blue", time: "6 mins", allowed: "Everything at White + Wristlocks + Jumping Guard (Adult).", banned: "NO Slicers, NO Kneebars, NO Toe Holds, NO Heel Hooks, NO Reaping, NO Neck Cranks." },
+          { rank: "Purple", time: "7 mins", allowed: "Everything at Blue + Wristlocks.", banned: "NO Slicers, NO Kneebars, NO Toe Holds, NO Heel Hooks, NO Reaping, NO Neck Cranks." },
+          { rank: "Brown / Black", time: "8m (Brown) / 10m (Black)", allowed: "ALL IBJJF Gi submissions + Inside & Outside Heel Hooks + Knee Reaping (Adult Brown & Black only).", banned: "NO Slamming out of submissions, NO Scissor Takedown (Kani Basami), NO Spine Locks / Twisters." }
+        ]
+      },
+      {
+        org: "ADCC Submission Fighting (Trials & Worlds)",
+        scoring: "First half of match: Submission-only (no points). Second half: Takedown (ends in guard) 2 • Takedown (past guard) 4 • Pass 3 • Knee on Belly 2 • Mount 2 • Back 3. Guard pull in points period = -1 pt.",
+        belts: [
+          { rank: "All Belts", time: "6m–10m (Finals 20m)", allowed: "ALL chokes, arm/shoulder locks, wristlocks, kneebars, toe holds, inside/outside heel hooks, calf/bicep slicers, twisters/spine locks, and neck cranks.", banned: "NO Slamming (except to escape a locked submission in pro divisions—check local Trials rules), NO Small-Joint Manipulation (fingers/toes), NO Striking." }
+        ]
+      },
+      {
+        org: "Submission-Only (EBI / Polaris / WNO Rules)",
+        scoring: "Regulation is submission-only (no points). EBI Overtime: alternating turns starting from Back Control (seatbelt) or Spiderweb Armbar—fastest submission or escape time wins.",
+        belts: [
+          { rank: "All Belts", time: "6m–15m Regulation", allowed: "Virtually all submissions legal including heel hooks, knee reaping, wristlocks, slicers, and spine locks (Beginner divisions may restrict heel hooks/slams).", banned: "NO Slamming, NO Eye Gouging/Fish-Hooking, NO Finger Bending, NO Suplexes onto the head/neck." }
+        ]
+      }
     ];
 
     const WARMUPS_DB = [
@@ -2179,11 +2445,11 @@
     ];
 
     const TOUR_STEPS = [
-      { title: "1. Clean Home Dashboard & UK GDPR Privacy", text: "Your Home tab stays crisp and uncluttered. All your profile info, diary logs, and hit counters stay 100% locally on your own phone—nobody else has access." },
-      { title: "2. 3D Grappling Models & Granular Guards", text: "Tap any move in 'Moves' to rotate an interactive 3D grappling scene (Front/Side/Top angles) and explore entries across Rubber Guard, X-Guard, Spider/Lasso, DLR, K-Guard, Deep Half, and Judo Throws." },
-      { title: "3. Simple, Structured Sparring Diary", text: "In 'Diary', log your Date, Session Type, Sub Hit / Sub Caught By, and Sweeps Hit / Guard Passed By—automatically updating your move counters." },
-      { title: "4. Coach Rafa — Longitudinal AI Cornerman", text: "Coach Rafa analyzes your logs over time. If you rely too heavily on one move (like Americana), Coach Rafa praises it and pushes you to branch out into new chains." },
-      { title: "5. Drills, Timer & 21 Legends & Coaches", text: "Use 'Drills' for 25+ solo drills & mobility flows, and check 'Tools' for the Sparring Timer and 21 dossiers featuring Master Vinicius Amaral, Professor Mabsy Alam, Coach Piotr Bielak, and Coach Daniel Milnes." }
+      { title: "1. Clean Home Dashboard & UK GDPR Privacy", text: "Your Home tab stays crisp and uncluttered, with a reminder from Coach Rafa if you haven't logged a recent roll. All data stays 100% locally on your own phone." },
+      { title: "2. Lifelike 3D Grappling Models & 55+ Moves", text: "Tap any move in 'Moves' to rotate an interactive 3D scene with realistic human grapplers (Front/Side/Top angles) across Submissions, Sweeps, Guard Passes, Judo Throws, and Takedowns." },
+      { title: "3. Fast Dropdown Sparring Diary (Edit & Delete)", text: "In 'Diary', log your Date, Session Type, Sub Hit, Sub Caught By dropdown, Sweeps Hit, and Guard Passed By dropdown—and edit or delete any past roll anytime." },
+      { title: "4. Coach Rafa — Longitudinal AI Cornerman", text: "Coach Rafa checks how recently you logged a roll, spots comfort-zone habits (like hitting Americana every round), and pushes you to try new chains." },
+      { title: "5. Belt Legality Rulesets & 21 Legends/Coaches", text: "Check 'Tools → Rules & Belt Legality' to filter allowed vs. banned moves by belt rank, plus 21 dossiers featuring Master Vinicius Amaral, Professor Mabsy Alam, Coach Piotr Bielak, and Coach Daniel Milnes." }
     ];
 
     const DAYS_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -2211,6 +2477,7 @@
     let moveFilters = { cat: "All", rule: "All", pos: "All" };
     let exCatFilter = "All";
     let studyFilter = "All";
+    let rulesBeltFilter = "All";
     let editingDayName = "Monday";
     let tourIndex = 0;
 
@@ -2363,11 +2630,52 @@
       window.scrollTo(0, 0);
     }
 
+    // ==================== COACH RAFA ROLL REMINDER LOGIC ====================
+    function getRollReminderStatus() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const athleteName = state.profile.name || "Champ";
+      if (!state.diary || state.diary.length === 0) {
+        return {
+          needsReminder: true,
+          title: "Coach Rafa Reminder: Log Your First Roll",
+          msg: `Hey ${athleteName}, you haven't logged a sparring session yet! Drop in your subs and sweeps after training so I can track your progress.`
+        };
+      }
+      const latestDate = state.diary[0].date || "";
+      if (latestDate !== todayStr) {
+        const diffMs = new Date(todayStr) - new Date(latestDate);
+        const daysAgo = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)));
+        return {
+          needsReminder: true,
+          title: `Coach Rafa Reminder (${daysAgo}d since last log)`,
+          msg: `Been on the mats lately, ${athleteName}? Your last logged roll was ${daysAgo} day${daysAgo > 1 ? 's' : ''} ago (${latestDate}). Log today's session to keep your streak and feedback sharp!`
+        };
+      }
+      return { needsReminder: false, title: "", msg: "" };
+    }
+
     // ==================== PREMIUM DECLUTTERED HOME DASHBOARD ====================
     function renderHome() {
       document.getElementById("header-logo-slot").innerHTML = GAMEFIGHT_SVG;
       document.getElementById("header-user-sub").textContent = `${state.profile.name || 'Athlete'} • ${state.profile.belt}`;
       document.getElementById("header-belt-visual").innerHTML = renderBeltHTML(state.profile.belt, state.profile.stripes);
+
+      // Coach Rafa Reminder Banner on Home
+      const reminder = getRollReminderStatus();
+      const nudgeBox = document.getElementById("coach-rafa-reminder");
+      if (reminder.needsReminder) {
+        nudgeBox.classList.remove("hidden");
+        nudgeBox.innerHTML = `
+          <div class="flex-between">
+            <div style="flex:1;">
+              <div style="font-size:11px;font-weight:800;color:#fcd34d;text-transform:uppercase;letter-spacing:0.4px;">📣 ${reminder.title}</div>
+              <div style="font-size:12.5px;color:#f1f5f9;margin-top:3px;">${reminder.msg}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="switchTab('diary')">Log Roll</button>
+          </div>`;
+      } else {
+        nudgeBox.classList.add("hidden");
+      }
 
       let totalHits = 0;
       Object.values(state.moveHits).forEach(h => { totalHits += (h.train || 0) + (h.comp || 0); });
@@ -2433,7 +2741,7 @@
       renderHome();
     }
 
-    // ==================== POSITIONS, SUBMISSIONS, SWEEPS, JUDO & TAKEDOWNS ====================
+    // ==================== POSITIONS, SUBMISSIONS, SWEEPS, PASSES, JUDO & TAKEDOWNS ====================
     function initPositionPills() {
       document.getElementById("move-pos-pills").innerHTML = ALL_POSITIONS.map(p => `
         <button type="button" class="pill ${moveFilters.pos === p ? 'active' : ''}" onclick="setMoveFilter('pos','${p}',this)">${p}</button>
@@ -2476,7 +2784,7 @@
 
       document.getElementById("moves-list").innerHTML = filtered.map(m => {
         const hits = state.moveHits[m.id] || { train: 0, comp: 0 };
-        const catBadge = m.cat === "Submission" ? "badge-red" : (m.cat === "Sweep" ? "badge-green" : (m.cat === "Judo Throw" ? "badge-purple" : "badge-amber"));
+        const catBadge = m.cat === "Submission" ? "badge-red" : (m.cat === "Sweep" ? "badge-green" : (m.cat === "Judo Throw" ? "badge-purple" : (m.cat === "Guard Pass" ? "badge-blue" : "badge-amber")));
         return `
         <div class="card" style="cursor:pointer;" onclick="openMoveModal('${m.id}')">
           <div class="flex-between mb-2">
@@ -2653,18 +2961,30 @@
     }
 
     function populateMoveSelect() {
-      const subOptions = `<option value="">-- None --</option>` +
+      const subHitOptions = `<option value="">-- None --</option>` +
         MOVES_DB.filter(m => m.cat === "Submission").map(m => `<option value="${m.id}">${m.name}</option>`).join("");
-      const sweepOptions = `<option value="">-- None --</option>` +
+      const sweepHitOptions = `<option value="">-- None --</option>` +
         MOVES_DB.filter(m => m.cat !== "Submission").map(m => `<option value="${m.id}">${m.name} (${m.cat})</option>`).join("");
+      const subByOptions = `<option value="">-- None --</option>` +
+        SUB_OPTIONS_LIST.map(s => `<option value="${s}">${s}</option>`).join("");
+      const passByOptions = `<option value="">-- None --</option>` +
+        PASS_OPTIONS_LIST.map(p => `<option value="${p}">${p}</option>`).join("");
 
       ["log-sub-hit", "edit-log-sub-hit"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = subOptions;
+        if (el) el.innerHTML = subHitOptions;
       });
       ["log-sweep-hit", "edit-log-sweep-hit"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = sweepOptions;
+        if (el) el.innerHTML = sweepHitOptions;
+      });
+      ["log-sub-by", "edit-log-sub-by"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = subByOptions;
+      });
+      ["log-passed-by", "edit-log-passed-by"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = passByOptions;
       });
     }
 
@@ -2672,13 +2992,13 @@
       const date = document.getElementById("log-date").value || new Date().toISOString().slice(0, 10);
       const type = document.getElementById("log-type").value;
       const subId = document.getElementById("log-sub-hit").value;
-      const subBy = document.getElementById("log-sub-by").value.trim();
+      const subBy = document.getElementById("log-sub-by").value;
       const sweepId = document.getElementById("log-sweep-hit").value;
-      const passedBy = document.getElementById("log-passed-by").value.trim();
+      const passedBy = document.getElementById("log-passed-by").value;
       const notes = document.getElementById("log-notes").value.trim();
 
       if (!subId && !subBy && !sweepId && !passedBy && !notes) {
-        alert("Fill in at least one roll detail (Sub Hit, Sub Caught By, Sweep Hit, or Guard Passed By) before saving.");
+        alert("Select at least one roll detail (Sub Hit, Sub Caught By, Sweep Hit, or Guard Passed By) before saving.");
         return;
       }
 
@@ -2735,9 +3055,23 @@
       document.getElementById("edit-log-date").value = entry.date || "";
       document.getElementById("edit-log-type").value = entry.type || "Gi Class";
       document.getElementById("edit-log-sub-hit").value = entry.subId || entry.moveId || "";
-      document.getElementById("edit-log-sub-by").value = entry.subBy || entry.caughtPos || "";
+
+      const subByEl = document.getElementById("edit-log-sub-by");
+      const subByVal = entry.subBy || entry.caughtPos || "";
+      if (subByVal && !Array.from(subByEl.options).some(o => o.value === subByVal)) {
+        subByEl.add(new Option(subByVal, subByVal));
+      }
+      subByEl.value = subByVal;
+
       document.getElementById("edit-log-sweep-hit").value = entry.sweepId || "";
-      document.getElementById("edit-log-passed-by").value = entry.passedBy || "";
+
+      const passByEl = document.getElementById("edit-log-passed-by");
+      const passByVal = entry.passedBy || "";
+      if (passByVal && !Array.from(passByEl.options).some(o => o.value === passByVal)) {
+        passByEl.add(new Option(passByVal, passByVal));
+      }
+      passByEl.value = passByVal;
+
       document.getElementById("edit-log-notes").value = entry.notes || "";
       document.getElementById("diary-edit-modal").classList.remove("hidden");
     }
@@ -2750,9 +3084,9 @@
       const date = document.getElementById("edit-log-date").value || oldEntry.date;
       const type = document.getElementById("edit-log-type").value;
       const subId = document.getElementById("edit-log-sub-hit").value;
-      const subBy = document.getElementById("edit-log-sub-by").value.trim();
+      const subBy = document.getElementById("edit-log-sub-by").value;
       const sweepId = document.getElementById("edit-log-sweep-hit").value;
-      const passedBy = document.getElementById("edit-log-passed-by").value.trim();
+      const passedBy = document.getElementById("edit-log-passed-by").value;
       const notes = document.getElementById("edit-log-notes").value.trim();
 
       if (!subId && !subBy && !sweepId && !passedBy && !notes) {
@@ -2760,7 +3094,6 @@
         return;
       }
 
-      // Roll back previous move hit counters, then apply updated ones
       adjustDiaryCounters(oldEntry, -1);
 
       const foundSub = subId ? MOVES_DB.find(m => m.id === subId) : null;
@@ -2818,18 +3151,19 @@
                 <div style="color:#fda4af;font-weight:700;">✕ Sub By: ${entry.subBy || entry.caughtPos || '—'}</div>
               </div>
               <div>
-                <div style="color:#93c5fd;font-weight:700;">✓ Sweep/Throw: ${entry.sweepName || '—'}</div>
+                <div style="color:#93c5fd;font-weight:700;">✓ Sweep/Pass: ${entry.sweepName || '—'}</div>
                 <div style="color:#fcd34d;font-weight:700;">✕ Passed By: ${entry.passedBy || '—'}</div>
               </div>
             </div>
             ${entry.notes ? `<p style="font-size:12.5px;margin-top:6px;color:#cbd5e1;border-top:1px solid var(--border);padding-top:5px;">${entry.notes}</p>` : ''}
           </div>`).join("")
-        : `<p class="muted">No roll logs yet. Fill in Date, Sub Hit/By, and Sweeps Hit/Passed By above.</p>`;
+        : `<p class="muted">No roll logs yet. Select Date, Sub Hit/By, and Sweeps Hit/Passed By above.</p>`;
     }
 
-    // ==================== COACH RAFA: LONGITUDINAL HABIT & COMFORT-ZONE ENGINE ====================
+    // ==================== COACH RAFA: REMINDERS, LONGITUDINAL HABITS & COMFORT-ZONE PUSH ====================
     function runAiCoach() {
       const athleteName = state.profile.name || "Champ";
+      const reminder = getRollReminderStatus();
       const plannedDays = DAYS_ORDER.filter(d => state.weeklyPlan[d] && state.weeklyPlan[d].type);
       const completedDays = plannedDays.filter(d => state.weeklyPlan[d].done);
       const hasMobility = plannedDays.some(d => state.weeklyPlan[d].type.includes("Mobility") || state.weeklyPlan[d].type.includes("Solo"));
@@ -2848,8 +3182,8 @@
       state.diary.forEach(e => {
         const sb = (e.subBy || e.caughtPos || "").trim();
         const pb = (e.passedBy || "").trim();
-        if (sb) subByCounts[sb.toLowerCase()] = (subByCounts[sb.toLowerCase()] || 0) + 1;
-        if (pb) passedByCounts[pb.toLowerCase()] = (passedByCounts[pb.toLowerCase()] || 0) + 1;
+        if (sb) subByCounts[sb] = (subByCounts[sb] || 0) + 1;
+        if (pb) passedByCounts[pb] = (passedByCounts[pb] || 0) + 1;
       });
 
       const topSubLeak = Object.entries(subByCounts).sort((a, b) => b[1] - a[1])[0];
@@ -2861,7 +3195,7 @@
         goodPoints.push(`Your A-game weapon <strong>${topMove.name}</strong> (${topMove.total} total hits) is working reliably on the mats.`);
       }
       if (plannedDays.length > 0) {
-        goodPoints.push(`Good mat discipline: ${plannedDays.length} session(s) planned this week (${completedDays.length} ticked off).`);
+        goodPoints.push(`Solid structure: ${plannedDays.length} session(s) planned this week (${completedDays.length} ticked off).`);
       }
       if (state.diary.length >= 2) {
         goodPoints.push(`You've logged ${state.diary.length} sessions—giving Coach Rafa enough roll history to spot real trends.`);
@@ -2873,17 +3207,20 @@
       // 2. What to Work On (Defensive leaks over time)
       const workOnPoints = [];
       if (topSubLeak) {
-        workOnPoints.push(`You've been caught with <strong>${topSubLeak[0]}</strong> (${topSubLeak[1]}x in your logs)—drill early posture/frame defense before the lock settles.`);
+        workOnPoints.push(`You've been caught with <strong>${topSubLeak[0]}</strong> (${topSubLeak[1]}x in your logs)—drill early posture and frame defense before the lock settles.`);
       }
       if (topPassLeak) {
         workOnPoints.push(`Your guard has been passed via <strong>${topPassLeak[0]}</strong> (${topPassLeak[1]}x)—start positional sparring from bottom guard focusing on hip escapes and knee-shield recovery.`);
       }
       if (workOnPoints.length === 0) {
-        workOnPoints.push("Record which submissions catch you and which passes beat your guard in the Diary so I can map your defensive priorities.");
+        workOnPoints.push("Select which submissions catch you and which passes beat your guard in the Diary dropdowns so I can map your defensive priorities.");
       }
 
-      // 3. Where to Improve (Comfort-zone push + missing game layers)
+      // 3. Where to Improve (Roll Reminder + Comfort-Zone Push)
       const improvePoints = [];
+      if (reminder.needsReminder) {
+        improvePoints.push(`<strong>Log Reminder:</strong> ${reminder.msg}`);
+      }
       if (topMove && topMove.total >= 3 && (rankedMoves.length === 1 || topMove.total / Math.max(1, totalMoveHits) >= 0.45)) {
         const alternative = topMove.id === "americana"
           ? "Kimura, Armbar, or Arm Triangle when they defend the wrist"
@@ -2904,7 +3241,7 @@
       }
 
       document.getElementById("ai-coach-output").innerHTML = `
-        <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px;font-style:italic;">"Alright ${athleteName}, I've reviewed your ${state.diary.length} logged session(s) and ${totalMoveHits} total move hits. Here's where your game stands:"</div>
+        <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px;font-style:italic;">"Alright ${athleteName}, I've reviewed your ${state.diary.length} logged session(s) and ${totalMoveHits} total move hits. Here's my corner breakdown:"</div>
         <div class="card-sub mb-2" style="border-left:4px solid #10b981;">
           <div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;">1. What's Good</div>
           <ul style="padding-left:16px;font-size:13px;margin-top:4px;">${goodPoints.map(p => `<li>${p}</li>`).join("")}</ul>
@@ -2914,7 +3251,7 @@
           <ul style="padding-left:16px;font-size:13px;margin-top:4px;">${workOnPoints.map(p => `<li>${p}</li>`).join("")}</ul>
         </div>
         <div class="card-sub" style="border-left:4px solid #e11d48;">
-          <div style="font-size:12px;font-weight:800;color:#fda4af;text-transform:uppercase;">3. Where to Improve (Next Level)</div>
+          <div style="font-size:12px;font-weight:800;color:#fda4af;text-transform:uppercase;">3. Where to Improve & Reminders</div>
           <ul style="padding-left:16px;font-size:13px;margin-top:4px;">${improvePoints.map(p => `<li>${p}</li>`).join("")}</ul>
         </div>
       `;
@@ -3042,9 +3379,9 @@
       renderExercises();
     }
 
-    // ==================== TOOLS: ROUND TIMER, STUDY, NO-GI, RULES, BACKUP ====================
+    // ==================== TOOLS: ROUND TIMER, RULES & BELT LEGALITY, STUDY, NO-GI, BACKUP ====================
     function setToolSub(sub, btn) {
-      ["timer", "study", "nogi", "rules", "backup"].forEach(s => document.getElementById("tool-" + s).classList.add("hidden"));
+      ["timer", "rules", "study", "nogi", "backup"].forEach(s => document.getElementById("tool-" + s).classList.add("hidden"));
       document.getElementById("tool-" + sub).classList.remove("hidden");
       Array.from(btn.parentElement.children).forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
@@ -3136,6 +3473,13 @@
       phaseEl.style.color = rIsRest ? "#fcd34d" : "#6ee7b7";
     }
 
+    function setRulesBeltFilter(val, btn) {
+      rulesBeltFilter = val;
+      Array.from(btn.parentElement.children).forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderNoGiAndRules();
+    }
+
     function setStudyFilter(val, btn) {
       studyFilter = val;
       Array.from(btn.parentElement.children).forEach(c => c.classList.remove("active"));
@@ -3201,13 +3545,26 @@
         </div>
       `).join("");
 
-      document.getElementById("rulesets-list").innerHTML = RULESETS_DB.map(r => `
+      document.getElementById("rulesets-list").innerHTML = RULESETS_DB.map(r => {
+        const matchingBelts = r.belts.filter(b => rulesBeltFilter === "All" || b.rank === "All Belts" || b.rank === rulesBeltFilter);
+        return `
         <div class="card">
-          <div style="font-size:16px;font-weight:800;color:#fda4af;margin-bottom:4px;">${r.org}</div>
-          <div class="card-sub mb-2" style="font-size:12px;"><strong>Points:</strong> ${r.scoring}</div>
-          <div style="font-size:12px;color:#cbd5e1;"><strong>Submission Legality:</strong> ${r.legality}</div>
-        </div>
-      `).join("");
+          <div style="font-size:16px;font-weight:900;color:#fda4af;margin-bottom:4px;">${r.org}</div>
+          <div class="card-sub mb-2" style="font-size:12px;"><strong>Points & Scoring:</strong> ${r.scoring}</div>
+          <div class="rule-grid">
+            ${matchingBelts.map(b => `
+              <div class="rule-row">
+                <div class="flex-between mb-1">
+                  <span class="badge badge-blue">${b.rank} Belt</span>
+                  <span class="badge badge-amber">Match: ${b.time}</span>
+                </div>
+                <div style="color:#6ee7b7;margin-bottom:3px;"><strong>✓ Allowed:</strong> ${b.allowed}</div>
+                <div style="color:#fda4af;"><strong>✕ Not Allowed:</strong> ${b.banned}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+      }).join("");
     }
 
     function exportBackup() {
@@ -3291,6 +3648,7 @@
       renderWeeklyPlan();
       populateMoveSelect();
       renderDiaryHistory();
+      runAiCoach();
       renderExercises();
       renderStudy();
       renderNoGiAndRules();
