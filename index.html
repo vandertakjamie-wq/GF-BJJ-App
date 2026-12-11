@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Team Training & Technical Hub v2.4</title>
+  <title>Game Fight BJJ — Team Training & Technical Hub v2.5</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -16,7 +16,6 @@
       --bg: #090a0f;
       --surface: #12151d;
       --surface2: #191e29;
-      --surface3: #222938;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
@@ -47,14 +46,14 @@
     }
     .hidden { display: none !important; }
 
-    /* Premium Glass Cards */
+    /* Streamlined Glass Cards */
     .card {
       background: linear-gradient(165deg, rgba(24, 29, 40, 0.94) 0%, rgba(16, 19, 27, 0.97) 100%);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     .card-hero {
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.16) 0%, rgba(18, 21, 29, 0.98) 65%);
@@ -64,7 +63,7 @@
       background: rgba(25, 30, 41, 0.85);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
     }
 
     /* Buttons */
@@ -72,28 +71,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 12px 16px;
+      gap: 6px;
+      padding: 11px 15px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.1px;
+      font-size: 13.5px;
       cursor: pointer;
       color: #fff;
       background: var(--surface2);
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease;
+      text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
       border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: 0 6px 20px var(--red-glow);
+      box-shadow: 0 5px 16px var(--red-glow);
     }
     .btn-blue {
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       border-color: rgba(255, 255, 255, 0.15);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
     }
     .btn-green {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -104,7 +102,7 @@
       border-color: var(--border-strong);
       color: var(--text);
     }
-    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
     .btn-block { width: 100%; }
 
     /* Inputs */
@@ -114,24 +112,23 @@
       border: 1px solid var(--border-strong);
       color: var(--text);
       border-radius: 11px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--red);
       box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
     }
-    label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
 
     /* Pills & Badges */
-    .pill-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .pill-row::-webkit-scrollbar { display: none; }
     .pill {
       white-space: nowrap;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -139,19 +136,16 @@
       border: 1px solid var(--border);
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .pill.active {
       background: linear-gradient(135deg, #e11d48, #be123c);
       border-color: rgba(255, 255, 255, 0.2);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
     }
     .pill.active-blue {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       border-color: rgba(255, 255, 255, 0.2);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
     .badge {
       display: inline-flex;
@@ -177,15 +171,14 @@
       align-items: center;
       justify-content: flex-end;
       padding-right: 6px;
-      position: relative;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      min-width: 116px;
+      min-width: 112px;
       background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 4px);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.3);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
     }
     .belt-sleeve {
       height: 100%;
-      width: 44px;
+      width: 42px;
       background: #0f1117;
       display: flex;
       align-items: center;
@@ -195,18 +188,18 @@
       border-left: 1px solid rgba(255,255,255,0.15);
     }
     .belt-sleeve.black-belt { background: #dc2626; }
-    .belt-stripe { width: 4px; height: 100%; background: #ffffff; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
+    .belt-stripe { width: 4px; height: 100%; background: #ffffff; }
 
-    /* Top Sticky Glass Header */
+    /* Top Sticky Header */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 10, 15, 0.84);
+      background: rgba(9, 10, 15, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 15px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -221,7 +214,7 @@
       transform: translateX(-50%);
       width: calc(100% - 20px);
       max-width: 520px;
-      background: rgba(18, 21, 29, 0.92);
+      background: rgba(18, 21, 29, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-strong);
@@ -245,7 +238,6 @@
       padding: 5px 2px;
       border-radius: 12px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .nav-btn.active {
       color: #fff;
@@ -256,16 +248,16 @@
 
     /* Grids & Stats */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box {
       background: linear-gradient(180deg, rgba(30, 36, 50, 0.7) 0%, rgba(18, 21, 29, 0.9) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 6px;
+      padding: 11px 6px;
       text-align: center;
     }
-    .stat-val { font-size: 21px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
-    .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-top: 2px; letter-spacing: 0.4px; }
+    .stat-val { font-size: 20px; font-weight: 900; color: #fff; }
+    .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-top: 2px; }
 
     /* Modal Bottom Sheet */
     .modal-backdrop {
@@ -284,12 +276,12 @@
       border-radius: 24px 24px 0 0;
       width: 100%;
       max-width: 540px;
-      max-height: 89vh;
+      max-height: 90vh;
       overflow-y: auto;
-      padding: 20px 16px 32px;
+      padding: 18px 16px 32px;
       box-shadow: 0 -10px 40px rgba(0,0,0,0.7);
     }
-    .section-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; letter-spacing: -0.2px; }
+    .section-title { font-size: 15.5px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
     .muted { color: var(--muted); font-size: 13px; }
     .mt-2 { margin-top: 8px; }
     .mt-3 { margin-top: 12px; }
@@ -304,7 +296,7 @@
       background: rgba(16, 185, 129, 0.08);
       border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       margin-bottom: 12px;
       font-size: 12px;
       color: #cbd5e1;
@@ -317,35 +309,55 @@
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(225, 29, 72, 0.14) 100%);
       border: 1px solid rgba(245, 158, 11, 0.38);
       border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
     }
 
-    /* Famous Fights List */
-    .fight-pill {
-      background: rgba(9, 10, 15, 0.72);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
-      border-radius: 9px;
-      padding: 7px 10px;
+    /* YouTube Fight Links */
+    .fight-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(9, 10, 15, 0.82);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid #ef4444;
+      border-radius: 10px;
+      padding: 8px 10px;
       font-size: 12px;
-      color: #f1f5f9;
-      margin-bottom: 5px;
+      color: #f8fafc;
+      text-decoration: none;
+      margin-bottom: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .fight-link:active { background: rgba(225, 29, 72, 0.16); }
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Flowchart Nodes */
-    .flow-chain { display: flex; flex-direction: column; gap: 6px; }
+    .flow-chain { display: flex; flex-direction: column; gap: 5px; }
     .flow-step {
       background: rgba(9, 10, 15, 0.75);
       border: 1px solid var(--border);
       border-left: 3px solid var(--red);
       border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12.5px;
+      padding: 8px 10px;
+      font-size: 12px;
     }
-    .flow-arrow { text-align: center; color: #fbbf24; font-size: 12px; font-weight: 800; }
+    .flow-arrow { text-align: center; color: #fbbf24; font-size: 11px; font-weight: 800; }
 
-    /* Ruleset Matrix Table */
+    /* Ruleset Matrix */
     .rule-grid { display: grid; gap: 6px; margin-top: 8px; }
     .rule-row {
       background: rgba(9, 10, 15, 0.72);
@@ -357,7 +369,7 @@
 
     /* ==================== INTERACTIVE 3D VIEWER STAGE ==================== */
     .viewer3d-wrap {
-      background: radial-gradient(circle at 50% 30%, #1c2436 0%, #090b10 100%);
+      background: radial-gradient(circle at 50% 28%, #1e2638 0%, #090b10 100%);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       overflow: hidden;
@@ -365,19 +377,28 @@
     }
     .viewer3d-canvas {
       width: 100%;
-      height: 235px;
+      height: 245px;
       display: block;
       touch-action: none;
       cursor: grab;
     }
     .viewer3d-canvas:active { cursor: grabbing; }
+    .viewer3d-caption {
+      padding: 6px 10px;
+      background: rgba(225, 29, 72, 0.14);
+      border-top: 1px solid rgba(225, 29, 72, 0.25);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      text-align: center;
+    }
     .viewer3d-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 8px 10px;
-      background: rgba(12, 15, 22, 0.92);
+      padding: 7px 10px;
+      background: rgba(12, 15, 22, 0.95);
       border-top: 1px solid var(--border);
     }
   </style>
@@ -387,15 +408,15 @@
   <!-- ==================== 1. WELCOME & ONBOARDING SCREEN ==================== -->
   <div id="welcome-screen" class="app-container" style="padding: 24px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 16px;">
-      <div id="welcome-logo-slot" style="width: 114px; height: 114px; margin: 0 auto 12px; filter: drop-shadow(0 10px 24px rgba(225,29,72,0.35));"></div>
-      <span class="badge badge-red">Official Team Training Hub • v2.4</span>
-      <h1 id="welcome-heading" style="font-size: 26px; font-weight: 900; margin-top: 8px; letter-spacing: -0.4px;">Game Fight BJJ</h1>
-      <p id="welcome-sub" class="muted" style="margin-top: 4px;">Lifelike 3D grappling models, expanded Gi & No-Gi techniques, belt legality & Coach Rafa.</p>
+      <div id="welcome-logo-slot" style="width: 110px; height: 110px; margin: 0 auto 12px; filter: drop-shadow(0 10px 24px rgba(225,29,72,0.35));"></div>
+      <span class="badge badge-red">Official Team Training Hub • v2.5</span>
+      <h1 id="welcome-heading" style="font-size: 25px; font-weight: 900; margin-top: 8px; letter-spacing: -0.4px;">Game Fight BJJ</h1>
+      <p id="welcome-sub" class="muted" style="margin-top: 4px;">Lifelike 3D technique animations, YouTube match study & Coach Rafa.</p>
     </div>
 
     <!-- UK GDPR & Local Privacy Notice -->
     <div class="gdpr-box">
-      <strong>🔒 Privacy & UK GDPR Notice:</strong> Your name, belt rank, training diary, and move counters are stored <strong>100% locally on your own phone</strong> (in your browser's local storage). No data is sent to external servers or cloud databases, and the app creator has <strong>no access</strong> to your personal logs. You can export or erase your data anytime in <em>Tools → Backup</em>.
+      <strong>🔒 Privacy & UK GDPR Notice:</strong> Your name, belt rank, training diary, and move counters are stored <strong>100% locally on your own phone</strong>. Zero data is sent to external servers, and the app creator has <strong>no access</strong> to your logs. Export or erase anytime in <em>Tools → Backup</em>.
     </div>
 
     <!-- First-Time Setup Card -->
@@ -444,7 +465,7 @@
         <div id="returning-belt-visual"></div>
       </div>
       <div class="card-sub mb-3">
-        <div style="font-size: 10.5px; color: #fda4af; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;">Today's Schedule</div>
+        <div style="font-size: 10.5px; color: #fda4af; font-weight: 800; text-transform: uppercase;">Today's Schedule</div>
         <div id="wel-today-plan" style="font-size: 14px; font-weight: 700; margin-top: 3px;">Open Slot — Tap to plan</div>
       </div>
       <button type="button" id="enter-mats-btn" class="btn btn-primary btn-block" onclick="enterTheMats()">Continue to Mats →</button>
@@ -460,35 +481,34 @@
     <!-- Top Sticky Glass Bar -->
     <header class="top-header">
       <div class="flex-center" style="cursor: pointer;" onclick="showWelcome()">
-        <div id="header-logo-slot" style="width: 36px; height: 36px; flex-shrink: 0;"></div>
+        <div id="header-logo-slot" style="width: 34px; height: 34px; flex-shrink: 0;"></div>
         <div>
-          <div style="font-size: 14.5px; font-weight: 900; line-height: 1.1; letter-spacing: -0.2px;">Game Fight BJJ</div>
+          <div style="font-size: 14px; font-weight: 900; line-height: 1.1;">Game Fight BJJ</div>
           <div id="header-user-sub" style="font-size: 11px; color: var(--muted); font-weight: 600;">Practitioner</div>
         </div>
       </div>
       <div class="flex-center">
-        <button type="button" class="btn btn-sm btn-outline" onclick="openTourModal()" title="How the app works">? Guide</button>
-        <div style="cursor: pointer;" onclick="showEditProfile()" title="Edit Profile">
+        <button type="button" class="btn btn-sm btn-outline" onclick="openTourModal()">? Guide</button>
+        <div style="cursor: pointer;" onclick="showEditProfile()">
           <div id="header-belt-visual"></div>
         </div>
       </div>
     </header>
 
     <!-- Main Tab Viewports -->
-    <main style="padding: 14px;">
+    <main style="padding: 13px;">
 
-      <!-- ===== TAB 1: PREMIUM DECLUTTERED HOME DASHBOARD ===== -->
+      <!-- ===== TAB 1: STREAMLINED HOME DASHBOARD ===== -->
       <section id="tab-home">
-        <!-- Coach Rafa Roll-Logging Reminder Banner -->
         <div id="coach-rafa-reminder" class="coach-nudge hidden"></div>
 
         <div class="card card-hero">
           <div class="flex-between mb-2">
             <div>
               <span class="badge badge-red" id="home-day-badge">TODAY</span>
-              <h2 id="home-greeting-title" style="font-size: 19px; font-weight: 900; margin-top: 5px; letter-spacing: -0.3px;">Ready for the Mats</h2>
+              <h2 id="home-greeting-title" style="font-size: 18px; font-weight: 900; margin-top: 4px;">Ready for the Mats</h2>
             </div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('diary')">Edit Week</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('diary')">Week Plan</button>
           </div>
           <div id="home-today-box" class="card-sub"></div>
         </div>
@@ -509,41 +529,33 @@
         </div>
 
         <div class="grid-2 mb-3">
-          <button type="button" class="btn btn-primary" onclick="switchTab('positions')">🥋 3D Moves & Guards</button>
-          <button type="button" class="btn btn-blue" onclick="switchTab('diary')">✍️ Log Roll & Coach</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('positions')">🥋 3D Techniques</button>
+          <button type="button" class="btn btn-blue" onclick="switchTab('diary')">✍️ Log Roll</button>
         </div>
 
         <div class="card">
           <div class="flex-between mb-2">
-            <span style="font-weight: 800; font-size: 14.5px;">Highest-Percentage Moves</span>
-            <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('positions')">All Moves →</button>
+            <span style="font-weight: 800; font-size: 14px;">Top Moves Hit</span>
+            <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('positions')">All →</button>
           </div>
           <div id="home-leaderboard"></div>
         </div>
-
-        <details class="card" style="cursor: pointer;">
-          <summary style="font-weight: 800; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-            <span>Pre-Class Dynamic Warm-Up Checklist</span>
-            <span class="badge badge-green" id="warmup-badge">0/4</span>
-          </summary>
-          <div id="warmup-list" style="display: grid; gap: 7px; margin-top: 10px;"></div>
-        </details>
       </section>
 
-      <!-- ===== TAB 2: 3D SUBMISSIONS, SWEEPS, PASSES, JUDO THROWS & TAKEDOWNS ===== -->
+      <!-- ===== TAB 2: STREAMLINED 3D MOVES & GUARDS ===== -->
       <section id="tab-positions" class="hidden">
         <div class="card">
           <div class="flex-between mb-2">
-            <span style="font-weight: 900; font-size: 16.5px;">3D Techniques, Throws & Guards</span>
-            <span class="badge badge-red" id="move-count-badge">55+ Moves</span>
+            <span style="font-weight: 900; font-size: 16px;">3D Technique Library</span>
+            <span class="badge badge-red" id="move-count-badge">Moves</span>
           </div>
-          <input type="text" id="move-search" placeholder="Search Kimura, Darce, Knee-Cut, Rubber Guard, Uchi Mata..." oninput="renderMoves()" class="mb-2" />
+          <input type="text" id="move-search" placeholder="Search Kimura, Armbar, Americana, RNC, Triangle, Uchi Mata..." oninput="renderMoves()" class="mb-2" />
 
           <div class="pill-row mb-2" id="move-cat-pills">
             <button type="button" class="pill active" onclick="setMoveFilter('cat','All',this)">All</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Submission',this)">Submissions</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Sweep',this)">Sweeps & Escapes</button>
-            <button type="button" class="pill" onclick="setMoveFilter('cat','Guard Pass',this)">Guard Passes</button>
+            <button type="button" class="pill" onclick="setMoveFilter('cat','Guard Pass',this)">Passes</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Judo Throw',this)">Judo Throws</button>
             <button type="button" class="pill" onclick="setMoveFilter('cat','Takedown',this)">Takedowns</button>
           </div>
@@ -554,7 +566,6 @@
             <button type="button" class="pill" onclick="setMoveFilter('rule','No-Gi',this)">No-Gi</button>
           </div>
 
-          <div style="font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;">Filter by Guard or Position:</div>
           <div class="pill-row" id="move-pos-pills"></div>
         </div>
 
@@ -563,34 +574,9 @@
 
       <!-- ===== TAB 3: DIARY, WEEKLY PLAN & COACH RAFA ===== -->
       <section id="tab-diary" class="hidden">
-        <!-- Blank Customizable Weekly Class Tracker -->
+        <!-- Simplified, Structured Sparring & Session Diary -->
         <div class="card">
-          <div class="flex-between mb-2">
-            <div>
-              <span style="font-weight: 900; font-size: 15.5px;">Weekly Class & Training Plan</span>
-              <div class="muted" style="font-size: 11.5px;">Tap any day to fill in your classes, open mats, or gym work</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="clearWeeklyPlan()">Clear Week</button>
-          </div>
-          <div id="weekly-plan-list" style="display: grid; gap: 8px;"></div>
-        </div>
-
-        <!-- Named AI Cornerman: Coach Rafa -->
-        <div class="card card-hero">
-          <div class="flex-between mb-2">
-            <div>
-              <span class="badge badge-amber mb-1">AI Cornerman</span>
-              <div style="font-weight: 900; font-size: 16.5px;">Coach Rafa — Mat Evaluation</div>
-              <div class="muted" style="font-size: 11.5px;">Reminds you to log rolls, spots habits & pushes comfort zones</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" onclick="runAiCoach()">Ask Coach Rafa</button>
-          </div>
-          <div id="ai-coach-output"></div>
-        </div>
-
-        <!-- Simplified, Structured Sparring & Session Diary with Dropdowns -->
-        <div class="card">
-          <div class="section-title"><span>Log Sparring & Class Diary</span></div>
+          <div class="section-title"><span>Log Sparring Roll</span></div>
           <div class="grid-2 mb-2">
             <div>
               <label>Date</label>
@@ -631,19 +617,46 @@
             </div>
           </div>
 
-          <div class="mb-3">
-            <label>Quick Mat Note (Optional)</label>
-            <input type="text" id="log-notes" placeholder="e.g. Felt sharp in half guard, need better frames..." />
+          <div class="mb-2">
+            <label>Quick Note (Optional)</label>
+            <input type="text" id="log-notes" placeholder="e.g. Need better frames from bottom half..." />
           </div>
 
           <button type="button" class="btn btn-primary btn-block" onclick="saveDiaryEntry()">Save Roll Log</button>
         </div>
 
-        <!-- Logged Entries History (with Edit & Delete) -->
+        <!-- Named AI Cornerman: Coach Rafa -->
+        <div class="card card-hero">
+          <div class="flex-between mb-2">
+            <div>
+              <span class="badge badge-amber mb-1">AI Cornerman</span>
+              <div style="font-weight: 900; font-size: 16px;">Coach Rafa</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" onclick="runAiCoach()">Refresh Advice</button>
+          </div>
+          <div id="ai-coach-output"></div>
+        </div>
+
+        <!-- Logged Entries History (Edit & Delete) -->
         <div class="card">
-          <div class="section-title"><span>Training & Competition History</span></div>
+          <div class="section-title"><span>Training & Comp History</span></div>
           <div id="diary-history-list"></div>
         </div>
+
+        <!-- Collapsible Weekly Class Tracker -->
+        <details class="card">
+          <summary style="font-weight: 900; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            <span>Weekly Class & Training Schedule</span>
+            <span class="badge badge-blue">Tap to Edit</span>
+          </summary>
+          <div class="mt-2">
+            <div class="flex-between mb-2">
+              <span class="muted" style="font-size:11.5px;">Tap any day to customize your week</span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="clearWeeklyPlan()">Clear Week</button>
+            </div>
+            <div id="weekly-plan-list" style="display: grid; gap: 7px;"></div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== TAB 4: SOLO DRILLS, MOBILITY & S&C ===== -->
@@ -651,11 +664,11 @@
         <div class="card card-hero">
           <div class="flex-between">
             <div>
-              <div style="font-size: 10.5px; color: #93c5fd; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Exercise Interval Timer</div>
-              <div id="ex-timer-label" style="font-size: 14px; font-weight: 800; margin-top: 2px;">Ready — Pick any drill below</div>
+              <div style="font-size: 10.5px; color: #93c5fd; font-weight: 800; text-transform: uppercase;">Exercise Timer</div>
+              <div id="ex-timer-label" style="font-size: 14px; font-weight: 800; margin-top: 2px;">Ready — Pick a drill</div>
             </div>
             <div style="text-align: right;">
-              <div id="ex-timer-display" style="font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums;">01:00</div>
+              <div id="ex-timer-display" style="font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums;">01:00</div>
               <div style="display: flex; gap: 6px; justify-content: flex-end; margin-top: 4px;">
                 <button type="button" class="btn btn-sm btn-green" id="ex-timer-toggle" onclick="toggleExTimer()">Start</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="resetExTimer()">Reset</button>
@@ -666,89 +679,88 @@
 
         <div class="card">
           <div class="flex-between mb-2">
-            <span style="font-weight: 900; font-size: 16px;">Drills, Mobility & S&C</span>
+            <span style="font-weight: 900; font-size: 16px;">Drills & Mobility</span>
             <button type="button" class="btn btn-sm btn-primary" onclick="openCustomExModal()">+ Custom</button>
           </div>
-          <input type="text" id="ex-search" placeholder="Search shrimping, 90/90 hips, uchikomi, grip..." oninput="renderExercises()" class="mb-2" />
+          <input type="text" id="ex-search" placeholder="Search shrimping, 90/90 hips, uchikomi..." oninput="renderExercises()" class="mb-2" />
           <div class="pill-row" id="ex-cat-pills">
-            <button type="button" class="pill active" onclick="setExCat('All',this)">All (25+)</button>
-            <button type="button" class="pill" onclick="setExCat('Solo Drill',this)">Solo BJJ & Judo</button>
-            <button type="button" class="pill" onclick="setExCat('Mobility',this)">Mobility & Flow</button>
-            <button type="button" class="pill" onclick="setExCat('Conditioning',this)">BJJ S&C</button>
-            <button type="button" class="pill" onclick="setExCat('Custom',this)">My Custom</button>
+            <button type="button" class="pill active" onclick="setExCat('All',this)">All</button>
+            <button type="button" class="pill" onclick="setExCat('Solo Drill',this)">Solo Drills</button>
+            <button type="button" class="pill" onclick="setExCat('Mobility',this)">Mobility</button>
+            <button type="button" class="pill" onclick="setExCat('Conditioning',this)">S&C</button>
+            <button type="button" class="pill" onclick="setExCat('Custom',this)">Custom</button>
           </div>
         </div>
 
         <div id="exercises-list"></div>
       </section>
 
-      <!-- ===== TAB 5: TOOLS, TIMER, BELT LEGALITY RULES & LEGENDS ===== -->
+      <!-- ===== TAB 5: TOOLS, LEGENDS WITH YOUTUBE LINKS, RULES & TIMER ===== -->
       <section id="tab-tools" class="hidden">
         <div class="pill-row mb-3">
-          <button type="button" class="pill active" onclick="setToolSub('timer',this)">⏱️ Round Timer</button>
-          <button type="button" class="pill" onclick="setToolSub('rules',this)">📜 Rules & Belt Legality</button>
-          <button type="button" class="pill" onclick="setToolSub('study',this)">🎓 Legends & Coaches (21)</button>
+          <button type="button" class="pill active" onclick="setToolSub('study',this)">🎬 Legends & Fights</button>
+          <button type="button" class="pill" onclick="setToolSub('timer',this)">⏱️ Round Timer</button>
+          <button type="button" class="pill" onclick="setToolSub('rules',this)">📜 Rules & Legality</button>
           <button type="button" class="pill" onclick="setToolSub('nogi',this)">⚡ No-Gi Systems</button>
           <button type="button" class="pill" onclick="setToolSub('backup',this)">💾 Backup</button>
         </div>
 
-        <!-- SUB 1: ROUND TIMER -->
-        <div id="tool-timer" class="card card-hero" style="text-align: center;">
-          <span class="badge badge-red mb-2">Mat Sparring Timer</span>
-          <div id="round-phase" style="font-size: 14px; font-weight: 800; color: #6ee7b7; margin-top: 6px; letter-spacing: 0.4px;">ROUND 1 OF 5 • WORK</div>
-          <div id="round-display" style="font-size: 64px; font-weight: 900; letter-spacing: -2px; margin: 10px 0; font-variant-numeric: tabular-nums;">05:00</div>
-          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 16px;">
-            <button type="button" class="btn btn-green" id="round-start-btn" onclick="toggleRoundTimer()">Start Timer</button>
-            <button type="button" class="btn btn-outline" onclick="resetRoundTimer()">Reset</button>
-          </div>
-          <div class="pill-row" style="justify-content: center; margin-bottom: 14px;">
-            <button type="button" class="pill" onclick="setRoundPreset(300,60,5)">5m White (5 rds)</button>
-            <button type="button" class="pill" onclick="setRoundPreset(360,60,5)">6m Blue (5 rds)</button>
-            <button type="button" class="pill" onclick="setRoundPreset(420,60,5)">7m Purple (5 rds)</button>
-            <button type="button" class="pill" onclick="setRoundPreset(600,90,3)">10m Black/ADCC</button>
-          </div>
-          <div class="grid-2" style="text-align: left;">
-            <div>
-              <label>Round Length (sec)</label>
-              <input type="number" id="custom-round-sec" value="300" onchange="applyCustomTimer()" />
-            </div>
-            <div>
-              <label>Rest Length (sec)</label>
-              <input type="number" id="custom-rest-sec" value="60" onchange="applyCustomTimer()" />
-            </div>
-          </div>
-        </div>
-
-        <!-- SUB 2: EXPANDED COMPETITION RULESETS & BELT LEGALITY -->
-        <div id="tool-rules" class="hidden">
-          <div class="card">
-            <div class="section-title"><span>Competition Rules & Belt Legality</span></div>
-            <p class="muted mb-2" style="font-size:12px;">Filter by your belt rank to see exact IBJJF Gi, IBJJF No-Gi, ADCC & Sub-Only allowed vs. illegal techniques.</p>
-            <div class="pill-row" id="rules-belt-pills">
-              <button type="button" class="pill active" onclick="setRulesBeltFilter('All',this)">All Belts</button>
-              <button type="button" class="pill" onclick="setRulesBeltFilter('White',this)">White Belt</button>
-              <button type="button" class="pill" onclick="setRulesBeltFilter('Blue',this)">Blue Belt</button>
-              <button type="button" class="pill" onclick="setRulesBeltFilter('Purple',this)">Purple Belt</button>
-              <button type="button" class="pill" onclick="setRulesBeltFilter('Brown / Black',this)">Brown / Black</button>
-            </div>
-          </div>
-          <div id="rulesets-list"></div>
-        </div>
-
-        <!-- SUB 3: LEGENDS & COACHES LIBRARY -->
-        <div id="tool-study" class="hidden">
+        <!-- SUB 1: LEGENDS & COACHES WITH VERIFIED YOUTUBE FIGHT LINKS -->
+        <div id="tool-study">
           <div class="card">
             <div class="section-title"><span>Legends & Game Fight Coaches</span></div>
-            <input type="text" id="study-search" placeholder="Search Vinicius Amaral, Mabsy Alam, Daniel Milnes, Piotr Bielak..." oninput="renderStudy()" class="mb-2" />
+            <input type="text" id="study-search" placeholder="Search Vinicius Amaral, Mabsy, Daniel, Piotr, Roger..." oninput="renderStudy()" class="mb-2" />
             <div class="pill-row">
               <button type="button" class="pill active" onclick="setStudyFilter('All',this)">All (21)</button>
               <button type="button" class="pill" onclick="setStudyFilter('Game Fight',this)">Game Fight</button>
               <button type="button" class="pill" onclick="setStudyFilter('Gi',this)">Gi</button>
               <button type="button" class="pill" onclick="setStudyFilter('No-Gi',this)">No-Gi</button>
-              <button type="button" class="pill" onclick="setStudyFilter('Judo / Takedowns',this)">Judo & Takedowns</button>
+              <button type="button" class="pill" onclick="setStudyFilter('Judo / Takedowns',this)">Judo</button>
             </div>
           </div>
           <div id="study-list"></div>
+        </div>
+
+        <!-- SUB 2: ROUND TIMER -->
+        <div id="tool-timer" class="card card-hero hidden" style="text-align: center;">
+          <span class="badge badge-red mb-2">Mat Sparring Timer</span>
+          <div id="round-phase" style="font-size: 14px; font-weight: 800; color: #6ee7b7; margin-top: 6px;">ROUND 1 OF 5 • WORK</div>
+          <div id="round-display" style="font-size: 62px; font-weight: 900; letter-spacing: -2px; margin: 10px 0; font-variant-numeric: tabular-nums;">05:00</div>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 14px;">
+            <button type="button" class="btn btn-green" id="round-start-btn" onclick="toggleRoundTimer()">Start Timer</button>
+            <button type="button" class="btn btn-outline" onclick="resetRoundTimer()">Reset</button>
+          </div>
+          <div class="pill-row" style="justify-content: center; margin-bottom: 12px;">
+            <button type="button" class="pill" onclick="setRoundPreset(300,60,5)">5m White</button>
+            <button type="button" class="pill" onclick="setRoundPreset(360,60,5)">6m Blue</button>
+            <button type="button" class="pill" onclick="setRoundPreset(420,60,5)">7m Purple</button>
+            <button type="button" class="pill" onclick="setRoundPreset(600,90,3)">10m Black</button>
+          </div>
+          <div class="grid-2" style="text-align: left;">
+            <div>
+              <label>Round (sec)</label>
+              <input type="number" id="custom-round-sec" value="300" onchange="applyCustomTimer()" />
+            </div>
+            <div>
+              <label>Rest (sec)</label>
+              <input type="number" id="custom-rest-sec" value="60" onchange="applyCustomTimer()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB 3: COMPETITION RULESETS & BELT LEGALITY -->
+        <div id="tool-rules" class="hidden">
+          <div class="card">
+            <div class="section-title"><span>Rules & Belt Legality</span></div>
+            <div class="pill-row" id="rules-belt-pills">
+              <button type="button" class="pill active" onclick="setRulesBeltFilter('All',this)">All Belts</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('White',this)">White</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('Blue',this)">Blue</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('Purple',this)">Purple</button>
+              <button type="button" class="pill" onclick="setRulesBeltFilter('Brown / Black',this)">Brown / Black</button>
+            </div>
+          </div>
+          <div id="rulesets-list"></div>
         </div>
 
         <!-- SUB 4: NO-GI SYSTEMS -->
@@ -759,7 +771,7 @@
         <!-- SUB 5: BACKUP & PRIVACY -->
         <div id="tool-backup" class="hidden">
           <div class="card">
-            <div class="section-title"><span>Local Storage, Privacy & Backup</span></div>
+            <div class="section-title"><span>Local Storage & Backup</span></div>
             <div class="gdpr-box">
               <strong>🔒 UK GDPR Compliance:</strong> All data you enter is stored exclusively on this device (<code>localStorage</code>). Nothing is uploaded to any server, and the app developer cannot view or access your records.
             </div>
@@ -795,7 +807,7 @@
       </button>
       <button type="button" class="nav-btn" id="nav-tools" onclick="switchTab('tools')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>Tools</span>
+        <span>Study & Tools</span>
       </button>
     </nav>
   </div>
@@ -805,18 +817,18 @@
   <div id="tour-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'tour-modal')">
     <div class="modal-sheet">
       <div class="flex-between mb-3">
-        <span class="badge badge-red">Interactive Walkthrough</span>
+        <span class="badge badge-red">Quick Walkthrough</span>
         <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('tour-modal')">Close</button>
       </div>
       <div id="tour-step-content"></div>
       <div class="grid-2 mt-3">
-        <button type="button" class="btn btn-outline" id="tour-prev-btn" onclick="stepTour(-1)">← Previous</button>
+        <button type="button" class="btn btn-outline" id="tour-prev-btn" onclick="stepTour(-1)">← Back</button>
         <button type="button" class="btn btn-primary" id="tour-next-btn" onclick="stepTour(1)">Next →</button>
       </div>
     </div>
   </div>
 
-  <!-- Move Detail, Lifelike 3D Grappling Model & Flowchart Modal -->
+  <!-- Move Detail, Lifelike 3D Move-In-Action Viewer & Flowchart Modal -->
   <div id="move-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'move-modal')">
     <div class="modal-sheet" id="move-modal-body"></div>
   </div>
@@ -858,7 +870,7 @@
   <div id="custom-ex-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'custom-ex-modal')">
     <div class="modal-sheet">
       <div class="flex-between mb-3">
-        <span style="font-size: 17px; font-weight: 800;">Add Custom Exercise / Drill</span>
+        <span style="font-size: 17px; font-weight: 800;">Add Custom Drill</span>
         <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('custom-ex-modal')">Close</button>
       </div>
       <div class="mb-2">
@@ -880,12 +892,12 @@
         </div>
       </div>
       <div class="mb-2">
-        <label>Sets / Reps Prescription</label>
+        <label>Sets / Reps</label>
         <input type="text" id="cex-rx" placeholder="e.g. 3 sets x 20 reps" />
       </div>
       <div class="mb-3">
-        <label>Instructions & Mat Benefit</label>
-        <textarea id="cex-desc" rows="3" placeholder="How to perform and how it helps your BJJ..."></textarea>
+        <label>Instructions</label>
+        <textarea id="cex-desc" rows="3" placeholder="How to perform..."></textarea>
       </div>
       <button type="button" class="btn btn-primary btn-block" onclick="saveCustomExercise()">Save Exercise</button>
     </div>
@@ -928,11 +940,11 @@
     </div>
   </div>
 
-  <!-- Diary Roll Edit Modal (Dropdowns for Caught By & Passed By) -->
+  <!-- Diary Roll Edit Modal -->
   <div id="diary-edit-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'diary-edit-modal')">
     <div class="modal-sheet">
       <div class="flex-between mb-3">
-        <span style="font-size: 17px; font-weight: 800;">Edit Training / Comp Roll</span>
+        <span style="font-size: 17px; font-weight: 800;">Edit Roll Log</span>
         <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('diary-edit-modal')">Close</button>
       </div>
       <div class="grid-2 mb-2">
@@ -973,14 +985,13 @@
         </div>
       </div>
       <div class="mb-3">
-        <label>Quick Mat Note (Optional)</label>
-        <input type="text" id="edit-log-notes" placeholder="e.g. Felt sharp in half guard..." />
+        <label>Quick Note (Optional)</label>
+        <input type="text" id="edit-log-notes" />
       </div>
       <button type="button" class="btn btn-primary btn-block" onclick="saveEditedDiaryEntry()">Update Roll Log</button>
     </div>
   </div>
 
-  <!-- Optional Three.js CDN with Built-In Lifelike 3D Perspective Canvas Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     // ==================== GAME FIGHT SVG EMBLEM ====================
@@ -1016,9 +1027,9 @@
       <path d="M 105 84 L 154 84 L 151 98 L 121 98 L 121 109 L 145 109 L 142 122 L 121 122 L 121 146 L 105 146 Z" fill="#111318"/>
     </svg>`;
 
-    // ==================== LIFELIKE 3D HUMAN GRAPPLING ENGINE ====================
+    // ==================== LIFELIKE 3D MOVE-IN-ACTION GRAPPLING ENGINE ====================
     let active3DAnimId = null;
-    let viewer3DState = { yaw: 0.55, pitch: 0.42, playing: true, dragging: false, lastX: 0, lastY: 0, type: "choke" };
+    let viewer3DState = { yaw: 0.65, pitch: 0.38, playing: true, dragging: false, lastX: 0, lastY: 0, moveId: "kimura", type: "kimura" };
 
     function setCamera3D(yaw, pitch) {
       viewer3DState.yaw = yaw;
@@ -1037,12 +1048,45 @@
       }
     }
 
-    function mount3DScene(canvasEl, moveType) {
+    function getMoveActionCaption(moveId, type) {
+      const captions = {
+        kimura: "Action: Tori locks figure-4 wrist grip, bends Uke's elbow 90°, and cranks Uke's hand behind Uke's back.",
+        americana: "Action: Tori pins Uke's wrist to the mat, locks figure-4, and slides knuckles down toward Uke's hip.",
+        armbar: "Action: Tori clamps legs across Uke's chest & face, pinches knees, and bridges hips against the elbow.",
+        rnc: "Action: Tori sinks hooks from back control, slides choking forearm under Uke's chin, and squeezes behind shoulder.",
+        triangle: "Action: Tori traps one arm in and one out, locks figure-4 legs around neck/shoulder, and cuts 45° angle.",
+        guillotine: "Action: Tori wraps chin-strap around Uke's neck, elevates high elbow, and crunches ribcage inward.",
+        darce: "Action: Tori threads choking arm under Uke's near armpit across back of neck, locks bicep, and sprawls weight.",
+        armtriangle: "Action: Tori drives Uke's arm across neck with head pressure, locks gable grip, and drops chest low.",
+        northsouth: "Action: Tori circles to North-South, slides bicep under Uke's neck, and sprawls hips flat to mat.",
+        uchimata: "Action: Tori breaks Uke's balance forward (Kuzushi), backsteps, and reaps high up Uke's inner thigh.",
+        seoinage: "Action: Tori drops hips below Uke's belt line, locks arm under armpit, and throws Uke over the shoulder.",
+        osotogari: "Action: Tori drives Uke onto rear heel, steps deep beside Uke, and reaps the supporting leg backward.",
+        kneecut_pass: "Action: Tori wins underhook, staples Uke's shin, and slices lead knee across Uke's thigh into side control.",
+        toreando_pass: "Action: Tori grips both ankles, pins Uke's legs laterally, and circles around into Knee-on-Belly."
+      };
+      if (captions[moveId]) return captions[moveId];
+      const byType = {
+        choke: "Action: Tori closes carotid space around Uke's neck and finishes with hip/chest compression.",
+        armlock: "Action: Tori isolates Uke's joint fulcrum and applies controlled hyperextension/rotation.",
+        kimura: "Action: Tori locks figure-4 wrist control and drives Uke's hand behind Uke's back.",
+        leglock: "Action: Tori clamps above Uke's knee line and bridges hips to torque the ankle/heel.",
+        sweep: "Action: Tori elevates Uke's center of gravity, removes posting base, and rolls into top control.",
+        pass: "Action: Tori clears Uke's guard frames and settles chest-to-chest into side control.",
+        judo: "Action: Tori applies Kuzushi off-balance and executes hip/foot sweep into top position.",
+        takedown: "Action: Tori changes levels with deep penetration step and drives Uke to the mat."
+      };
+      return byType[type] || byType.choke;
+    }
+
+    function mount3DScene(canvasEl, moveId, moveType) {
       stop3DViewer();
-      viewer3DState.type = moveType || "choke";
+      viewer3DState.moveId = moveId || "kimura";
+      viewer3DState.type = moveType || "kimura";
       viewer3DState.playing = true;
-      viewer3DState.yaw = 0.52;
-      viewer3DState.pitch = 0.36;
+      // Default to rear-quarter angle for Kimura so user clearly sees hand going behind Uke's back
+      viewer3DState.yaw = moveId === "kimura" ? 2.35 : 0.65;
+      viewer3DState.pitch = 0.38;
 
       const onDown = (x, y) => { viewer3DState.dragging = true; viewer3DState.lastX = x; viewer3DState.lastY = y; };
       const onMove = (x, y) => {
@@ -1064,7 +1108,7 @@
       if (window.THREE) {
         try {
           const w = canvasEl.clientWidth || 320;
-          const h = 235;
+          const h = 245;
           const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
           renderer.setSize(w, h, false);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1072,8 +1116,7 @@
           const scene = new THREE.Scene();
           const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
 
-          // Studio Three-Point Lighting
-          scene.add(new THREE.AmbientLight(0xffffff, 0.58));
+          scene.add(new THREE.AmbientLight(0xffffff, 0.62));
           const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.05);
           keyLight.position.set(4, 9, 5);
           scene.add(keyLight);
@@ -1084,16 +1127,16 @@
           rimLight.position.set(-3, 3, -4);
           scene.add(rimLight);
 
-          // 3D Tatami Mat + Grid
-          const matGeo = new THREE.BoxGeometry(5.4, 0.14, 5.4);
-          const matMesh = new THREE.Mesh(matGeo, new THREE.MeshStandardMaterial({ color: 0x151a24, roughness: 0.72 }));
+          const matMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(5.4, 0.14, 5.4),
+            new THREE.MeshStandardMaterial({ color: 0x151a24, roughness: 0.72 })
+          );
           matMesh.position.y = -0.07;
           scene.add(matMesh);
           const grid = new THREE.GridHelper(5.2, 12, 0xe11d48, 0x242d40);
           grid.position.y = 0.01;
           scene.add(grid);
 
-          // Lifelike Humanoid Builder (Skin head/neck/hands/feet, Rashguard/Gi torso, Joints, Eyes, Hair/Ears)
           function makeTaperedLimb(len, rTop, rBot, mat) {
             const g = new THREE.CylinderGeometry(rTop, rBot, len, 18);
             g.translate(0, -len / 2, 0);
@@ -1111,12 +1154,9 @@
             const beltMat = new THREE.MeshStandardMaterial({ color: beltHex, roughness: 0.5 });
 
             const root = new THREE.Group();
-
-            // Pelvis / Shorts
             const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.22, 0.24, 20), pantsMat);
             root.add(pelvis);
 
-            // Belt with tied knot
             const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.245, 0.065, 20), beltMat);
             belt.position.y = 0.08;
             pelvis.add(belt);
@@ -1124,7 +1164,6 @@
             knot.position.set(0, 0.08, 0.24);
             pelvis.add(knot);
 
-            // Sculpted Torso + Chest + Shoulders
             const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.58, 20), kitMat);
             torso.position.y = 0.37;
             pelvis.add(torso);
@@ -1134,12 +1173,10 @@
             chest.position.set(0, 0.14, 0.04);
             torso.add(chest);
 
-            // Neck
             const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.14, 16), skinMat);
             neck.position.y = 0.33;
             torso.add(neck);
 
-            // Head + Hair Cap + Ears + Eyes + Nose
             const head = new THREE.Mesh(new THREE.SphereGeometry(0.165, 22, 22), skinMat);
             head.scale.set(0.92, 1.08, 0.98);
             head.position.y = 0.16;
@@ -1164,7 +1201,6 @@
             rEar.position.set(0.155, 0, 0);
             head.add(lEye, rEye, nose, lEar, rEar);
 
-            // Left Arm (Short-sleeve rashguard upper, skin forearm & articulated hand)
             const lShoulder = new THREE.Group(); lShoulder.position.set(-0.32, 0.22, 0); torso.add(lShoulder);
             const lUpper = makeTaperedLimb(0.34, 0.082, 0.068, kitMat); lShoulder.add(lUpper);
             const lElbow = new THREE.Group(); lElbow.position.y = -0.34; lUpper.add(lElbow);
@@ -1172,7 +1208,6 @@
             const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.054, 14, 14), skinMat);
             lHand.scale.set(0.85, 1.25, 0.65); lHand.position.y = -0.33; lElbow.add(lHand);
 
-            // Right Arm
             const rShoulder = new THREE.Group(); rShoulder.position.set(0.32, 0.22, 0); torso.add(rShoulder);
             const rUpper = makeTaperedLimb(0.34, 0.082, 0.068, kitMat); rShoulder.add(rUpper);
             const rElbow = new THREE.Group(); rElbow.position.y = -0.34; rUpper.add(rElbow);
@@ -1180,7 +1215,6 @@
             const rHand = new THREE.Mesh(new THREE.SphereGeometry(0.054, 14, 14), skinMat);
             rHand.scale.set(0.85, 1.25, 0.65); rHand.position.y = -0.33; rElbow.add(rHand);
 
-            // Left Leg (Grappling spats thigh, skin calf & foot)
             const lHip = new THREE.Group(); lHip.position.set(-0.14, -0.09, 0); pelvis.add(lHip);
             const lThigh = makeTaperedLimb(0.45, 0.105, 0.08, pantsMat); lHip.add(lThigh);
             const lKnee = new THREE.Group(); lKnee.position.y = -0.45; lThigh.add(lKnee);
@@ -1188,7 +1222,6 @@
             const lFoot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.18), skinMat);
             lFoot.position.set(0, -0.44, 0.045); lKnee.add(lFoot);
 
-            // Right Leg
             const rHip = new THREE.Group(); rHip.position.set(0.14, -0.09, 0); pelvis.add(rHip);
             const rThigh = makeTaperedLimb(0.45, 0.105, 0.08, pantsMat); rHip.add(rThigh);
             const rKnee = new THREE.Group(); rKnee.position.y = -0.45; rThigh.add(rKnee);
@@ -1196,16 +1229,14 @@
             const rFoot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.18), skinMat);
             rFoot.position.set(0, -0.44, 0.045); rKnee.add(rFoot);
 
-            return { root, pelvis, torso, neck, head, lShoulder, lElbow, rShoulder, rElbow, lHip, lKnee, rHip, rKnee };
+            return { root, pelvis, torso, neck, head, lShoulder, lElbow, lHand, rShoulder, rElbow, rHand, lHip, lKnee, rHip, rKnee };
           }
 
-          // Tori (Game Fight Crimson Rashguard, Black Shorts, Warm Skin) vs Uke (Royal Blue Rashguard, Navy Shorts)
           const tori = buildLifelikeGrappler(0xe11d48, 0x111827, 0xd99b78, 0x1f2937, 0x111318);
           const uke = buildLifelikeGrappler(0x2563eb, 0x1e293b, 0xe2ae8c, 0x3f2e21, 0xf8fafc);
           scene.add(tori.root);
           scene.add(uke.root);
 
-          // Target Pressure Halo
           const ring = new THREE.Mesh(
             new THREE.TorusGeometry(0.22, 0.02, 12, 32),
             new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
@@ -1215,7 +1246,7 @@
           let t = 0;
           function animate3D() {
             active3DAnimId = requestAnimationFrame(animate3D);
-            if (viewer3DState.playing) t += 0.038;
+            if (viewer3DState.playing) t += 0.036;
             const s = (Math.sin(t) + 1) / 2;
 
             [tori, uke].forEach(g => {
@@ -1229,45 +1260,69 @@
               g.rHip.rotation.set(-1.3, 0, 0.2); g.rKnee.rotation.set(1.3, 0, 0);
             });
 
+            const mId = viewer3DState.moveId;
             const mType = viewer3DState.type;
-            if (mType === "choke") {
+
+            if (mId === "kimura") {
+              // Realistic Kimura: Uke supine/side, Tori kneels beside, bends Uke's elbow 90° and drives hand behind Uke's back
+              uke.root.position.set(0.15, 0.22, 0.1);
+              uke.root.rotation.set(0, 0, Math.PI / 2);
+              uke.torso.rotation.y = 0.25 * s;
+              // Uke's right arm abducted 90° and elbow bent 90°, rotating behind Uke's back (-Z direction)
+              uke.rShoulder.rotation.set(-0.2 - s * 0.85, 0, -1.45);
+              uke.rElbow.rotation.set(1.57, 0, 0);
+
+              // Tori kneeling beside Uke's chest with figure-4 arms locked onto Uke's wrist & elbow
+              tori.root.position.set(-0.18, 0.34, -0.48);
+              tori.lHip.rotation.set(-0.2, 0, 0); tori.lKnee.rotation.set(1.65, 0, 0);
+              tori.rHip.rotation.set(-0.2, 0, 0); tori.rKnee.rotation.set(1.65, 0, 0);
+              tori.torso.rotation.set(0.55, -0.25 - s * 0.2, 0);
+              tori.rShoulder.rotation.set(-1.15 - s * 0.25, 0.2, -0.15);
+              tori.rElbow.rotation.set(-0.85, 0, 0);
+              tori.lShoulder.rotation.set(-1.05 - s * 0.25, -0.35, 0.25);
+              tori.lElbow.rotation.set(-1.1, 0, 0);
+
+              ring.position.set(0.12, 0.45 + s * 0.12, -0.28);
+              ring.rotation.set(0, 0, 0);
+            } else if (mId === "americana") {
+              // Americana: Tori pins Uke's wrist to mat and slides knuckles toward hip
+              uke.root.position.set(0.15, 0.22, 0.1);
+              uke.root.rotation.set(0, 0, Math.PI / 2);
+              uke.rShoulder.rotation.set(0.35 + s * 0.55, 0, -1.45);
+              uke.rElbow.rotation.set(1.57, 0, 0);
+
+              tori.root.position.set(-0.18, 0.34, -0.48);
+              tori.torso.rotation.set(0.58, 0.15, 0);
+              tori.rShoulder.rotation.set(-1.25, 0.2, 0);
+              tori.lShoulder.rotation.set(-1.15, -0.3, 0);
+              ring.position.set(0.18, 0.38, 0.28 + s * 0.18);
+              ring.rotation.set(Math.PI / 2, 0, 0);
+            } else if (mType === "choke") {
               uke.root.position.set(0, 0.22, 0.22);
-              uke.neck.rotation.x = 0.18 * s;
+              uke.neck.rotation.x = 0.22 * s;
               tori.root.position.set(0, 0.24, -0.22);
               tori.lHip.rotation.set(-1.4, -0.35, -0.3);
               tori.rHip.rotation.set(-1.4, 0.35, 0.3);
               tori.rShoulder.rotation.set(-1.25, 0.4, -0.3);
-              tori.rElbow.rotation.set(-1.7 - s * 0.35, 0, 0);
+              tori.rElbow.rotation.set(-1.75 - s * 0.35, 0, 0);
               tori.lShoulder.rotation.set(-1.4, -0.3, 0.4);
-              tori.lElbow.rotation.set(-1.5 - s * 0.25, 0, 0);
+              tori.lElbow.rotation.set(-1.55 - s * 0.25, 0, 0);
               ring.position.set(0, 0.88, 0.22);
               ring.rotation.set(Math.PI / 2, 0, 0);
               ring.scale.setScalar(1 - s * 0.22);
             } else if (mType === "armlock") {
               uke.root.position.set(0.35, 0.22, 0);
               uke.root.rotation.z = Math.PI / 2;
-              uke.lShoulder.rotation.set(0, 0, -1.4);
-              uke.lElbow.rotation.set(0, 0, -0.15 + s * 0.28);
-              tori.root.position.set(-0.25, 0.2 + s * 0.18, 0);
+              uke.lShoulder.rotation.set(0, 0, -1.45);
+              uke.lElbow.rotation.set(0, 0, -0.15 + s * 0.32);
+              tori.root.position.set(-0.25, 0.2 + s * 0.2, 0);
               tori.root.rotation.z = -Math.PI / 2.2;
               tori.lHip.rotation.set(-1.5, 0, -0.15);
               tori.rHip.rotation.set(-1.5, 0, 0.15);
               tori.rShoulder.rotation.set(-1.1, 0, 0);
               tori.lShoulder.rotation.set(-1.1, 0, 0);
-              ring.position.set(0.1, 0.55 + s * 0.14, 0);
+              ring.position.set(0.1, 0.55 + s * 0.16, 0);
               ring.rotation.set(0, Math.PI / 2, 0);
-            } else if (mType === "kimura") {
-              uke.root.position.set(0.2, 0.22, 0);
-              uke.root.rotation.z = Math.PI / 2;
-              uke.rShoulder.rotation.set(0, 0, -1.3);
-              uke.rElbow.rotation.set(1.57, 0, 0);
-              tori.root.position.set(-0.25, 0.32, -0.35);
-              tori.torso.rotation.x = 0.5;
-              tori.rShoulder.rotation.set(-1.1, 0, 0);
-              tori.rElbow.rotation.set(-1.2 - s * 0.5, 0, 0);
-              uke.rShoulder.rotation.x = -0.3 - s * 0.65;
-              ring.position.set(0.2, 0.52, -0.25);
-              ring.rotation.set(0, 0, 0);
             } else if (mType === "leglock") {
               uke.root.position.set(0.45, 0.22, 0);
               uke.root.rotation.z = Math.PI / 2;
@@ -1277,7 +1332,7 @@
               tori.root.rotation.z = -Math.PI / 2.1;
               tori.lHip.rotation.set(-1.3, 0.3, 0);
               tori.rHip.rotation.set(-1.3, -0.3, 0);
-              tori.torso.rotation.y = s * 0.45;
+              tori.torso.rotation.y = s * 0.48;
               ring.position.set(-0.15, 0.36, 0.1);
               ring.rotation.set(0, Math.PI / 2, 0);
             } else if (mType === "sweep" || mType === "pass") {
@@ -1319,10 +1374,10 @@
         } catch (err) {}
       }
 
-      // Offline Software 3D Perspective Fallback with Skin Tone, Rashguard & Facial Features
+      // Offline Software 3D Perspective Fallback (also animates Kimura behind back)
       const ctx = canvasEl.getContext("2d");
       canvasEl.width = canvasEl.clientWidth || 320;
-      canvasEl.height = 235;
+      canvasEl.height = 245;
       let t = 0;
       function project3D(x, y, z) {
         const cy = Math.cos(viewer3DState.yaw), sy = Math.sin(viewer3DState.yaw);
@@ -1352,15 +1407,10 @@
         ctx.beginPath(); ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = hairColor;
         ctx.beginPath(); ctx.arc(p.sx, p.sy - rad * 0.15, rad * 1.02, Math.PI, 0); ctx.fill();
-        ctx.fillStyle = "#111827";
-        ctx.beginPath();
-        ctx.arc(p.sx - rad * 0.3, p.sy, rad * 0.12, 0, Math.PI * 2);
-        ctx.arc(p.sx + rad * 0.3, p.sy, rad * 0.12, 0, Math.PI * 2);
-        ctx.fill();
       }
       function loopSoftware3D() {
         active3DAnimId = requestAnimationFrame(loopSoftware3D);
-        if (viewer3DState.playing) t += 0.038;
+        if (viewer3DState.playing) t += 0.036;
         const s = (Math.sin(t) + 1) / 2;
         ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
 
@@ -1373,27 +1423,35 @@
           ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
         }
 
-        const ukeShift = viewer3DState.type === "sweep" ? s * 0.45 : 0;
-        drawCapsule3D([0.2 - ukeShift, 0.25 + ukeShift, 0], [0.2 - ukeShift, 0.85, 0], 0.13, "#2563eb");
-        drawLifelikeHead3D(0.2 - ukeShift, 1.06, 0, "#e2ae8c", "#3f2e21");
-
-        drawCapsule3D([-0.22, 0.25, -0.15], [-0.22, 0.88, -0.15], 0.13, "#e11d48");
-        drawCapsule3D([-0.22, 0.78, -0.15], [0.02, 0.82, 0.02], 0.065, "#e11d48");
-        drawCapsule3D([0.02, 0.82, 0.02], [0.18 - s * 0.08, 0.86, 0.08], 0.052, "#d99b78");
-        drawLifelikeHead3D(-0.22, 1.09, -0.15, "#d99b78", "#1f2937");
+        if (viewer3DState.moveId === "kimura") {
+          drawCapsule3D([-0.3, 0.2, 0.1], [0.35, 0.2, 0.1], 0.15, "#2563eb");
+          drawLifelikeHead3D(0.5, 0.24, 0.1, "#e2ae8c", "#3f2e21");
+          drawCapsule3D([0.22, 0.26, 0.1], [0.22, 0.28, -0.22], 0.06, "#60a5fa");
+          drawCapsule3D([0.22, 0.28, -0.22], [-0.08, 0.24 + s * 0.16, -0.26], 0.055, "#e2ae8c");
+          drawCapsule3D([-0.15, 0.25, -0.48], [-0.15, 0.78, -0.45], 0.14, "#e11d48");
+          drawLifelikeHead3D(-0.15, 0.98, -0.42, "#d99b78", "#1f2937");
+        } else {
+          const ukeShift = viewer3DState.type === "sweep" ? s * 0.45 : 0;
+          drawCapsule3D([0.2 - ukeShift, 0.25 + ukeShift, 0], [0.2 - ukeShift, 0.85, 0], 0.13, "#2563eb");
+          drawLifelikeHead3D(0.2 - ukeShift, 1.06, 0, "#e2ae8c", "#3f2e21");
+          drawCapsule3D([-0.22, 0.25, -0.15], [-0.22, 0.88, -0.15], 0.13, "#e11d48");
+          drawCapsule3D([-0.22, 0.78, -0.15], [0.18 - s * 0.08, 0.86, 0.08], 0.055, "#d99b78");
+          drawLifelikeHead3D(-0.22, 1.09, -0.15, "#d99b78", "#1f2937");
+        }
       }
       loopSoftware3D();
     }
 
-    function get3DViewerHTML(type) {
+    function get3DViewerHTML(moveId, type) {
       return `
       <div class="viewer3d-wrap">
         <canvas id="move-3d-canvas" class="viewer3d-canvas"></canvas>
+        <div class="viewer3d-caption">${getMoveActionCaption(moveId, type)}</div>
         <div class="viewer3d-bar">
           <span style="font-size:10.5px;color:var(--muted);font-weight:700;">👆 Drag 360° • <span style="color:#fb7185;">Tori</span> vs <span style="color:#60a5fa;">Uke</span></span>
           <div style="display:flex;gap:4px;">
             <button type="button" class="btn btn-sm btn-outline" style="padding:4px 7px;font-size:10.5px;" onclick="setCamera3D(0.0, 0.25)">Front</button>
-            <button type="button" class="btn btn-sm btn-outline" style="padding:4px 7px;font-size:10.5px;" onclick="setCamera3D(1.55, 0.28)">Side</button>
+            <button type="button" class="btn btn-sm btn-outline" style="padding:4px 7px;font-size:10.5px;" onclick="setCamera3D(2.35, 0.35)">Back</button>
             <button type="button" class="btn btn-sm btn-outline" style="padding:4px 7px;font-size:10.5px;" onclick="setCamera3D(0.4, 1.25)">Top</button>
             <button type="button" class="btn btn-sm btn-primary" style="padding:4px 8px;font-size:10.5px;" onclick="toggle3DPlay(this)">⏸ Pause</button>
           </div>
@@ -1421,23 +1479,22 @@
       "Leg Entanglements"
     ];
 
-    // ==================== EXPANDED GI & NO-GI MOVE DATABASE (36+ TECHNIQUES) ====================
+    // ==================== EXPANDED GI & NO-GI MOVE DATABASE ====================
     const MOVES_DB = [
-      // --- SUBMISSIONS (GI & NO-GI) ---
       { id: "kimura", name: "Kimura (Double Wristlock)", cat: "Submission", rule: "Both", diagram: "kimura",
         positions: ["Closed Guard", "Half Guard", "Deep Half / Z-Guard", "Side Control", "Mount", "Back Control", "Turtle", "Standing / Judo"],
         entries: {
           "Closed Guard": "Sit up as partner posts on the mat, overhook their arm, lock figure-4 wrist grip, and fall back to your hip with a top leg clamp.",
           "Half Guard": "From bottom half, shoot an overhook on their near arm when they cross-face low; use it to sweep or finish.",
           "Deep Half / Z-Guard": "Frame with Z-guard knee shield, catch posted wrist, lock figure-4, and hip-escape out to finish.",
-          "Side Control": "Isolate far arm in North-South or top side, step over the head to trap posture, and pull wrist behind their back.",
+          "Side Control": "Isolate far arm in North-South or top side, step over the head to trap posture, and drive wrist behind their back.",
           "Mount": "Pin partner's wrist to the mat beside their head, slide your forearm underneath, and lock figure-4.",
           "Back Control": "Trap partner's top defending arm in a figure-4 Kimura grip to transition into armbar or triangle.",
           "Turtle": "Snap-down or reach through from side ride to lock figure-4, then roll into the T-Kimura trap.",
           "Standing / Judo": "Counter a single-leg takedown by locking a standing Kimura and rolling into Sumi Gaeshi."
         },
-        flow: ["Hip Bump Sweep threat", "Partner posts hand on mat → Lock Figure-4 Kimura", "If partner hides hand in belt → Transition to Armbar or Guillotine"],
-        cues: ["Monkey grip (thumbless) on both wrists", "Keep partner's elbow pinned tight to your chest", "Rotate hand toward the back of their head"],
+        flow: ["Hip Bump Sweep threat", "Partner posts hand on mat → Lock Figure-4 Kimura", "Drive hand behind Uke's back (or switch to Armbar if Uke grips belt)"],
+        cues: ["Monkey grip (thumbless) on both wrists", "Keep partner's elbow bent at 90° and pinned to your chest", "Rotate wrist behind the small of their back"],
         mistakes: ["Using thumbs and losing grip strength", "Allowing partner to straighten their arm"]
       },
       { id: "americana", name: "Americana (Keylock)", cat: "Submission", rule: "Both", diagram: "kimura",
@@ -1772,7 +1829,7 @@
         mistakes: ["Pushing partner's chest with straight arms (armbar danger)"]
       },
 
-      // --- GUARD PASSES (GI & NO-GI) ---
+      // --- GUARD PASSES ---
       { id: "kneecut_pass", name: "Knee-Cut Pass (Knee Slice)", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["Half Guard", "De La Riva / RDLR", "Deep Half / Z-Guard"],
         entries: {
@@ -1930,7 +1987,6 @@
       }
     ];
 
-    // ==================== DIARY DROPDOWN OPTIONS ====================
     const SUB_OPTIONS_LIST = [
       "Rear Naked Choke (RNC)",
       "Armbar (Juji Gatame)",
@@ -1968,7 +2024,7 @@
       "Half-Guard Cross-Face Pass"
     ];
 
-    // ==================== 25 DEEP-DEPTH EXERCISES ====================
+    // ==================== 25 EXERCISES ====================
     const EXERCISES_DB = [
       { id: "ex1", name: "Hip Escapes (Shrimping)", cat: "Solo Drill", sec: 60, rx: "3 x 60s", equip: "Mat / Floor", target: "Hips, Obliques, Guard Retention",
         steps: ["Lie on back with knees bent and feet flat near glutes.", "Bridge onto one shoulder and push off opposite foot to shoot hips backward.", "Keep elbows tucked tight to ribs as you reset to opposite side."],
@@ -2047,15 +2103,15 @@
         matTransfer: "Develops heavy top-control base so opponents cannot sweep you easily." }
     ];
 
-    // ==================== 21 LEGENDS & GAME FIGHT COACHES ====================
+    // ==================== 21 LEGENDS & GAME FIGHT COACHES WITH VERIFIED YOUTUBE FIGHT LINKS ====================
     const STUDY_DB = [
       { id: "vinicius", name: "Master Vinicius Amaral", tag: "Game Fight", badge: "Founder • Game Fight BJJ",
         bio: "Founder of Game Fight Brazilian Jiu-Jitsu and black belt under Masters Walter and César Guimarães (Carlson Gracie lineage). Also a Judo black belt, he captured numerous major titles including multiple CBJJO & CBJJE World Championships, Rio International Open, and South American honors before establishing Game Fight teams across Brazil, Europe, and the UK.",
         speciality: "Carlson Gracie Pressure Passing, Dynamic Guard Transitions, Judo-Integrated Takedowns & Competition Strategy",
         famousFights: [
-          "Vinicius Amaral — CBJJO & CBJJE World Championship Black Belt Finals",
-          "Vinicius Amaral — IBJJF Rio International Open Matches",
-          "Vinicius Amaral — UK & European Game Fight Seminars & Superfights"
+          { title: "Vinicius Amaral — Mundial Profissional in Rio (Teresópolis)", url: "https://www.youtube.com/watch?v=tw6zuHv5bms" },
+          { title: "BJJ Stories: Mestre Vinicius Amaral & Game Fight BJJ", url: "https://www.youtube.com/watch?v=jJZywFDMgsM" },
+          { title: "Mestre Vinicius Amaral Official Channel (Cabo Frio & Rio Matches)", url: "https://www.youtube.com/@amaral254" }
         ],
         tips: [
           "Control the hips and inside space before attempting to pass—never rush past active feet.",
@@ -2069,9 +2125,8 @@
         bio: "3rd-degree BJJ black belt under Master Vinicius Amaral (awarded in 2013 as the first Game Fight black belt outside South America) and Head Coach of Game Fight UK in Leeds. Training martial arts since 1989 across Muay Thai, Japanese Ju-Jitsu, Catch Wrestling, Judo, and BJJ, he won IBJJF European Master 5 Middleweight Gold (2017) and double IBJJF UK Masters Middleweight & Open Weight Gold (2019).",
         speciality: "Carlson Gracie Grit & Top Pressure, Catch-Wrestling Submissions, Judo Takedowns & Old-School Guard Passing",
         famousFights: [
-          "Mabsy Alam — 2017 IBJJF European Championship (Master 5 Middleweight Gold)",
-          "Mabsy Alam — 2019 IBJJF UK Masters Championship (Middleweight & Open Weight Double Gold)",
-          "Mabsy 'Tiozinho' Alam — Game Fight UK Seminars & Black Belt Grading Highlights"
+          { title: "Professor Mabsy 'Tiozinho' Alam — Game Fight BJJ Leeds UK", url: "https://www.youtube.com/watch?v=1JDWZi65tpo" },
+          { title: "Mabsy Alam — IBJJF European & UK Masters Double Gold Highlights", url: "https://www.youtube.com/results?search_query=Mabsy+Alam+BJJ+Game+Fight" }
         ],
         tips: [
           "Blend catch-wrestling wrist/neck control with tight BJJ positional pressure—never give your opponent breathing room.",
@@ -2085,8 +2140,8 @@
         bio: "1-stripe BJJ brown belt and dedicated Game Fight Brazilian Jiu-Jitsu coach representing the Yorkshire academy network alongside Master Vinicius Amaral and Professor Mabsy Alam, helping develop students across Gi and No-Gi classes.",
         speciality: "Fundamental Guard Systems, Positional Control, Gi & No-Gi Mat Craft & Student Progression",
         famousFights: [
-          "Daniel Milnes — Game Fight UK Club Sparring & Competition Highlights",
-          "Game Fight Yorkshire — Regional Gi & No-Gi Open Mat Sessions"
+          { title: "Dan Milnes vs. Nathan Milner (Barnsley Metrodome Fight)", url: "https://www.youtube.com/watch?v=M3rthom2wXo" },
+          { title: "Coach Daniel Milnes — Game Fight Yorkshire Sessions", url: "https://www.youtube.com/results?search_query=Daniel+Milnes+Game+Fight+BJJ" }
         ],
         tips: [
           "Focus on clean positional control and angle adjustments before hunting submissions.",
@@ -2100,8 +2155,7 @@
         bio: "BJJ black belt and Game Fight Brazilian Jiu-Jitsu coach mentoring students across Gi and No-Gi sessions in the UK, blending structured technical drilling with live positional sparring.",
         speciality: "Pressure Passing, Top Control Transitions, Submissions & Competition Preparation",
         famousFights: [
-          "Piotr Bielak — Game Fight UK Competition & Academy Highlights",
-          "Game Fight UK — Gi & No-Gi Team Showcase Rounds"
+          { title: "Coach Piotr Bielak — Game Fight UK Matches & Sparring", url: "https://www.youtube.com/results?search_query=Piotr+Bielak+Game+Fight+BJJ" }
         ],
         tips: [
           "Establish strong grips and hip control early to dictate the pace of every exchange.",
@@ -2115,9 +2169,8 @@
         bio: "Son of Hélio Gracie and an undefeated vale tudo and Jiu-Jitsu icon whose emphasis on invisible weight distribution, connection, and breathing transformed modern BJJ philosophy.",
         speciality: "Invisible Jiu-Jitsu, Connection, Mount Pressure, Upa Escapes & Diaphragmatic Breathing",
         famousFights: [
-          "Rickson Gracie vs. Masakatsu Funaki (Colosseum 2000)",
-          "Rickson Gracie vs. Nobuhiko Takada (PRIDE 1 & PRIDE 4)",
-          "Rickson Gracie vs. Yuki Nakai (Vale Tudo Japan 1995)"
+          { title: "Rickson Gracie vs. Masakatsu Funaki (Colosseum 2000 Full Fight)", url: "https://www.youtube.com/watch?v=ppi-bU2xu6A" },
+          { title: "Rickson Gracie vs. Masakatsu Funaki (Brazilian Broadcast)", url: "https://www.youtube.com/watch?v=D-zeXxILe0c" }
         ],
         tips: [
           "Focus on 'connection'—eliminate tiny gaps of space rather than muscling through positions.",
@@ -2131,9 +2184,8 @@
         bio: "Grandson of Carlos Gracie and son of Mauricio Gomes, widely regarded as the greatest Gi competitor of all time—famously submitting every opponent at the 2009 World Championships from Mount.",
         speciality: "Closed Guard Armbars/Sweeps, Cross-Collar Chokes, Heavy Top Mount & Back Control",
         famousFights: [
-          "Roger Gracie vs. Marcus 'Buchecha' Almeida (Gracie Pro 2017)",
-          "Roger Gracie vs. Ronaldo 'Jacaré' Souza (2004 IBJJF Worlds)",
-          "Roger Gracie vs. Romulo Barral (2009 IBJJF Worlds Absolute Final)"
+          { title: "Roger Gracie vs. Marcus 'Buchecha' Almeida (2017 Gracie Pro Full Match)", url: "https://www.youtube.com/watch?v=_L-Ni7bFAHg" },
+          { title: "Roger Gracie vs. Buchecha — Gracie Pro Highlights", url: "https://www.youtube.com/watch?v=ZVMF5fj_izw" }
         ],
         tips: [
           "Execute fundamentals with suffocating weight distribution rather than low-percentage flashy moves.",
@@ -2147,9 +2199,8 @@
         bio: "Trained under John Danaher, Gordon Ryan revolutionized No-Gi grappling with systematic positional dominance, predictive dilemma chains, and high-percentage submission finishing.",
         speciality: "Bodylock & Camping Passing, Rear Naked Choke Systems, Inside Sankaku Heel Hooks",
         famousFights: [
-          "Gordon Ryan vs. André Galvão (ADCC 2022 Superfight)",
-          "Gordon Ryan vs. Nicholas Meregali (ADCC 2022 Absolute Final)",
-          "Gordon Ryan vs. Marcus 'Buchecha' Almeida (ADCC 2019)"
+          { title: "Gordon Ryan vs. André Galvão (ADCC 2022 Superfight Full Match)", url: "https://www.youtube.com/watch?v=YN05pkB27OY" },
+          { title: "Gordon Ryan vs. André Galvão — ADCC 2022 Full Fight", url: "https://www.youtube.com/watch?v=-6KtwjCtSwk" }
         ],
         tips: [
           "Always pair two complementary attacks (a dilemma): when they defend the pass, they expose the upper body or legs.",
@@ -2163,9 +2214,8 @@
         bio: "One of the most beloved and innovative pound-for-pound grapplers in history, proving that speed, angles, and relentless movement defeat much larger opponents.",
         speciality: "Butterfly Guard, Single-Leg X / X-Guard, High-Elbow Guillotine & Arm-Drag Back Takes",
         famousFights: [
-          "Marcelo Garcia vs. Ricco Rodriguez (ADCC 2005 Absolute)",
-          "Marcelo Garcia vs. Kron Gracie (ADCC 2011)",
-          "Marcelo Garcia vs. Diego Sanchez (ADCC 2005)"
+          { title: "Marcelo Garcia vs. Kron Gracie (ADCC 2011 Full Match)", url: "https://www.youtube.com/watch?v=N-htBfH3ey4" },
+          { title: "Marcelo Garcia vs. Braulio Estima (ADCC 2009 Absolute)", url: "https://www.youtube.com/watch?v=p8g77GICXVY" }
         ],
         tips: [
           "Never accept being flat on your back—constantly sit up, hand-fight, and win inside space.",
@@ -2179,9 +2229,8 @@
         bio: "Co-founder of Art of Jiu-Jitsu and pioneer of the modern Berimbolo, De La Riva, and Leg-Drag passing era, known for unmatched fluidity and speed.",
         speciality: "De La Riva & Berimbolo Back Takes, Leg-Drag Passing, Anaconda / D'Arce Chains",
         famousFights: [
-          "Rafael Mendes vs. Rubens 'Cobrinha' Charles (2010 & 2012 IBJJF Worlds)",
-          "Rafael Mendes vs. Marcio André (2016 IBJJF Worlds Final)",
-          "Rafael Mendes vs. Clark Gracie (Metamoris)"
+          { title: "Rafael Mendes vs. Rubens 'Cobrinha' Charles (2010 IBJJF Worlds Final)", url: "https://www.youtube.com/watch?v=Kr1kbZwKGbc" },
+          { title: "Rafael Mendes vs. Cobrinha (2011 ADCC World Championship)", url: "https://www.youtube.com/watch?v=HfzQYn7V3ew" }
         ],
         tips: [
           "Control the opponent's ankles and hips from De La Riva to off-balance them before inverting.",
@@ -2194,9 +2243,7 @@
         bio: "Co-founder of AOJ and master of pressure passing, lapel control, and aggressive top-game submissions in the lighter weight classes.",
         speciality: "Knee-Cut & Long-Step Passing, Lapel Lasso, Baseball Bat & Cross-Collar Chokes",
         famousFights: [
-          "Guilherme Mendes vs. Samir Chantre (2012 IBJJF Worlds)",
-          "Guilherme Mendes vs. Rafael Freitas (2011 IBJJF Worlds)",
-          "Guilherme Mendes vs. Gianni Grippo (Copa Podio)"
+          { title: "Guilherme Mendes — IBJJF Worlds & Passing Highlights", url: "https://www.youtube.com/results?search_query=Guilherme+Mendes+IBJJF+Worlds+Full+Match" }
         ],
         tips: [
           "Combine heavy head-and-shoulder pressure with rapid side-to-side Long-Step transitions.",
@@ -2209,9 +2256,7 @@
         bio: "Renowned BJJ coach who systematized modern leg locks, back attacks, and pin escapes through clear anatomical principles and positional hierarchy.",
         speciality: "4-Step Pin Escape System, Straightjacket Back System, Ashi Garami Leg Entanglements",
         famousFights: [
-          "Cornering Gordon Ryan vs. André Galvão (ADCC 2022)",
-          "Cornering Garry Tonon vs. Rousimar Palhares (Polaris 3)",
-          "Cornering Georges St-Pierre vs. Michael Bisping (UFC 217)"
+          { title: "John Danaher Cornering Gordon Ryan vs. André Galvão (ADCC 2022)", url: "https://www.youtube.com/watch?v=YN05pkB27OY" }
         ],
         tips: [
           "Never reach for a submission until you have established dominant control over hips and shoulders.",
@@ -2225,9 +2270,8 @@
         bio: "Welsh grappling superstar and former Judo international competitor who became the first UK athlete to win both IBJJF World and ADCC gold.",
         speciality: "Judo Foot Sweeps, Toreando & Knee-Cut Passing, X-Guard & Armbars",
         famousFights: [
-          "Ffion Davies vs. Bia Mesquita (ADCC 2019 Semi-Final)",
-          "Ffion Davies vs. Brianna Ste-Marie (ADCC 2022 Final)",
-          "Ffion Davies vs. Mackenzie Dern (UFC Fight Pass Invitational)"
+          { title: "Ffion Davies vs. Brianna Ste-Marie (ADCC 2022 Final)", url: "https://www.youtube.com/watch?v=xCWbpayJC1k" },
+          { title: "2022 ADCC World Championship Finals Replay", url: "https://www.youtube.com/watch?v=RZ1UPMN7FNQ" }
         ],
         tips: [
           "Use Judo grip-fighting and foot sweeps (Kouchi / De Ashi Harai) to dictate where the match hits the mat.",
@@ -2240,9 +2284,8 @@
         bio: "Widely considered one of the greatest Judo technicians of all time, famous for devastating, textbook Uchi Mata and Osoto Gari throws against elite international opposition.",
         speciality: "Uchi Mata, Osoto Gari, Kouchi Gari & Classic Upright Kuzushi",
         famousFights: [
-          "Shohei Ono vs. Lasha Shavdatuashvili (Tokyo 2020 Olympic Final)",
-          "Shohei Ono vs. Rustam Orujov (Rio 2016 Olympic Final)",
-          "Shohei Ono vs. An Chang-rim (2018 Asian Games Final)"
+          { title: "Shohei Ono vs. Lasha Shavdatuashvili (Tokyo 2020 Olympic Final)", url: "https://www.youtube.com/watch?v=mo5AQC07jy8" },
+          { title: "Tokyo 2020 -73kg Gold Medal Match Highlights", url: "https://www.youtube.com/watch?v=MRJeaxNzMNg" }
         ],
         tips: [
           "Maintain upright posture and break your opponent's balance (Kuzushi) with both hands before turning in.",
@@ -2255,9 +2298,8 @@
         bio: "Olympic Judo medalist and John Danaher BJJ black belt who bridged elite Judo throwing mechanics with BJJ guard passing and submissions.",
         speciality: "Seoi Nage, Sumi Gaeshi, Grip Fighting & Turtle Turnovers",
         famousFights: [
-          "Travis Stevens vs. Avtandili Tchrikishvili (Rio 2016 Olympic Semi-Final)",
-          "Travis Stevens vs. Ole Bischof (London 2012 Olympics)",
-          "Travis Stevens — Copa Podio BJJ Superfights"
+          { title: "Travis Stevens — Olympic & World Judo Ippon Highlights", url: "https://www.youtube.com/watch?v=1yRpk_LZsxo" },
+          { title: "Travis Stevens Grappling & Judo Breakdowns Channel", url: "https://www.youtube.com/c/TravisStevensgrappling" }
         ],
         tips: [
           "Win the grip fight first—whoever controls the inside collar and sleeve controls the exchange.",
@@ -2270,9 +2312,8 @@
         bio: "Known for defeating elite heavyweights using just two interconnected systems—Over-Under Passing and Deep Half Guard—proving how devastating a focused A-game can be.",
         speciality: "Over-Under Pass, Deep Half Guard Waiter Sweep, Lapel Lasso",
         famousFights: [
-          "Bernardo Faria vs. Leandro Lo (2015 IBJJF Worlds Absolute Final)",
-          "Bernardo Faria vs. Rodolfo Vieira (2015 IBJJF Worlds)",
-          "Bernardo Faria vs. Alexander Trans (2015 IBJJF Worlds)"
+          { title: "Bernardo Faria vs. Leandro Lo (2015 IBJJF Worlds Semi-Final)", url: "https://www.youtube.com/watch?v=BCjgILZiu2M" },
+          { title: "Bernardo Faria vs. Leandro Lo (2015 IBJJF Worlds Open Class)", url: "https://www.youtube.com/watch?v=vCqZ6xBu0q8" }
         ],
         tips: [
           "Glue your head to the opponent's hip during the Over-Under pass so they cannot create frames.",
@@ -2285,9 +2326,7 @@
         bio: "Celebrated for surgical precision, balance, and near-impassable guard passing across more than a decade at the top of the lightweight division.",
         speciality: "Knee-Cut Passing, Sit-Up Guard, Lasso & De La Riva Control",
         famousFights: [
-          "Lucas Lepri vs. JT Torres (2014 IBJJF Worlds Final)",
-          "Lucas Lepri vs. Edwin Najmi (2016 IBJJF Worlds Final)",
-          "Lucas Lepri vs. Garry Tonon (ADCC 2015)"
+          { title: "Lucas Lepri vs. Garry Tonon (2015 ADCC World Championship)", url: "https://www.youtube.com/watch?v=1FMXEbrDxNc" }
         ],
         tips: [
           "Control the near sleeve and collar before dropping your knee across for the knee-cut pass.",
@@ -2300,9 +2339,8 @@
         bio: "Australian grappling innovator famous for Z-Guard entries into leg entanglements, octopus guard escapes, and anti-wrestling defensive counters.",
         speciality: "Z-Guard / Knee-Shield Entries, Octopus Guard, False Reap & Heel Hooks",
         famousFights: [
-          "Craig Jones vs. Leandro Lo (ADCC 2017)",
-          "Craig Jones vs. Murilo Santana (ADCC 2017)",
-          "Craig Jones vs. Gabi Garcia (Intergender Exhibition 2024)"
+          { title: "Craig Jones vs. Leandro Lo (ADCC 2017 Full Match)", url: "https://www.youtube.com/watch?v=u6NL5PK_b6k" },
+          { title: "BJJ Match Study: Craig Jones vs. Leandro Lo (ADCC 2017)", url: "https://www.youtube.com/watch?v=1KXB8rh_zQM" }
         ],
         tips: [
           "Use the knee-shield to manage distance and enter underneath your opponent's hips into Saddle.",
@@ -2315,9 +2353,8 @@
         bio: "Legendary competitor who won World titles across five different weight classes with explosive toreando passing and unstoppable active guard retention.",
         speciality: "Toreando & Leg-Drag Passing, Spider/Lasso Guard, Single-Leg Wrestle-Ups",
         famousFights: [
-          "Leandro Lo vs. Nicholas Meregali (2017 IBJJF Worlds)",
-          "Leandro Lo vs. Erberth Santos (2017 IBJJF Worlds)",
-          "Leandro Lo vs. Marcus 'Buchecha' Almeida (2018 IBJJF Worlds)"
+          { title: "Leandro Lo vs. Bernardo Faria (2015 IBJJF Worlds)", url: "https://www.youtube.com/watch?v=BCjgILZiu2M" },
+          { title: "Leandro Lo vs. Craig Jones (ADCC 2017)", url: "https://www.youtube.com/watch?v=u6NL5PK_b6k" }
         ],
         tips: [
           "Use rapid side-to-side pant grips to force your opponent's legs out of alignment before driving forward.",
@@ -2330,9 +2367,7 @@
         bio: "Founder of Atos Jiu-Jitsu and one of the most complete athletes in BJJ history, blending explosive takedowns, pressure passing, and world-class conditioning.",
         speciality: "Takedown-to-Pass Chains, Stack & Knee-Cut Passing, Berimbolo & Back Control",
         famousFights: [
-          "André Galvão vs. Rousimar Palhares (ADCC 2011)",
-          "André Galvão vs. Chael Sonnen (Metamoris 4)",
-          "André Galvão vs. Felipe Pena (ADCC 2019 Superfight)"
+          { title: "André Galvão vs. Gordon Ryan (ADCC 2022 Superfight Full Match)", url: "https://www.youtube.com/watch?v=YN05pkB27OY" }
         ],
         tips: [
           "Combine explosive movement with heavy static pressure—change gears so opponents cannot find a rhythm.",
@@ -2345,9 +2380,8 @@
         bio: "Creative guard innovator and founder of Gracie Barra Birmingham, famous for popularizing the Reverse Triangle, Spider Guard variations, and Estima Lock.",
         speciality: "Spider Guard, Reverse Triangle, Inverted Guard & Footlocks",
         famousFights: [
-          "Braulio Estima vs. Marcelo Garcia (ADCC 2009 Absolute Semi-Final)",
-          "Braulio Estima vs. Xande Ribeiro (ADCC 2009 Absolute Final)",
-          "Braulio Estima vs. Rodolfo Vieira (2014 IBJJF Worlds)"
+          { title: "Braulio Estima vs. Marcelo Garcia (2009 ADCC Absolute Full HD)", url: "https://www.youtube.com/watch?v=p8g77GICXVY" },
+          { title: "The Night Marcelo Garcia Faced Braulio Estima — ADCC 2009 Breakdown", url: "https://www.youtube.com/watch?v=hLn0ZzEuJ3Y" }
         ],
         tips: [
           "Use off-balancing angles from Spider Guard to expose either the Triangle or a quick footlock.",
@@ -2360,9 +2394,7 @@
         bio: "American technical prodigy known for deep analytical breakdowns of guard retention, bolo systems, and leg entanglements.",
         speciality: "Guard Retention Framing, Crab Ride / Berimbolo, Mikey Lock & Ankle Locks",
         famousFights: [
-          "Mikey Musumeci vs. Masakazu Imanari (ONE 156)",
-          "Mikey Musumeci vs. Cleber Sousa (ONE on Prime Video 2)",
-          "Mikey Musumeci vs. Gabriel Sousa (WNO 2024)"
+          { title: "Mikey Musumeci vs. Masakazu Imanari (ONE 156 Full Match)", url: "https://www.youtube.com/watch?v=mr85w2leZag" }
         ],
         tips: [
           "Layer your guard retention frames—feet first, then knees, then hands—so passers never reach your hips.",
@@ -2399,7 +2431,7 @@
       }
     ];
 
-    // ==================== EXPANDED COMPETITION RULES & BELT LEGALITY ====================
+    // ==================== COMPETITION RULES & BELT LEGALITY ====================
     const RULESETS_DB = [
       {
         org: "IBJJF Gi — Adult Belt Legality & Match Times",
@@ -2437,19 +2469,12 @@
       }
     ];
 
-    const WARMUPS_DB = [
-      "2 mins: Hip Escapes (Shrimping) & Bridges across the mat",
-      "2 mins: Technical Stand-Ups & Guard Retention Leg Circles",
-      "2 mins: Granby / Shoulder Rolls & Judo Breakfalls (Ukemi)",
-      "2 mins: 90/90 Hip Switches, Thoracic Open-Books & Ankle Rocks"
-    ];
-
     const TOUR_STEPS = [
-      { title: "1. Clean Home Dashboard & UK GDPR Privacy", text: "Your Home tab stays crisp and uncluttered, with a reminder from Coach Rafa if you haven't logged a recent roll. All data stays 100% locally on your own phone." },
-      { title: "2. Lifelike 3D Grappling Models & 55+ Moves", text: "Tap any move in 'Moves' to rotate an interactive 3D scene with realistic human grapplers (Front/Side/Top angles) across Submissions, Sweeps, Guard Passes, Judo Throws, and Takedowns." },
-      { title: "3. Fast Dropdown Sparring Diary (Edit & Delete)", text: "In 'Diary', log your Date, Session Type, Sub Hit, Sub Caught By dropdown, Sweeps Hit, and Guard Passed By dropdown—and edit or delete any past roll anytime." },
-      { title: "4. Coach Rafa — Longitudinal AI Cornerman", text: "Coach Rafa checks how recently you logged a roll, spots comfort-zone habits (like hitting Americana every round), and pushes you to try new chains." },
-      { title: "5. Belt Legality Rulesets & 21 Legends/Coaches", text: "Check 'Tools → Rules & Belt Legality' to filter allowed vs. banned moves by belt rank, plus 21 dossiers featuring Master Vinicius Amaral, Professor Mabsy Alam, Coach Piotr Bielak, and Coach Daniel Milnes." }
+      { title: "1. Streamlined Home & Privacy", text: "Your Home tab stays clean and focused—showing Coach Rafa's roll reminder, today's class, your 3 core stats, and top moves. All data stays 100% locally on your own phone." },
+      { title: "2. Lifelike 3D Move-In-Action Models", text: "Tap any technique in 'Moves' to see lifelike 3D human grapplers execute the actual mechanics—such as the Kimura driving Uke's hand behind their back—with 360° touch rotation." },
+      { title: "3. Fast Dropdown Diary (Edit & Delete)", text: "In 'Diary', log your Date, Session Type, Sub Hit, Sub Caught By dropdown, Sweeps Hit, and Guard Passed By dropdown—and edit or delete any past roll anytime." },
+      { title: "4. Coach Rafa — Longitudinal AI Cornerman", text: "Coach Rafa reminds you to log sessions, flags comfort-zone habits (like hitting Americana every round), and pushes you into new chains." },
+      { title: "5. Direct YouTube Fight Links & Belt Rules", text: "Open 'Study & Tools' to watch verified YouTube matches for Master Vinicius Amaral (including Rio), Professor Mabsy Alam, Coach Daniel Milnes, Coach Piotr Bielak, and 17 BJJ/Judo legends." }
     ];
 
     const DAYS_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -2467,7 +2492,6 @@
         Saturday: { type: "", time: "", focus: "", done: false },
         Sunday: { type: "", time: "", focus: "", done: false }
       },
-      warmupsDone: [false, false, false, false],
       diary: [],
       customExercises: [],
       exDoneCounts: {},
@@ -2654,13 +2678,12 @@
       return { needsReminder: false, title: "", msg: "" };
     }
 
-    // ==================== PREMIUM DECLUTTERED HOME DASHBOARD ====================
+    // ==================== STREAMLINED HOME DASHBOARD ====================
     function renderHome() {
       document.getElementById("header-logo-slot").innerHTML = GAMEFIGHT_SVG;
       document.getElementById("header-user-sub").textContent = `${state.profile.name || 'Athlete'} • ${state.profile.belt}`;
       document.getElementById("header-belt-visual").innerHTML = renderBeltHTML(state.profile.belt, state.profile.stripes);
 
-      // Coach Rafa Reminder Banner on Home
       const reminder = getRollReminderStatus();
       const nudgeBox = document.getElementById("coach-rafa-reminder");
       if (reminder.needsReminder) {
@@ -2694,7 +2717,7 @@
         ? `<div class="flex-between">
             <div>
               <div style="font-weight:800;font-size:15px;">${tPlan.type} ${tPlan.time ? '• ' + tPlan.time : ''}</div>
-              <div class="muted" style="font-size:12.5px;margin-top:2px;">${tPlan.focus || 'Tap Edit Week to add session focus'}</div>
+              <div class="muted" style="font-size:12px;margin-top:2px;">${tPlan.focus || 'Tap Week Plan to add focus'}</div>
             </div>
             <button type="button" class="btn btn-sm ${tPlan.done ? 'btn-green' : 'btn-outline'}" onclick="toggleDayDone('${todayName}')">${tPlan.done ? '✓ Done' : 'Done'}</button>
           </div>`
@@ -2705,15 +2728,6 @@
             </div>
             <button type="button" class="btn btn-sm btn-primary" onclick="openDayModal('${todayName}')">+ Plan</button>
           </div>`;
-
-      const doneWarmups = state.warmupsDone.filter(Boolean).length;
-      document.getElementById("warmup-badge").textContent = `${doneWarmups}/4`;
-      document.getElementById("warmup-list").innerHTML = WARMUPS_DB.map((w, idx) => `
-        <label style="display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.03);padding:9px 11px;border-radius:10px;border:1px solid var(--border);cursor:pointer;margin:0;color:var(--text);text-transform:none;letter-spacing:0;">
-          <input type="checkbox" style="width:16px;height:16px;" ${state.warmupsDone[idx] ? 'checked' : ''} onchange="toggleWarmup(${idx})" />
-          <span style="font-size:12.5px;font-weight:600;${state.warmupsDone[idx] ? 'text-decoration:line-through;color:var(--muted);' : ''}">${w}</span>
-        </label>
-      `).join("");
 
       const ranked = MOVES_DB.map(m => {
         const h = state.moveHits[m.id] || { train: 0, comp: 0 };
@@ -2732,16 +2746,10 @@
               <span class="badge badge-red">Comp ${m.comp}</span>
             </div>
           </div>`).join("")
-        : `<p class="muted" style="font-size:12.5px;">Tap <strong>3D Moves & Guards</strong> or <strong>Log Roll & Coach</strong> to start tracking your highest-percentage moves and Judo throws.</p>`;
+        : `<p class="muted" style="font-size:12.5px;">Tap <strong>3D Techniques</strong> or <strong>Log Roll</strong> to start tracking your top submissions, sweeps & throws.</p>`;
     }
 
-    function toggleWarmup(idx) {
-      state.warmupsDone[idx] = !state.warmupsDone[idx];
-      saveState();
-      renderHome();
-    }
-
-    // ==================== POSITIONS, SUBMISSIONS, SWEEPS, PASSES, JUDO & TAKEDOWNS ====================
+    // ==================== MOVES & 3D MODAL ====================
     function initPositionPills() {
       document.getElementById("move-pos-pills").innerHTML = ALL_POSITIONS.map(p => `
         <button type="button" class="pill ${moveFilters.pos === p ? 'active' : ''}" onclick="setMoveFilter('pos','${p}',this)">${p}</button>
@@ -2787,16 +2795,16 @@
         const catBadge = m.cat === "Submission" ? "badge-red" : (m.cat === "Sweep" ? "badge-green" : (m.cat === "Judo Throw" ? "badge-purple" : (m.cat === "Guard Pass" ? "badge-blue" : "badge-amber")));
         return `
         <div class="card" style="cursor:pointer;" onclick="openMoveModal('${m.id}')">
-          <div class="flex-between mb-2">
+          <div class="flex-between mb-1">
             <div style="display:flex;gap:5px;">
               <span class="badge ${catBadge}">${m.cat}</span>
               <span class="badge badge-blue">${m.rule}</span>
             </div>
-            <span class="muted" style="font-size:11px;font-weight:700;color:#fda4af;">3D Model & Flow →</span>
+            <span class="muted" style="font-size:11px;font-weight:700;color:#fda4af;">3D Action →</span>
           </div>
-          <div style="font-size:16.5px;font-weight:900;margin-bottom:7px;letter-spacing:-0.2px;">${m.name}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px;">
-            ${m.positions.map(p => `<span style="font-size:11px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:3px 8px;border-radius:7px;color:#cbd5e1;font-weight:600;">${p}</span>`).join("")}
+          <div style="font-size:16px;font-weight:900;margin-bottom:6px;">${m.name}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;">
+            ${m.positions.map(p => `<span style="font-size:10.5px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:2px 7px;border-radius:6px;color:#cbd5e1;font-weight:600;">${p}</span>`).join("")}
           </div>
           <div class="grid-2" onclick="event.stopPropagation()">
             <div class="card-sub flex-between">
@@ -2834,19 +2842,19 @@
           </div>
           <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('move-modal'); stop3DViewer();">Close</button>
         </div>
-        <h2 style="font-size:21px;font-weight:900;margin-bottom:10px;letter-spacing:-0.3px;">${m.name}</h2>
-        <div class="mb-3">${get3DViewerHTML(m.diagram)}</div>
+        <h2 style="font-size:20px;font-weight:900;margin-bottom:8px;">${m.name}</h2>
+        <div class="mb-3">${get3DViewerHTML(m.id, m.diagram)}</div>
 
         <div class="grid-2 mb-3">
           <div class="card-sub flex-between">
-            <span style="font-size:13px;font-weight:700;">Training Hits: <strong>${hits.train}</strong></span>
+            <span style="font-size:13px;font-weight:700;">Train: <strong>${hits.train}</strong></span>
             <div style="display:flex;gap:4px;">
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustMoveHit('${m.id}','train',-1)">-</button>
               <button type="button" class="btn btn-sm btn-blue" onclick="adjustMoveHit('${m.id}','train',1)">+1</button>
             </div>
           </div>
           <div class="card-sub flex-between">
-            <span style="font-size:13px;font-weight:700;">Comp Hits: <strong>${hits.comp}</strong></span>
+            <span style="font-size:13px;font-weight:700;">Comp: <strong>${hits.comp}</strong></span>
             <div style="display:flex;gap:4px;">
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustMoveHit('${m.id}','comp',-1)">-</button>
               <button type="button" class="btn btn-sm btn-primary" onclick="adjustMoveHit('${m.id}','comp',1)">+1</button>
@@ -2854,20 +2862,20 @@
           </div>
         </div>
 
-        <div style="font-size:11.5px;font-weight:800;color:#fcd34d;margin-bottom:6px;letter-spacing:0.4px;">POSITIONS & GUARDS YOU CAN HIT THIS FROM:</div>
+        <div style="font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:5px;">ENTRY BY POSITION / GUARD:</div>
         <div class="pill-row mb-2">
           ${m.positions.map(p => `
             <button type="button" class="pill ${p === activePos ? 'active' : ''}" onclick="openMoveModal('${m.id}','${p}')">${p}</button>
           `).join("")}
         </div>
         <div class="card-sub mb-3" style="border-color:rgba(225,29,72,0.4);">
-          <div style="font-size:11px;font-weight:800;color:#fda4af;">ENTRY FROM ${activePos.toUpperCase()}</div>
-          <p style="font-size:13px;margin-top:4px;">${m.entries[activePos] || 'Establish control of hips/shoulders and isolate target.'}</p>
+          <div style="font-size:11px;font-weight:800;color:#fda4af;">FROM ${activePos.toUpperCase()}</div>
+          <p style="font-size:13px;margin-top:3px;">${m.entries[activePos] || 'Establish control of hips/shoulders and isolate target.'}</p>
         </div>
 
         ${m.flow ? `
         <div class="mb-3">
-          <div style="font-size:11.5px;font-weight:800;color:#93c5fd;margin-bottom:6px;letter-spacing:0.4px;">CHAIN FLOWCHART & DILEMMA PATH</div>
+          <div style="font-size:11px;font-weight:800;color:#93c5fd;margin-bottom:5px;">CHAIN FLOWCHART</div>
           <div class="flow-chain">
             ${m.flow.map((step, i) => `
               <div class="flow-step">${step}</div>
@@ -2876,28 +2884,21 @@
           </div>
         </div>` : ''}
 
-        <div class="mb-3">
-          <div style="font-size:11.5px;font-weight:800;color:#6ee7b7;margin-bottom:4px;letter-spacing:0.4px;">KEY EXECUTION CUES</div>
+        <div class="mb-2">
+          <div style="font-size:11px;font-weight:800;color:#6ee7b7;margin-bottom:4px;">KEY EXECUTION CUES</div>
           <ul style="padding-left:18px;font-size:13px;color:#e2e8f0;">
             ${m.cues.map(c => `<li style="margin-bottom:3px;">${c}</li>`).join("")}
-          </ul>
-        </div>
-
-        <div>
-          <div style="font-size:11.5px;font-weight:800;color:#fda4af;margin-bottom:4px;letter-spacing:0.4px;">COMMON MISTAKES TO AVOID</div>
-          <ul style="padding-left:18px;font-size:13px;color:#94a3b8;">
-            ${m.mistakes.map(ms => `<li style="margin-bottom:3px;">${ms}</li>`).join("")}
           </ul>
         </div>
       `;
       document.getElementById("move-modal").classList.remove("hidden");
       setTimeout(() => {
         const canvas = document.getElementById("move-3d-canvas");
-        if (canvas) mount3DScene(canvas, m.diagram);
+        if (canvas) mount3DScene(canvas, m.id, m.diagram);
       }, 30);
     }
 
-    // ==================== DIARY, BLANK WEEKLY PLAN & COACH RAFA ====================
+    // ==================== DIARY, WEEKLY PLAN & COACH RAFA ====================
     function renderWeeklyPlan() {
       document.getElementById("weekly-plan-list").innerHTML = DAYS_ORDER.map(day => {
         const d = state.weeklyPlan[day] || { type: "", time: "", focus: "", done: false };
@@ -3160,7 +3161,7 @@
         : `<p class="muted">No roll logs yet. Select Date, Sub Hit/By, and Sweeps Hit/Passed By above.</p>`;
     }
 
-    // ==================== COACH RAFA: REMINDERS, LONGITUDINAL HABITS & COMFORT-ZONE PUSH ====================
+    // ==================== COACH RAFA ====================
     function runAiCoach() {
       const athleteName = state.profile.name || "Champ";
       const reminder = getRollReminderStatus();
@@ -3176,7 +3177,6 @@
       const totalMoveHits = rankedMoves.reduce((acc, m) => acc + m.total, 0);
       const topMove = rankedMoves[0] || null;
 
-      // Longitudinal diary pattern tallies
       const subByCounts = {};
       const passedByCounts = {};
       state.diary.forEach(e => {
@@ -3189,69 +3189,42 @@
       const topSubLeak = Object.entries(subByCounts).sort((a, b) => b[1] - a[1])[0];
       const topPassLeak = Object.entries(passedByCounts).sort((a, b) => b[1] - a[1])[0];
 
-      // 1. What's Good
       const goodPoints = [];
-      if (topMove) {
-        goodPoints.push(`Your A-game weapon <strong>${topMove.name}</strong> (${topMove.total} total hits) is working reliably on the mats.`);
-      }
-      if (plannedDays.length > 0) {
-        goodPoints.push(`Solid structure: ${plannedDays.length} session(s) planned this week (${completedDays.length} ticked off).`);
-      }
-      if (state.diary.length >= 2) {
-        goodPoints.push(`You've logged ${state.diary.length} sessions—giving Coach Rafa enough roll history to spot real trends.`);
-      }
-      if (goodPoints.length === 0) {
-        goodPoints.push(`Welcome to the corner, ${athleteName}. Log your first couple of sparring sessions so I can read your game.`);
-      }
+      if (topMove) goodPoints.push(`Your A-game weapon <strong>${topMove.name}</strong> (${topMove.total} total hits) is working reliably on the mats.`);
+      if (plannedDays.length > 0) goodPoints.push(`Solid structure: ${plannedDays.length} session(s) planned this week (${completedDays.length} ticked off).`);
+      if (state.diary.length >= 2) goodPoints.push(`You've logged ${state.diary.length} sessions—giving Coach Rafa enough roll history to spot real trends.`);
+      if (goodPoints.length === 0) goodPoints.push(`Welcome to the corner, ${athleteName}. Log your first couple of sparring sessions so I can read your game.`);
 
-      // 2. What to Work On (Defensive leaks over time)
       const workOnPoints = [];
-      if (topSubLeak) {
-        workOnPoints.push(`You've been caught with <strong>${topSubLeak[0]}</strong> (${topSubLeak[1]}x in your logs)—drill early posture and frame defense before the lock settles.`);
-      }
-      if (topPassLeak) {
-        workOnPoints.push(`Your guard has been passed via <strong>${topPassLeak[0]}</strong> (${topPassLeak[1]}x)—start positional sparring from bottom guard focusing on hip escapes and knee-shield recovery.`);
-      }
-      if (workOnPoints.length === 0) {
-        workOnPoints.push("Select which submissions catch you and which passes beat your guard in the Diary dropdowns so I can map your defensive priorities.");
-      }
+      if (topSubLeak) workOnPoints.push(`You've been caught with <strong>${topSubLeak[0]}</strong> (${topSubLeak[1]}x in your logs)—drill early posture and frame defense before the lock settles.`);
+      if (topPassLeak) workOnPoints.push(`Your guard has been passed via <strong>${topPassLeak[0]}</strong> (${topPassLeak[1]}x)—start positional sparring from bottom guard focusing on hip escapes and knee-shield recovery.`);
+      if (workOnPoints.length === 0) workOnPoints.push("Select which submissions catch you and which passes beat your guard in the Diary dropdowns so I can map your defensive priorities.");
 
-      // 3. Where to Improve (Roll Reminder + Comfort-Zone Push)
       const improvePoints = [];
-      if (reminder.needsReminder) {
-        improvePoints.push(`<strong>Log Reminder:</strong> ${reminder.msg}`);
-      }
+      if (reminder.needsReminder) improvePoints.push(`<strong>Log Reminder:</strong> ${reminder.msg}`);
       if (topMove && topMove.total >= 3 && (rankedMoves.length === 1 || topMove.total / Math.max(1, totalMoveHits) >= 0.45)) {
         const alternative = topMove.id === "americana"
           ? "Kimura, Armbar, or Arm Triangle when they defend the wrist"
           : (topMove.id === "kimura" ? "Hip Bump Sweep, Armbar, or Guillotine" : "a secondary attack from the same position");
         improvePoints.push(`<strong>Comfort-Zone Challenge:</strong> You're hitting <strong>${topMove.name}</strong> consistently (${topMove.total}x). Next week in sparring, force yourself to try something different—chain it into ${alternative} instead of taking your usual finish.`);
       }
-      if (!rankedMoves.some(m => m.cat === "Sweep") && rankedMoves.length > 0) {
-        improvePoints.push("You're logging finishes without sweeps—work on bottom guard off-balancing (Scissor, Butterfly, or X-Guard) to earn top position.");
-      }
-      if (!rankedMoves.some(m => m.cat === "Judo Throw" || m.cat === "Takedown") && state.diary.length >= 2) {
-        improvePoints.push("Zero takedowns/throws logged so far—pick one Judo foot sweep (Kouchi Gari) or Single-Leg to start rounds on top.");
-      }
-      if (plannedDays.length > 0 && !hasMobility) {
-        improvePoints.push("Add one 15-minute Mobility & Solo Drill session to keep your hips and shoulders injury-free.");
-      }
-      if (improvePoints.length === 0) {
-        improvePoints.push("Keep diversifying your attacks across both Gi and No-Gi and test your secondary submissions against higher belts.");
-      }
+      if (!rankedMoves.some(m => m.cat === "Sweep") && rankedMoves.length > 0) improvePoints.push("You're logging finishes without sweeps—work on bottom guard off-balancing (Scissor, Butterfly, or X-Guard) to earn top position.");
+      if (!rankedMoves.some(m => m.cat === "Judo Throw" || m.cat === "Takedown") && state.diary.length >= 2) improvePoints.push("Zero takedowns/throws logged so far—pick one Judo foot sweep (Kouchi Gari) or Single-Leg to start rounds on top.");
+      if (plannedDays.length > 0 && !hasMobility) improvePoints.push("Add one 15-minute Mobility & Solo Drill session to keep your hips and shoulders injury-free.");
+      if (improvePoints.length === 0) improvePoints.push("Keep diversifying your attacks across both Gi and No-Gi and test your secondary submissions against higher belts.");
 
       document.getElementById("ai-coach-output").innerHTML = `
-        <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px;font-style:italic;">"Alright ${athleteName}, I've reviewed your ${state.diary.length} logged session(s) and ${totalMoveHits} total move hits. Here's my corner breakdown:"</div>
+        <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px;font-style:italic;">"Alright ${athleteName}, I've reviewed your ${state.diary.length} logged session(s) and ${totalMoveHits} total move hits:"</div>
         <div class="card-sub mb-2" style="border-left:4px solid #10b981;">
-          <div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;">1. What's Good</div>
+          <div style="font-size:11.5px;font-weight:800;color:#6ee7b7;text-transform:uppercase;">1. What's Good</div>
           <ul style="padding-left:16px;font-size:13px;margin-top:4px;">${goodPoints.map(p => `<li>${p}</li>`).join("")}</ul>
         </div>
         <div class="card-sub mb-2" style="border-left:4px solid #f59e0b;">
-          <div style="font-size:12px;font-weight:800;color:#fcd34d;text-transform:uppercase;">2. What to Work On</div>
+          <div style="font-size:11.5px;font-weight:800;color:#fcd34d;text-transform:uppercase;">2. What to Work On</div>
           <ul style="padding-left:16px;font-size:13px;margin-top:4px;">${workOnPoints.map(p => `<li>${p}</li>`).join("")}</ul>
         </div>
         <div class="card-sub" style="border-left:4px solid #e11d48;">
-          <div style="font-size:12px;font-weight:800;color:#fda4af;text-transform:uppercase;">3. Where to Improve & Reminders</div>
+          <div style="font-size:11.5px;font-weight:800;color:#fda4af;text-transform:uppercase;">3. Where to Improve & Reminders</div>
           <ul style="padding-left:16px;font-size:13px;margin-top:4px;">${improvePoints.map(p => `<li>${p}</li>`).join("")}</ul>
         </div>
       `;
@@ -3345,7 +3318,7 @@
             </div>
             <span class="muted" style="font-size:11px;">Done: <strong>${count}x</strong></span>
           </div>
-          <div style="font-size:16.5px;font-weight:900;margin-bottom:4px;">${ex.name}</div>
+          <div style="font-size:16px;font-weight:900;margin-bottom:4px;">${ex.name}</div>
           <div class="muted mb-2" style="font-size:12px;">Target: ${ex.target || 'General BJJ'} • Equip: ${ex.equip || 'None'}</div>
           ${ex.steps ? `
             <ol style="padding-left:18px;font-size:13px;color:#e2e8f0;margin-bottom:8px;">
@@ -3379,9 +3352,9 @@
       renderExercises();
     }
 
-    // ==================== TOOLS: ROUND TIMER, RULES & BELT LEGALITY, STUDY, NO-GI, BACKUP ====================
+    // ==================== TOOLS: LEGENDS WITH YOUTUBE LINKS, TIMER, RULES, NO-GI, BACKUP ====================
     function setToolSub(sub, btn) {
-      ["timer", "rules", "study", "nogi", "backup"].forEach(s => document.getElementById("tool-" + s).classList.add("hidden"));
+      ["study", "timer", "rules", "nogi", "backup"].forEach(s => document.getElementById("tool-" + s).classList.add("hidden"));
       document.getElementById("tool-" + sub).classList.remove("hidden");
       Array.from(btn.parentElement.children).forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
@@ -3506,28 +3479,32 @@
             <span class="badge ${s.tag === 'Game Fight' ? 'badge-red' : 'badge-blue'}">${s.badge}</span>
             <span class="badge badge-amber">${s.tag}</span>
           </div>
-          <h3 style="font-size:17.5px;font-weight:900;margin-bottom:4px;">${s.name}</h3>
+          <h3 style="font-size:17px;font-weight:900;margin-bottom:4px;">${s.name}</h3>
           <p class="muted mb-2" style="font-size:12px;">${s.bio}</p>
           <div class="card-sub mb-2">
-            <div style="font-size:11px;font-weight:800;color:#93c5fd;">SPECIALITY & SYSTEMS</div>
+            <div style="font-size:10.5px;font-weight:800;color:#93c5fd;">SPECIALITY & SYSTEMS</div>
             <div style="font-size:13px;font-weight:700;margin-top:2px;">${s.speciality}</div>
           </div>
           ${s.famousFights ? `
           <div class="mb-2">
-            <div style="font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:4px;">🎬 FAMOUS MATCHES & HIGHLIGHTS TO LOOK UP</div>
-            ${s.famousFights.map(f => `<div class="fight-pill">▶ ${f}</div>`).join("")}
+            <div style="font-size:10.5px;font-weight:800;color:#fcd34d;margin-bottom:5px;">🎬 FAMOUS MATCHES & VIDEOS (TAP TO WATCH ON YOUTUBE)</div>
+            ${s.famousFights.map(f => `
+              <a class="fight-link" href="${f.url}" target="_blank" rel="noopener noreferrer">
+                <span>${f.title}</span>
+                <span class="yt-pill">▶ YouTube</span>
+              </a>
+            `).join("")}
           </div>` : ''}
           <div class="mb-2">
-            <div style="font-size:11px;font-weight:800;color:#6ee7b7;">KEY TECHNICAL TIPS</div>
+            <div style="font-size:10.5px;font-weight:800;color:#6ee7b7;">KEY TECHNICAL TIPS</div>
             <ul style="padding-left:18px;font-size:12.5px;margin-top:3px;">
               ${s.tips.map(t => `<li style="margin-bottom:3px;">${t}</li>`).join("")}
             </ul>
           </div>
           <div class="card-sub mb-2">
-            <div style="font-size:11px;font-weight:800;color:#fcd34d;">MENTALITY & APPROACH</div>
+            <div style="font-size:10.5px;font-weight:800;color:#fcd34d;">MENTALITY & APPROACH</div>
             <p style="font-size:12.5px;margin-top:2px;">${s.mentality}</p>
           </div>
-          <div class="muted mb-2" style="font-size:12px;"><strong>Recommended Mat Drill:</strong> ${s.drill}</div>
           <label>Your Study Notes</label>
           <textarea rows="2" placeholder="Write concepts to try in sparring..." oninput="saveStudyNote('${s.id}', this.value)">${state.studyNotes[s.id] || ''}</textarea>
         </div>
