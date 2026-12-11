@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.0.3</title>
+  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.0.7</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -578,6 +578,133 @@
       background: #0c0d10;
       border-top: 1px solid var(--border);
     }
+
+    /* Academy Syllabus & Interactive Decision-Tree Flowcharts (v3.0.7) */
+    .academy-hero {
+      background: linear-gradient(145deg, #161d24 0%, #111419 100%);
+      border: 1px solid var(--border-hi);
+      border-top: 3px solid var(--tatami-hi);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .syllabus-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .syllabus-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: transparent;
+    }
+    .syllabus-box.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+    .dtree-step {
+      background: #0c0d10;
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      position: relative;
+    }
+    .dtree-step.entry { border-left: 4px solid var(--blue); }
+    .dtree-step.primary { border-left: 4px solid var(--emerald); }
+    .dtree-step.branch-a { border-left: 4px solid var(--gold); }
+    .dtree-step.branch-b { border-left: 4px solid var(--purple); }
+    .dtree-step.branch-c { border-left: 4px solid var(--crimson); }
+    .dtree-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 0;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--tatami-hi);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .dtree-jump {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .section-subnav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #0c0d10;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .subnav-btn {
+      padding: 9px 8px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .subnav-btn.on {
+      background: var(--surface-3);
+      color: var(--ink);
+      border: 1px solid var(--border-hi);
+    }
+
+
+    /* Mat Challenges & Timetable Class Picker (v3.0.7) */
+    .challenge-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .challenge-card.done {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .class-slot-row {
+      background: #0d0e11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 4px;
+    }
+    .class-slot-row.picked {
+      border-color: var(--tatami-hi);
+      background: rgba(45, 212, 191, 0.08);
+    }
+
   </style>
 </head>
 <body>
@@ -586,7 +713,7 @@
   <div id="welcome-screen" class="app-shell" style="padding: 26px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 18px;">
       <div id="welcome-logo-slot" style="width: 96px; height: 96px; margin: 0 auto 12px;"></div>
-      <span class="badge badge-red">Game Fight BJJ • V3.0.3</span>
+      <span class="badge badge-red">Game Fight BJJ • V3.0.7</span>
       <h1 id="welcome-heading" class="title-xl" style="margin-top: 8px;">Game Fight Mat Log</h1>
       <p id="welcome-sub" class="subtext" style="margin-top: 4px;">Your personal grappling logbook, 3D studio & dual AI corner coaches.</p>
     </div>
@@ -601,10 +728,10 @@
       <div id="welcome-quote-author" style="font-size: 11px; color: var(--tatami-hi); font-weight: 800; margin-top: 4px; text-transform: uppercase;"></div>
     </div>
 
-    <!-- What's New in V3.0.3 -->
+    <!-- What's New in V3.0.7 -->
     <div class="card" style="border-left: 4px solid var(--tatami-hi); padding: 14px;">
       <div class="row-between mb-1">
-        <span class="eyebrow" style="color: var(--tatami-hi);">🆕 What's New in V3.0.3</span>
+        <span class="eyebrow" style="color: var(--tatami-hi);">🆕 What's New in V3.0.7</span>
         <span class="badge badge-tatami">Fresh Overhaul</span>
       </div>
       <ul style="padding-left: 16px; font-size: 12px; color: #e2e8f0; line-height: 1.48;">
@@ -699,7 +826,7 @@
 
     <main style="padding: 14px;">
 
-      <!-- ===== TAB 1: HOME DASHBOARD ===== -->
+      <!-- ===== TAB 1: HOME DASHBOARD (CLEAN & UNCLUTTERED v3.0.7) ===== -->
       <section id="tab-home">
         <div id="coach-rafa-reminder" class="card hidden" style="border-left: 4px solid var(--gold); background: #181612; padding: 12px 14px;"></div>
 
@@ -710,7 +837,7 @@
               <span class="badge badge-tatami" id="home-day-badge">TODAY</span>
               <h2 id="home-greeting-title" class="title-lg" style="margin-top: 6px;">Oss, Ready to Train</h2>
             </div>
-            <button type="button" class="btn btn-sm btn-ghost" onclick="switchTab('diary')">Full Timetable</button>
+            <button type="button" class="btn btn-sm btn-ghost" onclick="switchTab('diary'); setDiarySub('timetable');">Timetable</button>
           </div>
           <div id="home-today-box" class="subcard"></div>
         </div>
@@ -731,13 +858,14 @@
           </div>
         </div>
 
-        <!-- Primary Action Buttons -->
-        <div class="grid-2 mb-3">
-          <button type="button" class="btn btn-tatami" onclick="switchTab('positions')">🥋 3D Moves</button>
+        <!-- Primary 3-Door Launcher (Academy, 3D Moves, Coaches & Log) -->
+        <div class="grid-2 mb-2">
+          <button type="button" class="btn btn-tatami" onclick="switchTab('academy')">🎓 Beginner Academy</button>
           <button type="button" class="btn btn-primary" onclick="switchTab('diary')">✍️ Log & Coaches</button>
         </div>
+        <button type="button" class="btn btn-block mb-3" style="background:var(--surface-2);" onclick="switchTab('positions')">🥋 Open 3D Technique & Flowchart Studio →</button>
 
-        <!-- Technique Library Categories (Visible Immediately on Home!) -->
+        <!-- Technique Library Categories -->
         <div class="card">
           <div class="row-between mb-2">
             <span class="title-md">Technique Library</span>
@@ -746,15 +874,17 @@
           <div id="home-cat-breakdown"></div>
         </div>
 
-        <!-- Belt Curriculum & Achievements (Visible Immediately on Home!) -->
-        <div class="card">
-          <div class="row-between mb-2">
-            <span class="title-md">Belt Roadmap & Achievements</span>
-            <span class="badge badge-gold" id="home-ach-badge">0 / 6 Unlocked</span>
+        <!-- Belt Curriculum & Achievements (Collapsible so Home stays clean!) -->
+        <details class="card" open>
+          <summary style="font-weight: 800; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            <span>🏅 Achievements & Special Titles</span>
+            <span class="badge badge-gold" id="home-ach-badge">0 / 14 Unlocked</span>
+          </summary>
+          <div class="mt-2">
+            <div id="home-belt-next-moves" class="subcard mb-2" style="font-size: 12.5px;"></div>
+            <div id="home-achievements-list"></div>
           </div>
-          <div id="home-belt-next-moves" class="subcard mb-2" style="font-size: 12.5px;"></div>
-          <div id="home-achievements-list"></div>
-        </div>
+        </details>
 
         <!-- Top Moves Leaderboard -->
         <div class="card">
@@ -764,30 +894,6 @@
           </div>
           <div id="home-leaderboard"></div>
         </div>
-
-        <!-- What's New Changelog -->
-        <details class="card">
-          <summary style="font-weight: 800; font-size: 13.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
-            <span>🆕 What's New — Version History</span>
-            <span class="badge badge-red">V3.0.3</span>
-          </summary>
-          <div class="mt-2" style="font-size: 12.5px; color: #e2e8f0; display: grid; gap: 8px;">
-            <div class="subcard" style="border-left: 3px solid var(--crimson);">
-              <strong style="color: #fda4af;">V3.0.3 — Full UX Overhaul, Deep AI Coaches & Instant Tab Loading</strong>
-              <ul style="padding-left: 16px; margin-top: 4px;">
-                <li>Fixed Achievements & Technique Library visibility on the main Home dashboard.</li>
-                <li>All pages (Moves, Drills, Study) now load their full default lists immediately on tap.</li>
-                <li>Upgraded Coach Rafa & Coach Thiago with context-aware BJJ reasoning, multi-turn memory, and tailored answers to any question you type.</li>
-              </ul>
-            </div>
-            <div class="subcard" style="font-size: 11.5px; color: var(--ink-sub);">
-              <strong>V3.0:</strong> Belt level & difficulty curriculum (White Basics → Black Belt), opponent first name & belt tracking, branching flowcharts, and video slot IDs.
-            </div>
-            <div class="subcard" style="font-size: 11.5px; color: var(--ink-sub);">
-              <strong>V2.9.2:</strong> Official Game Fight Wakefield timetable, Kesa Gatame control & submissions, and misspelling-tolerant session write-up parser.
-            </div>
-          </div>
-        </details>
       </section>
 
       <!-- ===== TAB 2: 3D TECHNIQUES ===== -->
@@ -829,148 +935,160 @@
         <div id="moves-list"></div>
       </section>
 
-      <!-- ===== TAB 3: DIARY & DUAL AI COACHES ===== -->
+      <!-- ===== TAB 3: DIARY, COACHES & TIMETABLE (ORGANIZED SUB-VIEWS v3.0.7) ===== -->
       <section id="tab-diary" class="hidden">
-        <!-- Dual Interactive Coaches First for Immediate Access -->
-        <div class="card-hero" id="dual-coach-studio">
-          <div class="row-between mb-2">
-            <div>
-              <span class="badge badge-gold mb-1" id="active-coach-role-tag">Corner & Holes Analyst</span>
-              <div class="title-lg" id="active-coach-title">Coach Rafa</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-ghost" onclick="resetCoachChat()">New Chat</button>
-          </div>
-
-          <div class="coach-switcher">
-            <button type="button" id="coach-tab-rafa" class="coach-tab active-rafa" onclick="switchActiveCoach('rafa')">🦁 Coach Rafa (Corner)</button>
-            <button type="button" id="coach-tab-thiago" class="coach-tab" onclick="switchActiveCoach('thiago')">🧭 Coach Thiago (Game Plan)</button>
-          </div>
-
-          <!-- Coach Proactive Check-In Question -->
-          <div id="coach-question-card" class="subcard mb-2" style="border-left: 3px solid var(--gold); font-size: 12.5px;"></div>
-
-          <!-- Interactive Chat Feed -->
-          <div id="coach-chat-feed" class="coach-chat-feed"></div>
-
-          <!-- Quick Question Prompts -->
-          <div class="mb-2">
-            <div class="eyebrow mb-1" style="color: #93c5fd;">Tap a Question or Ask Anything Below</div>
-            <div id="rafa-quick-prompts"></div>
-          </div>
-
-          <!-- Free-Text User Question Input -->
-          <div style="display: flex; gap: 6px; align-items: center;">
-            <input type="text" id="coach-user-input" placeholder="Ask Coach Rafa or Thiago anything about your game..." onkeydown="if(event.key==='Enter') sendCoachMessage()" />
-            <button type="button" class="btn btn-primary" style="padding: 11px 16px;" onclick="sendCoachMessage()">Ask</button>
-          </div>
+        <div class="pill-strip mb-3">
+          <button type="button" class="pill on" id="dsub-btn-log" onclick="setDiarySub('log',this)">✍️ Log Roll & History</button>
+          <button type="button" class="pill" id="dsub-btn-coaches" onclick="setDiarySub('coaches',this)">🦁 Coach Rafa & Thiago</button>
+          <button type="button" class="pill" id="dsub-btn-timetable" onclick="setDiarySub('timetable',this)">📅 Club Timetable</button>
         </div>
 
-        <!-- Log Sparring Roll Form -->
-        <div class="card">
-          <div class="row-between mb-2">
-            <span class="title-lg">Log Sparring Session</span>
-            <span class="badge badge-tatami">Auto-Reads Notes</span>
-          </div>
-          <div class="grid-2 mb-2">
-            <div>
-              <label>Date</label>
-              <input type="date" id="log-date" />
+        <!-- Sub-view A: Log Roll & History -->
+        <div id="diary-sub-log">
+          <div class="card">
+            <div class="row-between mb-2">
+              <span class="title-lg">Log Sparring Session</span>
+              <span class="badge badge-tatami">Coach Auto-Fill</span>
             </div>
-            <div>
-              <label>Session Type</label>
-              <select id="log-type">
-                <option value="Gi Class">Gi Class</option>
-                <option value="No-Gi Class">No-Gi Class</option>
-                <option value="Open Mat">Open Mat</option>
-                <option value="Competition">Competition</option>
-                <option value="Judo / Takedowns">Judo / Takedowns</option>
-                <option value="Drilling / Solo">Drilling / Solo</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2 mb-2">
-            <div>
-              <label>Partner First Name</label>
-              <input type="text" id="log-partner-name" placeholder="e.g. Liam, Sarah, Piotr..." />
-            </div>
-            <div>
-              <label>Partner Belt Rank</label>
-              <select id="log-partner-belt">
-                <option value="">-- Optional --</option>
-                <option value="White">White Belt</option>
-                <option value="Blue">Blue Belt</option>
-                <option value="Purple">Purple Belt</option>
-                <option value="Brown">Brown Belt</option>
-                <option value="Black">Black Belt</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2 mb-2">
-            <div>
-              <label>Sub Hit</label>
-              <select id="log-sub-hit"></select>
-            </div>
-            <div>
-              <label>Sub Caught By</label>
-              <select id="log-sub-by"></select>
-            </div>
-          </div>
-
-          <div class="grid-2 mb-2">
-            <div>
-              <label>Sweeps / Throws Hit</label>
-              <select id="log-sweep-hit"></select>
-            </div>
-            <div>
-              <label>Guard Passed By</label>
-              <select id="log-passed-by"></select>
-            </div>
-          </div>
-
-          <div class="mb-2">
-            <label>Full Session Write-Up (Typos & Unnamed Sweeps Supported)</label>
-            <textarea id="log-notes" rows="3" oninput="previewParsedSessionNote(this.value)" placeholder="Write out how the rolls went e.g. 'Hit kimra and kesa getame armbar, swept from half guard, got caught in triangel...'"></textarea>
-            <div id="live-note-parse-preview" class="subcard mt-2 hidden" style="font-size: 11.5px; border-left: 3px solid var(--tatami-hi);"></div>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-block" onclick="saveDiaryEntry()">Save Roll Log</button>
-        </div>
-
-        <!-- History -->
-        <div class="card">
-          <div class="title-md mb-2">Training & Competition History</div>
-          <div id="diary-history-list"></div>
-        </div>
-
-        <!-- Weekly Class Timetable (Open by Default so everything is accessible!) -->
-        <div class="card">
-          <div class="row-between mb-2">
-            <span class="title-md">Academy Weekly Timetable</span>
-            <span class="badge badge-tatami" id="active-club-tag">Wakefield</span>
-          </div>
-          <div class="subcard mb-2" style="border-left: 3px solid var(--tatami-hi);">
             <div class="grid-2 mb-2">
-              <select id="club-timetable-select" onchange="selectClubBranch(this.value)">
-                <option value="Wakefield">Game Fight Wakefield</option>
-                <option value="Leeds">Game Fight UK HQ (Leeds)</option>
-                <option value="Custom">Custom / Other Branch</option>
-              </select>
-              <button type="button" class="btn btn-sm btn-tatami" onclick="applyClubTimetable()">Sync to My Week</button>
+              <div>
+                <label>Date</label>
+                <input type="date" id="log-date" />
+              </div>
+              <div>
+                <label>Session Type</label>
+                <select id="log-type">
+                  <option value="Gi Class">Gi Class</option>
+                  <option value="No-Gi Class">No-Gi Class</option>
+                  <option value="Open Mat">Open Mat</option>
+                  <option value="Competition">Competition</option>
+                  <option value="Judo / Takedowns">Judo / Takedowns</option>
+                  <option value="Drilling / Solo">Drilling / Solo</option>
+                </select>
+              </div>
             </div>
-            <div id="club-full-timetable-view" style="display: grid; gap: 5px;"></div>
+
+            <div class="grid-2 mb-2">
+              <div>
+                <label>Partner First Name</label>
+                <input type="text" id="log-partner-name" placeholder="e.g. Liam, Sarah, Piotr..." />
+              </div>
+              <div>
+                <label>Partner Belt Rank</label>
+                <select id="log-partner-belt">
+                  <option value="">-- Optional --</option>
+                  <option value="White">White Belt</option>
+                  <option value="Blue">Blue Belt</option>
+                  <option value="Purple">Purple Belt</option>
+                  <option value="Brown">Brown Belt</option>
+                  <option value="Black">Black Belt</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label>Describe Your Roll (Coaches Auto-Fill Missing Fields Below)</label>
+              <textarea id="log-notes" rows="3" oninput="previewParsedSessionNote(this.value)" placeholder="Write out how the rolls went e.g. 'Hit kimra and kesa getame armbar, swept from half guard, got caught in foot lock...'"></textarea>
+              <div id="live-note-parse-preview" class="subcard mt-2 hidden" style="font-size: 11.5px; border-left: 3px solid var(--tatami-hi);"></div>
+            </div>
+
+            <details class="subcard mb-3">
+              <summary style="font-size: 12px; font-weight: 800; color: var(--ink-sub); cursor: pointer;">⚙️ Optional: Manually Pick Sub / Sweep / Pass Dropdowns</summary>
+              <div class="grid-2 mt-2 mb-2">
+                <div>
+                  <label>Sub Hit</label>
+                  <select id="log-sub-hit"></select>
+                </div>
+                <div>
+                  <label>Sub Caught By</label>
+                  <select id="log-sub-by"></select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label>Sweeps / Throws Hit</label>
+                  <select id="log-sweep-hit"></select>
+                </div>
+                <div>
+                  <label>Guard Passed By</label>
+                  <select id="log-passed-by"></select>
+                </div>
+              </div>
+            </details>
+
+            <button type="button" class="btn btn-primary btn-block" onclick="saveDiaryEntry()">Save Roll Log</button>
           </div>
-          <div class="row-between mb-2">
-            <span class="subtext" style="font-size: 12px;">Your Personal Week Checklist</span>
-            <button type="button" class="btn btn-sm btn-ghost" onclick="clearWeeklyPlan()">Clear Week</button>
+
+          <div class="card">
+            <div class="title-md mb-2">Training & Competition History</div>
+            <div id="diary-history-list"></div>
           </div>
-          <div id="weekly-plan-list" style="display: grid; gap: 6px;"></div>
+        </div>
+
+        <!-- Sub-view B: Dual AI Coaches -->
+        <div id="diary-sub-coaches" class="hidden">
+          <div class="card-hero" id="dual-coach-studio">
+            <div class="row-between mb-2">
+              <div>
+                <span class="badge badge-gold mb-1" id="active-coach-role-tag">Corner & Holes Analyst</span>
+                <div class="title-lg" id="active-coach-title">Coach Rafa</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="resetCoachChat()">New Chat</button>
+            </div>
+
+            <div class="coach-switcher">
+              <button type="button" id="coach-tab-rafa" class="coach-tab active-rafa" onclick="switchActiveCoach('rafa')">🦁 Coach Rafa (Corner)</button>
+              <button type="button" id="coach-tab-thiago" class="coach-tab" onclick="switchActiveCoach('thiago')">🧭 Coach Thiago (Game Plan)</button>
+            </div>
+
+            <div id="coach-question-card" class="subcard mb-2" style="border-left: 3px solid var(--gold); font-size: 12.5px;"></div>
+            <div id="coach-chat-feed" class="coach-chat-feed"></div>
+
+            <div class="mb-2">
+              <div class="eyebrow mb-1" style="color: #93c5fd;">Tap a Question or Ask Anything Below</div>
+              <div id="rafa-quick-prompts"></div>
+            </div>
+
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <input type="text" id="coach-user-input" placeholder="Ask Coach Rafa or Thiago anything about your game..." onkeydown="if(event.key==='Enter') sendCoachMessage()" />
+              <button type="button" class="btn btn-primary" style="padding: 11px 16px;" onclick="sendCoachMessage()">Ask</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view C: Club Timetable -->
+        <div id="diary-sub-timetable" class="hidden">
+          <div class="card">
+            <div class="row-between mb-2">
+              <span class="title-md">Academy Weekly Timetable</span>
+              <span class="badge badge-tatami" id="active-club-tag">Wakefield</span>
+            </div>
+            <div class="subcard mb-2" style="border-left: 3px solid var(--tatami-hi);">
+              <div class="grid-2 mb-2">
+                <select id="club-timetable-select" onchange="selectClubBranch(this.value)">
+                  <option value="Wakefield">Game Fight Wakefield</option>
+                  <option value="Leeds">Game Fight UK HQ (Leeds)</option>
+                  <option value="Custom">Custom / Other Branch</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-tatami" onclick="applyClubTimetable()">Sync to My Week</button>
+              </div>
+              <div id="club-full-timetable-view" style="display: grid; gap: 5px;"></div>
+            </div>
+            <div class="row-between mb-2">
+              <span class="subtext" style="font-size: 12px;">Your Personal Week Checklist</span>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="clearWeeklyPlan()">Clear Week</button>
+            </div>
+            <div id="weekly-plan-list" style="display: grid; gap: 6px;"></div>
+          </div>
         </div>
       </section>
 
       <!-- ===== TAB 4: 3D DRILLS & MOBILITY (DEFAULTS TO ALL IMMEDIATELY) ===== -->
       <section id="tab-drills" class="hidden">
+        <div class="pill-strip mb-3">
+          <button type="button" class="pill on">⚡ Solo Drills & Mobility (25)</button>
+          <button type="button" class="pill" onclick="switchTab('tools')">🧱 Basics, Belt Roadmap & Rules →</button>
+        </div>
         <div class="card-hero">
           <div class="row-between">
             <div>
@@ -1008,6 +1126,7 @@
       <!-- ===== TAB 5: STUDY & TOOLS (DEFAULTS TO BASICS IMMEDIATELY) ===== -->
       <section id="tab-tools" class="hidden">
         <div class="pill-strip mb-3">
+          <button type="button" class="pill" style="border-color:var(--tatami-hi);color:#5eead4;" onclick="switchTab('drills')">⚡ Solo Drills (25)</button>
           <button type="button" class="pill on" onclick="setToolSub('basics',this)">🧱 Basics & Terms</button>
           <button type="button" class="pill" onclick="setToolSub('belts',this)">🥋 Belt Roadmap</button>
           <button type="button" class="pill" onclick="setToolSub('teamsync',this)">🤝 Coach & Team Sync</button>
@@ -1136,6 +1255,37 @@
           </div>
         </div>
       </section>
+      <!-- ===== TAB 6: ACADEMY CURRICULUM & BEGINNER ROADMAP (v3.0.7) ===== -->
+      <section id="tab-academy" class="hidden">
+        <div class="academy-hero">
+          <div class="row-between mb-1">
+            <span class="badge badge-tatami">Game Fight Academy</span>
+            <span class="badge badge-gold" id="academy-progress-badge">0% Complete</span>
+          </div>
+          <h2 class="title-lg" style="margin-top: 4px;">Academy Curriculum & Coach Assignments</h2>
+          <p class="subtext" style="font-size: 12.5px; margin-top: 3px;">Step-by-step mat roadmap for new fighters & white belts—covering grip-fighting, breaking grips, establishing control, escapes, and what to drill at home vs. in the gym.</p>
+        </div>
+
+        <!-- Belt Track Selector -->
+        <div class="pill-strip mb-3" id="academy-belt-pills">
+          <button type="button" class="pill on" onclick="setAcademyBelt('White',this)">⬜ White Belt (Foundation)</button>
+          <button type="button" class="pill" onclick="setAcademyBelt('Blue',this)">🟦 Blue Belt</button>
+          <button type="button" class="pill" onclick="setAcademyBelt('Purple',this)">🟪 Purple Belt</button>
+          <button type="button" class="pill" onclick="setAcademyBelt('Brown',this)">🟫 Brown / Black</button>
+        </div>
+
+        <!-- Coach Recommendation Banner -->
+        <div class="card" style="border-left: 4px solid var(--crimson);">
+          <div class="row-between mb-1">
+            <span class="eyebrow" style="color: #fda4af;">🧭 Coach's Priority Focus</span>
+            <button type="button" class="btn btn-sm btn-ghost" style="padding: 3px 8px; font-size: 10.5px;" onclick="switchTab('diary'); setDiarySub('coaches');">Ask Coach →</button>
+          </div>
+          <div id="academy-coach-directive" style="font-size: 13px; color: var(--ink);"></div>
+        </div>
+
+        <!-- Interactive Curriculum Modules (Grips & Breaking Grips, Establishing Control, Escapes, Sweeps, Home vs Gym Drills) -->
+        <div id="academy-modules-container"></div>
+      </section>
     </main>
 
     <!-- Bottom Navigation -->
@@ -1144,24 +1294,24 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
+      <button type="button" class="tbtn" id="nav-academy" onclick="switchTab('academy')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Academy</span>
+      </button>
       <button type="button" class="tbtn" id="nav-positions" onclick="switchTab('positions')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-        <span>Moves</span>
+        <span>3D Moves</span>
       </button>
       <button type="button" class="tbtn" id="nav-diary" onclick="switchTab('diary')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Diary & AI</span>
       </button>
-      <button type="button" class="tbtn" id="nav-drills" onclick="switchTab('drills')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>Drills</span>
-      </button>
       <button type="button" class="tbtn" id="nav-tools" onclick="switchTab('tools')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>Study</span>
+        <span>Drills & Study</span>
       </button>
     </nav>
-  </div>
+  </div>  </div>
 
   <!-- ==================== MODALS ==================== -->
   <div id="tour-modal" class="backdrop hidden" onclick="closeModalOnBackdrop(event, 'tour-modal')">
@@ -1392,7 +1542,7 @@
     </svg>`;
 
 
-    // ==================== DIGITSU-GRADE ANATOMICAL 3D GRAPPLING & DRILL ENGINE (v3.0.3) ====================
+    // ==================== DIGITSU-GRADE ANATOMICAL 3D GRAPPLING & DRILL ENGINE (v3.0.7) ====================
     let active3DAnimId = null;
     let viewer3DState = {
       yaw: 0.58,
@@ -1462,9 +1612,8 @@
       return frames[0];
     }
 
-    // 4-Phase Biomechanical Keyframe Library (Matches Digitsu Reference Video & All Core BJJ/Judo Positions)
+    // 4-Phase Biomechanical Keyframe Library — White Belt Basics & Core Positions (v3.0.7)
     const TECHNIQUE_KEYFRAMES = {
-      // Exact match to user's Digitsu Reverse Triangle video: Tori (white) in top side control steps leg over Uke's (black) head & locks figure-4
       rev_triangle: {
         defaultCam: { yaw: 0.48, pitch: 0.64 },
         frames: [
@@ -1649,6 +1798,417 @@
             tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
           }
         ]
+      },
+      triangle: {
+        defaultCam: { yaw: 0.58, pitch: 0.54 },
+        frames: [
+          { t: 0.00, label: "1/4 • Closed Guard Posture Break & One Arm In",
+            uPos: [0.26, 0.35, 0], uRot: [0, -1.57, 0], uTorso: [0.42, 0, 0],
+            uLSh: [-0.85, 0, 0.25], uLEl: [-1.1, 0, 0], uRSh: [-0.95, 0, -0.25], uREl: [-1.2, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.34, 0.2, 0], tRot: [0, 0, -1.35], tTorso: [0.15, 0, 0],
+            tLSh: [-1.15, 0.2, 0.2], tLEl: [-1.2, 0, 0], tRSh: [-1.15, -0.2, -0.2], tREl: [-1.2, 0, 0],
+            tLHip: [-1.45, 0, -0.22], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Shoot Hips Up & Clamp Shin Behind Neck",
+            uPos: [0.26, 0.34, 0], uRot: [0, -1.57, 0.12], uTorso: [0.55, 0, 0],
+            uLSh: [-0.9, 0, 0.2], uLEl: [-1.2, 0, 0], uRSh: [-0.9, 0, -0.2], uREl: [-1.2, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.28, 0.24, 0.04], tRot: [0.12, 0.25, -1.45], tTorso: [0.25, 0, 0],
+            tLSh: [-1.25, 0.15, 0.15], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.15, -0.15], tREl: [-1.3, 0, 0],
+            tLHip: [-1.78, 0.2, -0.12], tLKnee: [1.75, 0, 0], tRHip: [-1.52, -0.2, 0.12], tRKnee: [1.55, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Lock Figure-4 Behind Knee & Drag Arm Across",
+            uPos: [0.26, 0.33, 0], uRot: [0, -1.57, 0.18], uTorso: [0.65, 0, 0],
+            uLSh: [-0.85, 0, 0.15], uLEl: [-1.25, 0, 0], uRSh: [-0.85, 0, -0.15], uREl: [-1.25, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.24, 0.23, 0.1], tRot: [0.22, 0.58, -1.48], tTorso: [0.3, 0.12, 0],
+            tLSh: [-1.3, 0.2, 0.2], tLEl: [-1.35, 0, 0], tRSh: [-1.3, -0.2, -0.2], tREl: [-1.35, 0, 0],
+            tLHip: [-1.88, 0.28, -0.08], tLKnee: [1.85, 0, 0], tRHip: [-1.68, -0.28, 0.08], tRKnee: [1.65, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Cut 45° Angle, Pull Head Down & Squeeze",
+            uPos: [0.26, 0.32, 0], uRot: [0, -1.57, 0.22], uTorso: [0.72, 0, 0],
+            uLSh: [-0.8, 0, 0.15], uLEl: [-1.3, 0, 0], uRSh: [-0.8, 0, -0.15], uREl: [-1.3, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.22, 0.22, 0.14], tRot: [0.28, 0.78, -1.5], tTorso: [0.35, 0.18, 0],
+            tLSh: [-1.35, 0.25, 0.2], tLEl: [-1.4, 0, 0], tRSh: [-1.35, -0.25, -0.2], tREl: [-1.4, 0, 0],
+            tLHip: [-1.92, 0.32, -0.06], tLKnee: [1.92, 0, 0], tRHip: [-1.75, -0.32, 0.06], tRKnee: [1.72, 0, 0]
+          }
+        ]
+      },
+      guillotine: {
+        defaultCam: { yaw: 0.52, pitch: 0.52 },
+        frames: [
+          { t: 0.00, label: "1/4 • Collar-Tie / Front Headlock Snap-Down",
+            uPos: [0.26, 0.36, 0], uRot: [0, -1.57, 0], uTorso: [0.52, 0, 0],
+            uLSh: [-0.9, 0, 0.2], uLEl: [-1.2, 0, 0], uRSh: [-0.9, 0, -0.2], uREl: [-1.2, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.32, 0.21, 0], tRot: [0, 0, -1.35], tTorso: [0.25, 0, 0],
+            tLSh: [-1.2, 0.25, 0.2], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.35, 0, 0],
+            tLHip: [-1.45, 0, -0.2], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.2], tRKnee: [1.45, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Wrap Chin-Strap Wrist & Lock Support Hand",
+            uPos: [0.26, 0.35, 0], uRot: [0, -1.57, 0.1], uTorso: [0.62, 0, 0],
+            uLSh: [-0.95, 0, 0.15], uLEl: [-1.25, 0, 0], uRSh: [-0.95, 0, -0.15], uREl: [-1.25, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.28, 0.22, 0.04], tRot: [0.1, 0.2, -1.4], tTorso: [0.38, 0, 0],
+            tLSh: [-1.38, 0.3, 0.25], tLEl: [-1.65, 0, 0], tRSh: [-1.42, -0.3, -0.25], tREl: [-1.7, 0, 0],
+            tLHip: [-1.52, 0, -0.2], tLKnee: [1.52, 0, 0], tRHip: [-1.52, 0, 0.2], tRKnee: [1.52, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Hip Crunch & High-Elbow Neck Seal",
+            uPos: [0.26, 0.34, 0], uRot: [0, -1.57, 0.15], uTorso: [0.68, 0, 0],
+            uLSh: [-0.9, 0, 0.15], uLEl: [-1.3, 0, 0], uRSh: [-0.9, 0, -0.15], uREl: [-1.3, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.26, 0.21, 0.08], tRot: [0.18, 0.35, -1.42], tTorso: [0.52, 0.1, 0],
+            tLSh: [-1.45, 0.35, 0.3], tLEl: [-1.78, 0, 0], tRSh: [-1.48, -0.35, -0.3], tREl: [-1.82, 0, 0],
+            tLHip: [-1.58, 0, -0.2], tLKnee: [1.58, 0, 0], tRHip: [-1.58, 0, 0.2], tRKnee: [1.58, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Side-Bend Crunch & Guillotine Finish",
+            uPos: [0.26, 0.33, 0], uRot: [0, -1.57, 0.18], uTorso: [0.74, 0, 0],
+            uLSh: [-0.85, 0, 0.15], uLEl: [-1.3, 0, 0], uRSh: [-0.85, 0, -0.15], uREl: [-1.3, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
+            tPos: [-0.24, 0.2, 0.1], tRot: [0.24, 0.45, -1.44], tTorso: [0.64, 0.15, 0],
+            tLSh: [-1.52, 0.38, 0.32], tLEl: [-1.85, 0, 0], tRSh: [-1.55, -0.38, -0.32], tREl: [-1.9, 0, 0],
+            tLHip: [-1.62, 0, -0.2], tLKnee: [1.62, 0, 0], tRHip: [-1.62, 0, 0.2], tRKnee: [1.62, 0, 0]
+          }
+        ]
+      },
+      bowarrow: {
+        defaultCam: { yaw: 2.52, pitch: 0.5 },
+        frames: [
+          { t: 0.00, label: "1/4 • Seatbelt Control & Hooks Secured",
+            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.15, 0, 0],
+            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
+            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
+            tPos: [0, 0.24, -0.22], tRot: [0, 0, 0], tTorso: [0.1, 0, 0],
+            tLSh: [-1.1, 0.3, 0.25], tLEl: [-1.25, 0, 0], tRSh: [-1.15, -0.3, -0.25], tREl: [-1.3, 0, 0],
+            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Feed Deep Cross-Collar Grip Behind Neck",
+            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.18, 0, 0],
+            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
+            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
+            tPos: [0.02, 0.24, -0.22], tRot: [0.08, 0.15, 0], tTorso: [0.18, 0.12, 0],
+            tLSh: [-1.35, 0.4, 0.35], tLEl: [-1.55, 0, 0], tRSh: [-1.25, -0.2, -0.2], tREl: [-1.2, 0, 0],
+            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Grip Pant Leg & Step Leg Across Shoulder",
+            uPos: [0.02, 0.22, 0.22], uRot: [0, 0, 0.15], uTorso: [0.22, 0, 0],
+            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
+            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
+            tPos: [0.04, 0.25, -0.22], tRot: [0.15, 0.25, 0.12], tTorso: [0.25, 0.18, 0],
+            tLSh: [-1.45, 0.45, 0.4], tLEl: [-1.65, 0, 0], tRSh: [-1.35, -0.35, -0.3], tREl: [-0.9, 0, 0],
+            tLHip: [-1.45, -0.3, -0.3], tLKnee: [1.35, 0, 0], tRHip: [-1.75, 0.45, 0.45], tRKnee: [1.4, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Extend Hips & Pull Collar for Bow & Arrow Finish",
+            uPos: [0.04, 0.22, 0.22], uRot: [0, 0, 0.22], uTorso: [0.28, 0, 0],
+            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
+            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
+            tPos: [0.06, 0.26, -0.22], tRot: [0.2, 0.32, 0.18], tTorso: [0.32, 0.22, 0],
+            tLSh: [-1.55, 0.48, 0.45], tLEl: [-1.75, 0, 0], tRSh: [-1.45, -0.45, -0.35], tREl: [-0.65, 0, 0],
+            tLHip: [-1.5, -0.25, -0.25], tLKnee: [1.4, 0, 0], tRHip: [-1.92, 0.5, 0.5], tRKnee: [1.25, 0, 0]
+          }
+        ]
+      },
+      ezekiel: {
+        defaultCam: { yaw: 0.62, pitch: 0.56 },
+        frames: [
+          { t: 0.00, label: "1/4 • High Mount Control & Head/Arm Isolation",
+            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
+            tPos: [0.08, 0.41, 0], tRot: [0, 1.57, 0], tTorso: [0.55, 0, 0],
+            tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
+            tLSh: [-1.2, 0.2, 0.2], tLEl: [-1.2, 0, 0], tRSh: [-1.2, -0.2, -0.2], tREl: [-1.2, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Thread Forearm Behind Neck & Grip Inside Sleeve",
+            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
+            tPos: [0.08, 0.41, 0], tRot: [0, 1.57, 0], tTorso: [0.65, 0, 0],
+            tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
+            tLSh: [-1.45, 0.35, 0.3], tLEl: [-1.65, 0, 0], tRSh: [-1.35, -0.25, -0.2], tREl: [-1.35, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Slide Second Hand Across Throat & Connect Grip",
+            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
+            tPos: [0.08, 0.41, 0], tRot: [0, 1.57, 0], tTorso: [0.72, 0, 0],
+            tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
+            tLSh: [-1.52, 0.38, 0.32], tLEl: [-1.75, 0, 0], tRSh: [-1.48, -0.38, -0.32], tREl: [-1.75, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Drop Chest Low & Squeeze Forearms for Ezekiel Tap",
+            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
+            tPos: [0.08, 0.39, 0], tRot: [0, 1.57, 0], tTorso: [0.8, 0, 0],
+            tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
+            tLSh: [-1.58, 0.4, 0.35], tLEl: [-1.85, 0, 0], tRSh: [-1.55, -0.4, -0.35], tREl: [-1.85, 0, 0]
+          }
+        ]
+      },
+      anklelock: {
+        defaultCam: { yaw: 0.58, pitch: 0.55 },
+        frames: [
+          { t: 0.00, label: "1/4 • Single-Leg X (Ashi Garami) Leg Isolation",
+            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.35, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [-0.24, 0.2, 0], tRot: [0, 0, -1.35], tTorso: [0.15, 0, 0],
+            tLHip: [-1.55, 0, -0.22], tLKnee: [1.55, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Position Forearm Blade Under Achilles Tendon",
+            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [-0.22, 0.21, 0.04], tRot: [0.1, 0.25, -1.42], tTorso: [0.2, 0, 0],
+            tLSh: [-1.25, 0.25, 0.2], tLEl: [-1.55, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.55, 0, 0],
+            tLHip: [-1.62, 0, -0.22], tLKnee: [1.62, 0, 0], tRHip: [-1.52, 0, 0.22], tRKnee: [1.52, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Turn Onto Hip & Pinch Knees Around Leg",
+            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.5, 0, 0],
+            tPos: [-0.2, 0.22, 0.08], tRot: [0.18, 0.45, -1.48], tTorso: [0.15, 0.1, 0],
+            tLSh: [-1.32, 0.3, 0.25], tLEl: [-1.7, 0, 0], tRSh: [-1.32, -0.3, -0.25], tREl: [-1.7, 0, 0],
+            tLHip: [-1.72, 0.15, -0.18], tLKnee: [1.72, 0, 0], tRHip: [-1.62, -0.15, 0.18], tRKnee: [1.62, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Arch Hips Forward & Drive Ribcage Into Ankle",
+            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.55, 0, 0],
+            tPos: [-0.18, 0.26, 0.1], tRot: [0.22, 0.55, -1.52], tTorso: [0.05, 0.15, 0],
+            tLSh: [-1.38, 0.32, 0.28], tLEl: [-1.8, 0, 0], tRSh: [-1.38, -0.32, -0.28], tREl: [-1.8, 0, 0],
+            tLHip: [-1.8, 0.2, -0.15], tLKnee: [1.8, 0, 0], tRHip: [-1.7, -0.2, 0.15], tRKnee: [1.7, 0, 0]
+          }
+        ]
+      },
+      scissor: {
+        defaultCam: { yaw: 0.56, pitch: 0.52 },
+        frames: [
+          { t: 0.00, label: "1/4 • Closed Guard Sleeve & Collar Control",
+            uPos: [0.28, 0.35, 0], uRot: [0, -1.57, 0], uTorso: [0.35, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
+            tPos: [-0.34, 0.2, 0], tRot: [0, 0, -1.35], tTorso: [0.15, 0, 0],
+            tLHip: [-1.45, 0, -0.22], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Shrimp Onto Hip & Place Top Shin Across Chest",
+            uPos: [0.28, 0.34, 0], uRot: [0, -1.57, 0], uTorso: [0.45, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
+            tPos: [-0.32, 0.2, -0.06], tRot: [0.15, 0.2, -1.45], tTorso: [0.25, 0, 0],
+            tLHip: [-1.68, 0.2, -0.25], tLKnee: [1.55, 0, 0], tRHip: [-1.25, -0.2, 0.25], tRKnee: [1.35, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Load Weight Onto Top Shin & Chop Bottom Leg",
+            uPos: [0.24, 0.28, 0.05], uRot: [0, -1.57, -0.45], uTorso: [0.45, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
+            tPos: [-0.28, 0.21, -0.04], tRot: [0.22, 0.35, -1.48], tTorso: [0.35, 0.1, 0],
+            tLHip: [-1.45, 0.25, -0.2], tLKnee: [1.35, 0, 0], tRHip: [-1.55, -0.25, 0.2], tRKnee: [1.45, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Scissor Sweep Roll & Follow to Top Mount",
+            uPos: [0.16, 0.18, 0.08], uRot: [0, -1.57, -1.25], uTorso: [0.35, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
+            tPos: [-0.22, 0.24, 0.02], tRot: [0.25, 0.5, -1.42], tTorso: [0.45, 0.15, 0],
+            tLHip: [-1.25, 0.2, -0.2], tLKnee: [1.25, 0, 0], tRHip: [-1.35, -0.2, 0.2], tRKnee: [1.35, 0, 0]
+          }
+        ]
+      },
+      oldschool: {
+        defaultCam: { yaw: 0.54, pitch: 0.54 },
+        frames: [
+          { t: 0.00, label: "1/4 • Half Guard Knee Shield & Underhook Entry",
+            uPos: [0.2, 0.32, 0], uRot: [0, -1.57, 0], uTorso: [0.45, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
+            tPos: [-0.32, 0.2, 0], tRot: [0, 0, -1.4], tTorso: [0.2, 0, 0],
+            tLHip: [-1.55, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-1.35, 0, 0.2], tRKnee: [1.45, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Come Up to Dogfight & Grip Far Ankle",
+            uPos: [0.2, 0.31, 0], uRot: [0, -1.57, 0], uTorso: [0.55, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
+            tPos: [-0.24, 0.32, 0.02], tRot: [0, 0, -0.35], tTorso: [0.55, 0.15, 0],
+            tLHip: [-1.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-1.45, 0, 0.2], tRKnee: [1.55, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Drive Head Across & Sweep Far Leg",
+            uPos: [0.16, 0.24, 0.05], uRot: [0, -1.57, -0.65], uTorso: [0.55, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
+            tPos: [-0.16, 0.34, 0.05], tRot: [0.1, 0.15, -0.1], tTorso: [0.65, 0.2, 0],
+            tLHip: [-1.35, 0, -0.2], tLKnee: [1.5, 0, 0], tRHip: [-1.35, 0, 0.2], tRKnee: [1.5, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Land on Top in Side Control (+2 Sweep)",
+            uPos: [0.08, 0.16, 0.08], uRot: [0, -1.57, -1.45], uTorso: [0.45, 0, 0],
+            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
+            tPos: [-0.1, 0.34, 0.06], tRot: [0.2, 0.2, 0], tTorso: [0.6, 0.15, 0],
+            tLHip: [-0.35, 0, -0.2], tLKnee: [1.5, 0, 0], tRHip: [-0.35, 0, 0.2], tRKnee: [1.5, 0, 0]
+          }
+        ]
+      },
+      upa_shrimp: {
+        defaultCam: { yaw: 0.56, pitch: 0.54 },
+        frames: [
+          { t: 0.00, label: "1/4 • Build Forearm Frames & Trap Arm/Ankle",
+            uPos: [0.08, 0.41, 0], uRot: [0, 1.57, 0], uTorso: [0.58, 0, 0],
+            uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
+            tPos: [-0.15, 0.17, 0], uRot: [0, 0, 1.57], tRot: [0, 0, 1.57], tTorso: [0, 0, 0],
+            tLHip: [-0.25, 0, -0.15], tLKnee: [0.4, 0, 0], tRHip: [-0.25, 0, 0.15], tRKnee: [0.4, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Explosive Hip Bridge Onto Shoulder",
+            uPos: [0.12, 0.46, 0.05], uRot: [0, 1.57, -0.45], uTorso: [0.58, 0, 0],
+            uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
+            tPos: [-0.15, 0.26, 0], tRot: [0, 0, 1.32], tTorso: [0, 0, 0],
+            tLHip: [-1.35, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-1.35, 0, 0.2], tRKnee: [1.55, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Roll Opponent Over & Shrimp Hips Out",
+            uPos: [0.16, 0.24, 0.1], uRot: [0, 1.57, -1.35], uTorso: [0.45, 0, 0],
+            uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
+            tPos: [-0.15, 0.2, -0.06], tRot: [0, 0, 1.52], tTorso: [0.15, 0.25, 0],
+            tLHip: [-1.55, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-1.45, 0, 0.25], tRKnee: [1.55, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Re-Insert Knee Shield / Recover Closed Guard",
+            uPos: [0.22, 0.2, 0.12], uRot: [0, 1.57, -1.57], uTorso: [0.35, 0, 0],
+            uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
+            tPos: [-0.16, 0.19, -0.04], tRot: [0, 0, 1.55], tTorso: [0.2, 0.3, 0],
+            tLHip: [-1.62, 0, -0.25], tLKnee: [1.72, 0, 0], tRHip: [-1.52, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }
+        ]
+      },
+      kneecut_pass: {
+        defaultCam: { yaw: 0.52, pitch: 0.56 },
+        frames: [
+          { t: 0.00, label: "1/4 • Headquarters Position & Underhook Control",
+            uPos: [-0.28, 0.2, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
+            uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
+            tPos: [0.28, 0.34, 0], tRot: [0, -1.57, 0], tTorso: [0.45, 0, 0],
+            tLHip: [-0.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-0.45, 0, 0.2], tRKnee: [1.55, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Cross-Face / Collar Grip & Slide Knee Across",
+            uPos: [-0.24, 0.19, 0.04], uRot: [0, 0, -1.52], uTorso: [0.15, 0, 0],
+            uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
+            tPos: [0.16, 0.33, 0.04], tRot: [0.15, -1.42, 0.25], tTorso: [0.55, -0.15, 0],
+            tLHip: [-0.55, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.45, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Step Lead Foot to Mat & Cut Hip Angle",
+            uPos: [-0.2, 0.18, 0.06], uRot: [0, 0, -1.57], uTorso: [0.1, 0, 0],
+            uLHip: [-1.45, 0, -0.22], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.22], uRKnee: [1.35, 0, 0],
+            tPos: [0.04, 0.32, 0.06], tRot: [0.28, -1.15, 0.35], tTorso: [0.6, -0.22, 0],
+            tLHip: [-0.65, 0, -0.25], tLKnee: [1.75, 0, 0], tRHip: [-0.25, 0, 0.25], tRKnee: [1.35, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Settle Chest-to-Chest in Side Control (+3 Pass)",
+            uPos: [-0.16, 0.17, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [0.45, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [0.45, 0, 0],
+            tPos: [-0.08, 0.34, 0.08], tRot: [0.35, -0.75, 0.2], tTorso: [0.62, -0.2, 0],
+            tLHip: [-0.35, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.65, 0, 0]
+          }
+        ]
+      },
+      toreando_pass: {
+        defaultCam: { yaw: 0.58, pitch: 0.58 },
+        frames: [
+          { t: 0.00, label: "1/4 • Control Both Ankles / Pant Cuffs",
+            uPos: [-0.28, 0.2, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
+            uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
+            tPos: [0.34, 0.36, 0], tRot: [0, -1.57, 0], tTorso: [0.42, 0, 0],
+            tLSh: [-1.25, 0.2, 0.2], tLEl: [-0.4, 0, 0], tRSh: [-1.25, -0.2, -0.2], tREl: [-0.4, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Push Both Legs Laterally to One Side",
+            uPos: [-0.26, 0.19, 0.06], uRot: [0, 0, -1.52], uTorso: [0.15, 0.15, 0],
+            uLHip: [-1.65, 0.25, -0.32], uLKnee: [1.5, 0, 0], uRHip: [-1.55, 0.25, -0.18], uRKnee: [1.5, 0, 0],
+            tPos: [0.22, 0.35, 0.08], tRot: [0.15, -1.35, 0.22], tTorso: [0.5, -0.15, 0]
+          },
+          { t: 0.70, label: "3/4 • Step Around Hips While Legs Stay Pinned",
+            uPos: [-0.22, 0.18, 0.08], uRot: [0, 0, -1.57], uTorso: [0.1, 0.2, 0],
+            uLHip: [-1.65, 0.3, -0.35], uLKnee: [1.5, 0, 0], uRHip: [-1.55, 0.3, -0.2], uRKnee: [1.5, 0, 0],
+            tPos: [0.06, 0.34, 0.12], tRot: [0.25, -1.05, 0.28], tTorso: [0.58, -0.2, 0]
+          },
+          { t: 1.00, label: "4/4 • Pin Hip & Shoulder in Side Control (+3 Pass)",
+            uPos: [-0.16, 0.17, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [0.45, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [0.45, 0, 0],
+            tPos: [-0.08, 0.34, 0.1], tRot: [0.35, -0.78, 0.2], tTorso: [0.62, -0.2, 0]
+          }
+        ]
+      },
+      overunder_pass: {
+        defaultCam: { yaw: 0.52, pitch: 0.56 },
+        frames: [
+          { t: 0.00, label: "1/4 • Open Guard & Shoot Over-Under Grips",
+            uPos: [-0.28, 0.2, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
+            uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
+            tPos: [0.28, 0.33, 0], tRot: [0, -1.57, 0], tTorso: [0.55, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Glue Head to Hip & Pin Bottom Leg",
+            uPos: [-0.25, 0.19, 0.04], uRot: [0, 0, -1.52], uTorso: [0.15, 0, 0],
+            uLHip: [-1.62, 0, -0.22], uLKnee: [1.62, 0, 0], uRHip: [-1.42, 0, 0.22], uRKnee: [1.42, 0, 0],
+            tPos: [0.15, 0.31, 0.05], tRot: [0.2, -1.32, 0.25], tTorso: [0.68, -0.15, 0]
+          },
+          { t: 0.70, label: "3/4 • Walk Hips Around While Keeping Weight Low",
+            uPos: [-0.2, 0.18, 0.06], uRot: [0, 0, -1.57], uTorso: [0.1, 0, 0],
+            uLHip: [-1.55, 0, -0.2], uLKnee: [1.55, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.35, 0, 0],
+            tPos: [0.02, 0.31, 0.08], tRot: [0.3, -1.02, 0.28], tTorso: [0.72, -0.2, 0]
+          },
+          { t: 1.00, label: "4/4 • Clear Legs & Lock Heavy Side Control (+3 Pass)",
+            uPos: [-0.16, 0.17, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
+            uLHip: [-0.35, 0, -0.15], uLKnee: [0.45, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [0.45, 0, 0],
+            tPos: [-0.08, 0.33, 0.08], tRot: [0.35, -0.75, 0.2], tTorso: [0.65, -0.2, 0]
+          }
+        ]
+      },
+      osotogari: {
+        defaultCam: { yaw: 0.56, pitch: 0.48 },
+        frames: [
+          { t: 0.00, label: "1/4 • Collar & Sleeve / Clinch Grip-Fight",
+            uPos: [0.36, 0.92, 0], uRot: [0, -1.57, 0], uTorso: [0.1, 0, 0],
+            tPos: [-0.36, 0.92, 0], tRot: [0, 1.57, 0], tTorso: [0.15, 0, 0],
+            tLSh: [-1.15, 0.2, 0], tRSh: [-1.15, -0.2, 0]
+          },
+          { t: 0.35, label: "2/4 • Kuzushi Off-Balance Onto Rear Heel",
+            uPos: [0.38, 0.9, 0.04], uRot: [0, -1.57, -0.22], uTorso: [0.15, 0, 0],
+            tPos: [-0.24, 0.9, 0.04], tRot: [0, 1.57, 0.1], tTorso: [0.25, 0, 0],
+            tLSh: [-1.25, 0.25, 0], tRSh: [-1.25, -0.25, 0]
+          },
+          { t: 0.70, label: "3/4 • Step Beside Foot & Reap Back of Thigh",
+            uPos: [0.42, 0.65, 0.06], uRot: [0, -1.57, -0.85], uTorso: [0.2, 0, 0],
+            tPos: [-0.14, 0.84, 0.06], tRot: [0, 1.57, 0.25], tTorso: [0.42, 0, 0],
+            tRHip: [-1.15, 0, 0.15], tRKnee: [0.35, 0, 0]
+          },
+          { t: 1.00, label: "4/4 • Drive Chest Forward & Land in Side Control",
+            uPos: [0.38, 0.2, 0.08], uRot: [0, -1.57, -1.52], uTorso: [0.1, 0, 0],
+            tPos: [-0.08, 0.35, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.58, -0.15, 0]
+          }
+        ]
+      },
+      singleleg: {
+        defaultCam: { yaw: 0.56, pitch: 0.48 },
+        frames: [
+          { t: 0.00, label: "1/4 • Stance & Collar-Tie / Underhook Setup",
+            uPos: [0.36, 0.92, 0], uRot: [0, -1.57, 0], uTorso: [0.12, 0, 0],
+            tPos: [-0.36, 0.92, 0], tRot: [0, 1.57, 0], tTorso: [0.18, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Level Change & Head-Inside Leg Capture",
+            uPos: [0.36, 0.9, 0], uRot: [0, -1.57, 0], uTorso: [0.15, 0, 0],
+            tPos: [-0.18, 0.68, 0], tRot: [0, 1.57, 0.15], tTorso: [0.45, 0, 0],
+            tLSh: [-1.25, 0.25, 0.2], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.3, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Clamp Leg Between Thighs & Run the Pipe",
+            uPos: [0.4, 0.58, 0.05], uRot: [0, -1.57, -0.95], uTorso: [0.2, 0, 0],
+            tPos: [-0.12, 0.64, 0.05], tRot: [0, 1.57, 0.2], tTorso: [0.38, 0.15, 0]
+          },
+          { t: 1.00, label: "4/4 • Finish Takedown (+2) & Follow to Top Control",
+            uPos: [0.36, 0.2, 0.08], uRot: [0, -1.57, -1.5], uTorso: [0.1, 0, 0],
+            tPos: [-0.08, 0.35, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.55, -0.15, 0]
+          }
+        ]
+      },
+      doubleleg: {
+        defaultCam: { yaw: 0.56, pitch: 0.48 },
+        frames: [
+          { t: 0.00, label: "1/4 • Hand-Fight & Fake Snap Setup",
+            uPos: [0.36, 0.92, 0], uRot: [0, -1.57, 0], uTorso: [0.12, 0, 0],
+            tPos: [-0.36, 0.92, 0], tRot: [0, 1.57, 0], tTorso: [0.18, 0, 0]
+          },
+          { t: 0.35, label: "2/4 • Drop Level & Deep Penetration Step",
+            uPos: [0.36, 0.9, 0], uRot: [0, -1.57, 0], uTorso: [0.15, 0, 0],
+            tPos: [-0.14, 0.62, 0], tRot: [0, 1.57, 0.12], tTorso: [0.48, 0, 0],
+            tLHip: [-1.35, 0, -0.15], tLKnee: [1.45, 0, 0], tRHip: [-0.55, 0, 0.15], tRKnee: [0.45, 0, 0]
+          },
+          { t: 0.70, label: "3/4 • Lock Behind Both Knees & Cut 45° Angle",
+            uPos: [0.42, 0.55, 0.06], uRot: [0, -1.57, -1.05], uTorso: [0.2, 0, 0],
+            tPos: [-0.08, 0.58, 0.06], tRot: [0, 1.57, 0.22], tTorso: [0.55, 0.18, 0]
+          },
+          { t: 1.00, label: "4/4 • Drive Across Mat Into Side Control (+2 Takedown)",
+            uPos: [0.36, 0.2, 0.08], uRot: [0, -1.57, -1.5], uTorso: [0.1, 0, 0],
+            tPos: [-0.08, 0.35, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.58, -0.15, 0]
+          }
+        ]
       }
     };
 
@@ -1710,9 +2270,7 @@
           label: p < 0.5 ? "1/2 • Setup & Positioning" : "2/2 • Execution & Finish"
         };
 
-        const useKF = !isSoloFlag && TECHNIQUE_KEYFRAMES[mId] &&
-          ((mId === "rnc" && pos === "Back Control") ||
-           (mId !== "rnc" && (pos === "Side Control" || pos === "Mount" || pos === "")));
+        const useKF = !isSoloFlag && Boolean(TECHNIQUE_KEYFRAMES[mId]);
 
         if (useKF) {
           return evalKeyframes(TECHNIQUE_KEYFRAMES[mId].frames, p);
@@ -2143,7 +2701,7 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    // ==================== RECORDED VIDEO SLOT REGISTRY & BELT CURRICULUM SYSTEM (v3.0.3.2) ====================
+    // ==================== RECORDED VIDEO SLOT REGISTRY & BELT CURRICULUM SYSTEM (v3.0.7.2) ====================
     // When Jamie uploads recorded technique videos in future updates, map moveId -> video filename/URL here:
     const RECORDED_VIDEO_SLOTS = {
       rev_triangle: { slotCode: "VID-REV_TRIANGLE", src: "", coachNote: "Upload clip from Side Control / North-South into Reverse Triangle" },
@@ -2864,7 +3422,7 @@
         cues: ["Use body weight and hip drop—not just arm pull", "Cover back of neck immediately when hands touch mat"],
         mistakes: ["Pulling straight down while standing square in front"]
       },
-      // --- EXPANDED SUBMISSIONS (v3.0.3.2) ---
+      // --- EXPANDED SUBMISSIONS (v3.0.7.2) ---
       { id: "crucifix", name: "Crucifix Choke & Armbar", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Turtle", "Back Control"],
         entries: {
@@ -2932,7 +3490,7 @@
         mistakes: ["Attempting Twister in IBJJF tournaments (strictly illegal)"]
       },
 
-      // --- EXPANDED SWEEPS & ESCAPES (v3.0.3.2) ---
+      // --- EXPANDED SWEEPS & ESCAPES (v3.0.7.2) ---
       { id: "lumberjack_sweep", name: "Lumberjack / Tripod & Sickle Sweep", cat: "Sweep", rule: "Both", diagram: "sweep",
         positions: ["Closed Guard", "De La Riva / RDLR", "Butterfly Guard"],
         entries: {
@@ -3019,7 +3577,7 @@
         mistakes: ["Pulling backward instead of driving your shoulder forward into Uke"]
       },
 
-      // --- EXPANDED GUARD PASSES (v3.0.3.2) ---
+      // --- EXPANDED GUARD PASSES (v3.0.7.2) ---
       { id: "longstep_pass", name: "Long-Step & Backstep Pass", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["De La Riva / RDLR", "Half Guard", "Deep Half / Z-Guard"],
         entries: {
@@ -3043,7 +3601,7 @@
         cues: ["Use your hip and chest weight to keep Uke's knees pinned together", "Walk hips toward Uke's head once knees are folded"],
         mistakes: ["Letting Uke square their hips back up before pinning the top knee"]
       },
-      // --- KESA GATAME (SCARF HOLD) CONTROL & SUBMISSIONS (v3.0.3.2) ---
+      // --- KESA GATAME (SCARF HOLD) CONTROL & SUBMISSIONS (v3.0.7.2) ---
       { id: "kesa_control", name: "Kesa Gatame (Scarf Hold) Pin & Chest Compression", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["Kesa Gatame", "Side Control", "Standing / Judo"],
         entries: {
@@ -3741,7 +4299,7 @@
     ];
 
 
-    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v3.0.3.2) ====================
+    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v3.0.7.2) ====================
     const MOTIVATIONAL_QUOTES = [
       { text: "A black belt is a white belt who never quit.", author: "Brazilian Jiu-Jitsu Proverb" },
       { text: "Flow with the go. When the opponent pushes, pull; when they pull, push.", author: "Master Rickson Gracie" },
@@ -3774,70 +4332,76 @@
 
     const CLUB_TIMETABLES = {
       Wakefield: {
-        label: "Game Fight Wakefield (Official)",
+        label: "Game Fight Wakefield (Gi, No-Gi & Open Mat)",
         fullSchedule: {
           Monday: [
-            { title: "BJJ No-Gi", time: "19:00 - 20:00", tag: "tag-tatami" },
-            { title: "BJJ Gi (Downstairs) / MMA (Upstairs)", time: "20:00 - 21:30", tag: "tag-red" }
+            { id: "wk_mon_nogi", title: "BJJ No-Gi", time: "19:00 - 20:00", tag: "tag-tatami" },
+            { id: "wk_mon_gi", title: "BJJ Gi (Downstairs)", time: "20:00 - 21:30", tag: "tag-red" }
           ],
           Tuesday: [
-            { title: "Kids BJJ (All Ages)", time: "18:00 - 19:00", tag: "tag-steel" },
-            { title: "BJJ Gi", time: "19:00 - 20:00", tag: "tag-red" },
-            { title: "BJJ No-Gi", time: "20:00 - 21:30", tag: "tag-tatami" }
+            { id: "wk_tue_gi", title: "BJJ Gi", time: "19:00 - 20:00", tag: "tag-red" },
+            { id: "wk_tue_nogi", title: "BJJ No-Gi", time: "20:00 - 21:30", tag: "tag-tatami" }
           ],
           Wednesday: [
-            { title: "Kids BJJ", time: "18:45 - 19:45", tag: "tag-steel" },
-            { title: "BJJ Gi", time: "20:00 - 21:30", tag: "tag-red" }
+            { id: "wk_wed_gi", title: "BJJ Gi", time: "20:00 - 21:30", tag: "tag-red" }
           ],
           Thursday: [
-            { title: "MMA", time: "18:00 - 19:30", tag: "tag-amber" },
-            { title: "Submission Wrestling (No-Gi)", time: "19:30 - 21:00", tag: "tag-tatami" }
+            { id: "wk_thu_nogi", title: "Submission Wrestling (No-Gi)", time: "19:30 - 21:00", tag: "tag-tatami" }
           ],
           Friday: [
-            { title: "Kids BJJ (5–9 Yrs)", time: "18:00 - 18:45", tag: "tag-steel" },
-            { title: "Kids BJJ (9–15 Yrs)", time: "18:45 - 19:30", tag: "tag-steel" },
-            { title: "BJJ Gi", time: "19:30 - 21:00", tag: "tag-red" }
+            { id: "wk_fri_gi", title: "BJJ Gi", time: "19:30 - 21:00", tag: "tag-red" }
           ],
-          Saturday: [
-            { title: "Rest / Open Recovery", time: "No Scheduled Classes", tag: "tag-amber" }
-          ],
+          Saturday: [],
           Sunday: [
-            { title: "Kids BJJ (All Ages)", time: "18:00 - 19:00", tag: "tag-steel" },
-            { title: "Open Mat", time: "19:00 - 20:00", tag: "tag-red" }
+            { id: "wk_sun_open", title: "Open Mat", time: "19:00 - 20:00", tag: "tag-gold" }
           ]
         },
         days: {
-          Monday: { type: "Gi Class", time: "19:00 - 21:30", focus: "19:00 BJJ No-Gi • 20:00 BJJ Gi (Downstairs) / MMA (Upstairs)" },
-          Tuesday: { type: "Gi Class", time: "19:00 - 21:30", focus: "18:00 Kids BJJ • 19:00 BJJ Gi • 20:00 BJJ No-Gi" },
-          Wednesday: { type: "Gi Class", time: "20:00 - 21:30", focus: "18:45 Kids BJJ • 20:00 BJJ Gi" },
-          Thursday: { type: "No-Gi Class", time: "19:30 - 21:00", focus: "18:00 MMA • 19:30 Submission Wrestling" },
-          Friday: { type: "Gi Class", time: "19:30 - 21:00", focus: "18:00 Kids (5-9) • 18:45 Kids (9-15) • 19:30 BJJ Gi" },
-          Saturday: { type: "Rest & Recovery", time: "", focus: "Rest day / Solo Mobility & Drills" },
-          Sunday: { type: "Open Mat", time: "19:00 - 20:00", focus: "18:00 Kids BJJ (All Ages) • 19:00 Open Mat" }
+          Monday: { type: "Gi Class", time: "19:00 - 21:30", focus: "19:00 BJJ No-Gi • 20:00 BJJ Gi" },
+          Tuesday: { type: "Gi Class", time: "19:00 - 21:30", focus: "19:00 BJJ Gi • 20:00 BJJ No-Gi" },
+          Wednesday: { type: "Gi Class", time: "20:00 - 21:30", focus: "20:00 BJJ Gi" },
+          Thursday: { type: "No-Gi Class", time: "19:30 - 21:00", focus: "19:30 Submission Wrestling (No-Gi)" },
+          Friday: { type: "Gi Class", time: "19:30 - 21:00", focus: "19:30 BJJ Gi" },
+          Saturday: { type: "", time: "", focus: "" },
+          Sunday: { type: "Open Mat", time: "19:00 - 20:00", focus: "19:00 Open Mat" }
         }
       },
       Leeds: {
-        label: "Game Fight UK HQ (Leeds)",
+        label: "Game Fight UK HQ Leeds (Gi, No-Gi & Open Mat)",
         fullSchedule: {
-          Monday: [{ title: "Gi Fundamentals & Sparring", time: "19:00 - 20:30", tag: "tag-red" }],
-          Tuesday: [{ title: "No-Gi & Wrestling", time: "19:00 - 20:30", tag: "tag-tatami" }],
-          Wednesday: [{ title: "Advanced Gi & Passing", time: "19:00 - 20:30", tag: "tag-red" }],
-          Thursday: [{ title: "No-Gi Submissions & Sparring", time: "19:00 - 20:30", tag: "tag-tatami" }],
-          Friday: [{ title: "Team Open Mat", time: "18:30 - 20:00", tag: "tag-amber" }],
-          Saturday: [{ title: "Saturday All-Levels Gi", time: "11:00 - 12:30", tag: "tag-red" }],
-          Sunday: [{ title: "Rest & Recovery", time: "No Scheduled Classes", tag: "tag-amber" }]
+          Monday: [{ id: "ld_mon_gi", title: "BJJ Gi", time: "19:00 - 20:30", tag: "tag-red" }],
+          Tuesday: [{ id: "ld_tue_nogi", title: "BJJ No-Gi", time: "19:00 - 20:30", tag: "tag-tatami" }],
+          Wednesday: [{ id: "ld_wed_gi", title: "BJJ Gi", time: "19:00 - 20:30", tag: "tag-red" }],
+          Thursday: [{ id: "ld_thu_nogi", title: "BJJ No-Gi", time: "19:00 - 20:30", tag: "tag-tatami" }],
+          Friday: [{ id: "ld_fri_open", title: "Open Mat", time: "18:30 - 20:00", tag: "tag-gold" }],
+          Saturday: [{ id: "ld_sat_gi", title: "BJJ Gi", time: "11:00 - 12:30", tag: "tag-red" }],
+          Sunday: []
         },
         days: {
-          Monday: { type: "Gi Class", time: "19:00 - 20:30", focus: "Game Fight Leeds HQ — Gi Fundamentals & Sparring" },
-          Tuesday: { type: "No-Gi Class", time: "19:00 - 20:30", focus: "Game Fight Leeds HQ — No-Gi & Wrestling" },
-          Wednesday: { type: "Gi Class", time: "19:00 - 20:30", focus: "Game Fight Leeds HQ — Advanced Gi & Passing" },
-          Thursday: { type: "No-Gi Class", time: "19:00 - 20:30", focus: "Game Fight Leeds HQ — Submissions & Sparring" },
-          Friday: { type: "Open Mat", time: "18:30 - 20:00", focus: "Game Fight Leeds HQ — Team Open Mat" },
-          Saturday: { type: "Gi Class", time: "11:00 - 12:30", focus: "Game Fight Leeds HQ — Saturday All-Levels" },
-          Sunday: { type: "Rest & Recovery", time: "", focus: "Mobility & Recovery" }
+          Monday: { type: "Gi Class", time: "19:00 - 20:30", focus: "19:00 BJJ Gi" },
+          Tuesday: { type: "No-Gi Class", time: "19:00 - 20:30", focus: "19:00 BJJ No-Gi" },
+          Wednesday: { type: "Gi Class", time: "19:00 - 20:30", focus: "19:00 BJJ Gi" },
+          Thursday: { type: "No-Gi Class", time: "19:00 - 20:30", focus: "19:00 BJJ No-Gi" },
+          Friday: { type: "Open Mat", time: "18:30 - 20:00", focus: "18:30 Open Mat" },
+          Saturday: { type: "Gi Class", time: "11:00 - 12:30", focus: "11:00 BJJ Gi" },
+          Sunday: { type: "", time: "", focus: "" }
         }
       }
     };
+
+    function toggleAttendedClass(slotId) {
+      if (!state.attendedClasses) state.attendedClasses = {};
+      state.attendedClasses[slotId] = !state.attendedClasses[slotId];
+      saveState();
+      renderClubFullTimetable();
+      runAiCoach();
+    }
+
+    function saveClassLearnedNote(slotId, val) {
+      if (!state.classLearnedNotes) state.classLearnedNotes = {};
+      state.classLearnedNotes[slotId] = val;
+      saveState();
+    }
 
     function renderClubFullTimetable() {
       const box = document.getElementById("club-full-timetable-view");
@@ -3848,6 +4412,9 @@
       const tag = document.getElementById("active-club-tag");
       if (tag) tag.textContent = branch;
 
+      if (!state.attendedClasses) state.attendedClasses = {};
+      if (!state.classLearnedNotes) state.classLearnedNotes = {};
+
       const tpl = CLUB_TIMETABLES[branch];
       if (!tpl || !tpl.fullSchedule) {
         box.innerHTML = `<div class="dim" style="font-size:11.5px;">Custom branch selected — tap any day below to set your class schedule.</div>`;
@@ -3855,11 +4422,27 @@
       }
       box.innerHTML = DAYS_ORDER.map(day => {
         const slots = tpl.fullSchedule[day] || [];
+        if (!slots.length) return "";
         return `
-          <div style="background:#0d0e11;border:1px solid var(--border);border-radius:6px;padding:6px 8px;">
-            <div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#f4f4f6;margin-bottom:3px;">${day}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:4px;">
-              ${slots.map(s => `<span class="tag ${s.tag}" style="font-size:9.5px;">${s.time} • ${s.title}</span>`).join("")}
+          <div style="background:#0d0e11;border:1px solid var(--border);border-radius:8px;padding:8px;">
+            <div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#f4f4f6;margin-bottom:4px;">${day}</div>
+            <div style="display:grid;gap:6px;">
+              ${slots.map(s => {
+                const isPicked = Boolean(state.attendedClasses[s.id]);
+                const learnedVal = state.classLearnedNotes[s.id] || "";
+                return `
+                <div class="class-slot-row ${isPicked ? 'picked' : ''}">
+                  <div class="row-between">
+                    <span class="tag ${s.tag}" style="font-size:10px;">${s.time} • ${s.title}</span>
+                    <button type="button" class="btn btn-sm ${isPicked ? 'btn-emerald' : 'btn-ghost'}" style="padding:4px 9px;font-size:10.5px;" onclick="toggleAttendedClass('${s.id}')">${isPicked ? '✓ I Go Here' : '+ Pick Class'}</button>
+                  </div>
+                  ${isPicked ? `
+                    <div class="mt-2">
+                      <label style="font-size:10px;color:var(--tatami-hi);">What I Learned in This Class (Coaches Learn From This)</label>
+                      <input type="text" value="${learnedVal.replace(/"/g, "&quot;")}" placeholder="e.g. Sasai timing, Kesa hip pin, Knee-cut underhook..." oninput="saveClassLearnedNote('${s.id}', this.value)" style="padding:8px 10px;font-size:12.5px;" />
+                    </div>` : ''}
+                </div>`;
+              }).join("")}
             </div>
           </div>
         `;
@@ -3892,8 +4475,6 @@
       renderHome();
       renderWelcomeScreen();
     }
-
-
 
     const TOUR_STEPS = [
       { title: "1. Belt-Level Technique Studio", text: "Filter every submission, sweep, pass, and Judo throw by Belt Level (White Basics through Black Belt) and inspect 360° 3D models or teammate video clips." },
@@ -4055,22 +4636,233 @@
       renderWelcomeScreen();
     }
 
-    // ==================== NAVIGATION (ENSURES EVERY TAB RENDERS IMMEDIATELY ON OPEN) ====================
+    // ==================== NAVIGATION & ORGANIZED SUB-VIEWS (v3.0.7) ====================
     function switchTab(tabName) {
       stop3DViewer();
-      ["home", "positions", "diary", "drills", "tools"].forEach(t => {
-        document.getElementById("tab-" + t).classList.add("hidden");
-        document.getElementById("nav-" + t).classList.remove("on");
+      ["home", "academy", "positions", "diary", "drills", "tools"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.add("hidden");
+        const nav = document.getElementById("nav-" + t);
+        if (nav) nav.classList.remove("on");
       });
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
-      document.getElementById("nav-" + tabName).classList.add("on");
+      const activeSec = document.getElementById("tab-" + tabName);
+      if (activeSec) activeSec.classList.remove("hidden");
+      const navKey = (tabName === "drills") ? "tools" : tabName;
+      const activeNav = document.getElementById("nav-" + navKey);
+      if (activeNav) activeNav.classList.add("on");
       window.scrollTo(0, 0);
 
       if (tabName === "home") { renderHome(); renderHomeWidgets(); }
+      if (tabName === "academy") { renderAcademyPage(); }
       if (tabName === "positions") { initPositionPills(); renderMoves(); }
       if (tabName === "diary") { populateMoveSelect(); renderDiaryHistory(); renderClubFullTimetable(); renderWeeklyPlan(); runAiCoach(); }
       if (tabName === "drills") { renderExercises(); }
       if (tabName === "tools") { renderBasics(); renderBeltRoadmap(); renderTeamSync(); renderStudy(); renderNoGiAndRules(); }
+    }
+
+    function setDiarySub(sub, btnEl) {
+      ["log", "coaches", "timetable"].forEach(s => {
+        const panel = document.getElementById("diary-sub-" + s);
+        if (panel) panel.classList.add("hidden");
+        const b = document.getElementById("dsub-btn-" + s);
+        if (b) b.classList.remove("on");
+      });
+      const targetPanel = document.getElementById("diary-sub-" + sub);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+      const targetBtn = btnEl || document.getElementById("dsub-btn-" + sub);
+      if (targetBtn) targetBtn.classList.add("on");
+      if (sub === "coaches") runAiCoach();
+      if (sub === "timetable") { renderClubFullTimetable(); renderWeeklyPlan(); }
+    }
+
+    // ==================== ACADEMY CURRICULUM & BEGINNER SYLLABUS DATABASE (v3.0.7) ====================
+    let activeAcademyBelt = "White";
+
+    const ACADEMY_CURRICULUM_DB = {
+      White: {
+        coachDirective: "New fighters & white belts: Do NOT chase fancy submissions yet. Your #1 job is winning grip-fights, breaking opponent grips immediately, establishing heavy chest/hip control, and escaping bad pins calmly.",
+        modules: [
+          {
+            id: "w_grips",
+            title: "1. Grips & Breaking Grips (Standing & Guard)",
+            badge: "Priority #1 • Control",
+            summary: "Whoever controls the grips dictates the takedown, guard pass, or sweep. Never let an opponent hold a dominant collar or sleeve grip for more than 2 seconds.",
+            items: [
+              { id: "ac_w_g1", title: "2-on-1 Sleeve Strip (Pistol / Pocket Grip Break)", detail: "Grab opponent's cuff with both hands, pin wrist to your hip/chest, and pop your elbow sharply backward while circling away.", moveId: "armdrag" },
+              { id: "ac_w_g2", title: "Cross-Collar Grip Strip (Push-Pull Pop)", detail: "Cup opponent's wrist with your opposite hand, place your other palm on their elbow/forearm, and punch downward while pulling posture back.", moveId: "snapdown" },
+              { id: "ac_w_g3", title: "Winning Inside Space (Collar-Tie + Inside Bicep Control)", detail: "Keep elbows tucked to ribs; pummel inside their arms so your forearms control their biceps and collar.", moveId: "ouchi_kouchi" },
+              { id: "ac_w_g4", title: "Breaking Pant Grips in Open Guard", detail: "Kick your leg straight in a sharp circular whip (heel toward your own glute) rather than pulling slowly.", moveId: "toreando_pass" }
+            ],
+            homeDrill: "Loop a BJJ belt or resistance band on a door handle and practice 3 x 20 explosive 2-on-1 sleeve strips & circular foot-pummeling circles.",
+            gymDrill: "Grip-Fighting Round (2 mins): Start standing or seated—first person to strip opponent's grip and secure inside collar + sleeve scores 1 point and resets."
+          },
+          {
+            id: "w_control",
+            title: "2. Establishing & Maintaining Top Control",
+            badge: "Priority #2 • Pins",
+            summary: "Before hunting any submission, stabilize your base for 3 full seconds so your opponent cannot bridge or shrimp out.",
+            items: [
+              { id: "ac_w_c1", title: "Side Control Chest-to-Chest & Cross-Face / Underhook", detail: "Drive your shoulder into their jaw (cross-face) to turn their face away, block their near hip with your elbow/knee, and stay on active toes.", moveId: "americana" },
+              { id: "ac_w_c2", title: "Kesa Gatame (Scarf Hold) Hip & Tricep Clamp", detail: "Clamp their near arm tightly under your armpit, keep your head low over their sternum, and scissor your legs wide with hips hovering off the mat.", moveId: "kesa_control" },
+              { id: "ac_w_c3", title: "Closed Guard Posture & Hip Alignment", detail: "Hands on opponent's hips/belt, elbows tucked inside thighs, hips tucked forward, and eyes looking slightly upward.", moveId: "overunder_pass" }
+            ],
+            homeDrill: "3 x 60s Windshield-Wiper & Knee-Cut Transitions on the floor—keep hips low and toes active.",
+            gymDrill: "Top Pin Retention (3 mins): Hold Side Control or Kesa Gatame while your partner tries at 70% to recover guard; switch sides smoothly when they bridge."
+          },
+          {
+            id: "w_escapes",
+            title: "3. Essential Pin Escapes (Side Control, Mount & Back)",
+            badge: "Priority #3 • Survival",
+            summary: "Never accept being flat on your back. Build bone-on-bone frames first, bridge to make space, and shrimp onto your side.",
+            items: [
+              { id: "ac_w_e1", title: "Side Control Forearm Frames → Bridge → Shrimp → Knee Shield", detail: "Tuck elbows to ribs, lock one forearm across throat/collarbone and one inside near hip, bridge, shrimp hips out, and thread bottom knee across.", moveId: "upa_shrimp" },
+              { id: "ac_w_e2", title: "Mount Trap & Roll (Upa) Chained to Elbow-Knee Escape", detail: "Trap opponent's arm + same-side ankle and bridge over your shoulder; if they post wide, shrimp your knee inside to Half Guard.", moveId: "upa_shrimp" },
+              { id: "ac_w_e3", title: "Back Control Hand-Fight & Shoulder-to-Mat Escape", detail: "Immediately protect your neck with two-on-one hand control, peel hooks, and slide your back/shoulders flat to the mat on the non-choking side.", moveId: "rnc" }
+            ],
+            homeDrill: "3 x 60s Hip Escapes (Shrimping) + 3 x 12 Technical Stand-Ups every morning before class.",
+            gymDrill: "Bad Position Start: Start every sparring round in bottom Side Control or Mount for the first 2 weeks until panic disappears."
+          },
+          {
+            id: "w_chains",
+            title: "4. First High-Percentage Sweep & Submission Chains",
+            badge: "Priority #4 • Offense",
+            summary: "Never rely on a single move in isolation—pair two attacks so defending Move A opens Move B.",
+            items: [
+              { id: "ac_w_o1", title: "Closed Guard Chain: Scissor Sweep → Hip Bump → Kimura / Guillotine", detail: "Threaten Scissor Sweep; when partner sits back tall, explode into Hip Bump Sweep or catch their posted wrist in a Kimura.", moveId: "scissor" },
+              { id: "ac_w_o2", title: "Half Guard Chain: Knee Shield → Old School Underhook → John Wayne Lever", detail: "Pummel underhook to Dogfight for Old School Sweep; if they whizzer hard, drop into John Wayne Knee-Lever Sweep.", moveId: "oldschool" },
+              { id: "ac_w_o3", title: "Top Pin Chain: Americana → Straight Armbar → Kimura / Back Take", detail: "Attack Americana in Side Control; if they straighten their arm, rotate to Straight Armbar or step over into Kimura.", moveId: "kimura" }
+            ],
+            homeDrill: "20 reps per side of Triangle & Armbar Hip-Up Drills + 90/90 Hip Switches.",
+            gymDrill: "Positional Sparring: Closed Guard (sweep or submit vs. pass) — 3-minute rounds, reset immediately on score."
+          }
+        ]
+      },
+      Blue: {
+        coachDirective: "Blue belt focus: Connect standing Judo/wrestling grip-fighting into guard pulls or foot sweeps, build a two-way passing system (lateral + pressure), and link guard retention layers.",
+        modules: [
+          {
+            id: "b_sys",
+            title: "1. Passing Dilemmas & Open Guard Retention",
+            badge: "Blue Belt Core",
+            summary: "Pair an outside lateral pass with an inside pressure pass so guard players cannot settle their frames.",
+            items: [
+              { id: "ac_b_1", title: "Knee-Cut Pass ↔ Long-Step / Backstep Chain", detail: "Drive Knee-Cut into Half Guard; when blocked by a high knee shield, backstep or wide long-step around the legs.", moveId: "kneecut_pass" },
+              { id: "ac_b_2", title: "Toreando ↔ Leg-Drag Pass Combination", detail: "Fake Toreando to one side to make partner turn their hips, then drag the top ankle across into Leg-Drag.", moveId: "toreando_pass" },
+              { id: "ac_b_3", title: "Butterfly Guard → Single-Leg X → Technical Stand-Up", detail: "Elevate with butterfly hook directly underneath into SLX or X-Guard and stand up for +2 points.", moveId: "slx_sweep" }
+            ],
+            homeDrill: "3 x 10 Granby Shoulder Rolls + 3 x 60s Guard Retention Leg Circles.",
+            gymDrill: "5-minute Headquarters Passing rounds (passer must connect Knee-Cut and Toreando/Leg-Drag without disengaging)."
+          }
+        ]
+      },
+      Purple: {
+        coachDirective: "Purple belt focus: Architect your A-game funnels—every sweep should land directly into your best pass, and every pass should threaten the back.",
+        modules: [
+          {
+            id: "p_sys",
+            title: "1. Back-Take Architecture & Inversions",
+            badge: "Purple Belt Core",
+            summary: "Use off-balancing (Kuzushi) from De La Riva, RDLR, and K-Guard to expose the back instead of settling for 2-point sweeps.",
+            items: [
+              { id: "ac_p_1", title: "De La Riva → Berimbolo → Crab Ride Back Take", detail: "Force partner's hands/hips to the mat before inverting underneath into double-hook Crab Ride.", moveId: "dlr_berimbolo" },
+              { id: "ac_p_2", title: "Reverse De La Riva (Kiss of the Dragon) Counter to Knee-Cut", detail: "Spin underneath the far leg as the passer drops their knee across.", moveId: "rdlr_kiss" },
+              { id: "ac_p_3", title: "Crucifix & Reverse Triangle Top Transitions", detail: "Punish turtle and side-control frames with inverted angles and crucifix control.", moveId: "rev_triangle" }
+            ],
+            homeDrill: "Granby inversion drills + 90/90 thoracic & hip mobility flow.",
+            gymDrill: "Crab Ride & Seatbelt Straightjacket back-retention positional rounds."
+          }
+        ]
+      },
+      Brown: {
+        coachDirective: "Brown & Black belt focus: Invisible weight distribution, camping pressure, seamless transitions, and full IBJJF/ADCC leg-entanglement awareness.",
+        modules: [
+          {
+            id: "br_sys",
+            title: "1. Suffocating Pressure & Leg-Line Mastery",
+            badge: "Brown / Black Core",
+            summary: "Eliminate wasted motion—cook frames with chest/hip weight and control the knee line in every leg entanglement.",
+            items: [
+              { id: "ac_br_1", title: "Bodylock & Camping Pass → Arm Triangle / Back Take", detail: "Pin both hips flat, exhaust bottom frames, and step straight into Mount or Back Control.", moveId: "bodylock_pass" },
+              { id: "ac_br_2", title: "K-Guard → Backside 50/50 & Inside Sankaku", detail: "Invert cleanly underneath standing passers while trapping the knee line.", moveId: "heelhook_in" }
+            ],
+            homeDrill: "Isometric hollow-body holds + slow-tempo single-leg mobility.",
+            gymDrill: "6-minute submission-only rounds focusing on minimal grips and maximum hip/head pressure."
+          }
+        ]
+      }
+    };
+
+    function setAcademyBelt(belt, btnEl) {
+      activeAcademyBelt = belt;
+      if (btnEl && btnEl.parentElement) {
+        Array.from(btnEl.parentElement.children).forEach(c => c.classList.remove("on"));
+        btnEl.classList.add("on");
+      }
+      renderAcademyPage();
+    }
+
+    function toggleAcademyCheck(itemId) {
+      if (!state.academyChecks) state.academyChecks = {};
+      state.academyChecks[itemId] = !state.academyChecks[itemId];
+      saveState();
+      renderAcademyPage();
+    }
+
+    function renderAcademyPage() {
+      const track = ACADEMY_CURRICULUM_DB[activeAcademyBelt] || ACADEMY_CURRICULUM_DB.White;
+      const dirEl = document.getElementById("academy-coach-directive");
+      const box = document.getElementById("academy-modules-container");
+      const badgeEl = document.getElementById("academy-progress-badge");
+      if (!box) return;
+
+      if (!state.academyChecks) state.academyChecks = {};
+      let totalItems = 0;
+      let doneItems = 0;
+      track.modules.forEach(mod => {
+        mod.items.forEach(it => {
+          totalItems++;
+          if (state.academyChecks[it.id]) doneItems++;
+        });
+      });
+      const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+      if (badgeEl) badgeEl.textContent = `${doneItems}/${totalItems} (${pct}%)`;
+      if (dirEl) dirEl.textContent = track.coachDirective;
+
+      box.innerHTML = track.modules.map(mod => `
+        <div class="card">
+          <div class="row-between mb-1">
+            <span class="badge badge-tatami">${mod.badge}</span>
+          </div>
+          <h3 class="title-lg mb-1">${mod.title}</h3>
+          <p class="subtext mb-3" style="font-size: 12.5px;">${mod.summary}</p>
+
+          <div class="mb-3">
+            ${mod.items.map(it => {
+              const checked = Boolean(state.academyChecks[it.id]);
+              return `
+              <div class="syllabus-check" onclick="toggleAcademyCheck('${it.id}')">
+                <div class="syllabus-box ${checked ? 'checked' : ''}">✓</div>
+                <div style="flex:1;">
+                  <div style="font-size:13.5px;font-weight:800;color:${checked ? '#6ee7b7' : 'var(--ink)'};">${it.title}</div>
+                  <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;">${it.detail}</div>
+                  ${it.moveId ? `<span class="dtree-jump" onclick="event.stopPropagation(); openMoveModal('${it.moveId}');">🥋 Open 3D Move & Flowchart →</span>` : ''}
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+
+          <div class="grid-2">
+            <div class="subcard" style="border-left: 3px solid var(--gold);">
+              <div class="eyebrow" style="color: #fcd34d;">🏠 Drill at Home</div>
+              <div style="font-size: 12px; color: #e2e8f0; margin-top: 3px;">${mod.homeDrill}</div>
+            </div>
+            <div class="subcard" style="border-left: 3px solid var(--crimson);">
+              <div class="eyebrow" style="color: #fda4af;">🥋 Drill at the Gym</div>
+              <div style="font-size: 12px; color: #e2e8f0; margin-top: 3px;">${mod.gymDrill}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
     }
 
     // ==================== HOME DASHBOARD & VISIBLE ACHIEVEMENTS / TECHNIQUE LIBRARY ====================
@@ -4161,7 +4953,7 @@
         : `<p class="subtext" style="font-size:12.5px;">Tap <strong>3D Moves</strong> or <strong>Log & Coaches</strong> to start building your move stats.</p>`;
     }
 
-    // ==================== EXPANDED ACHIEVEMENTS, REWARD BADGES & SPECIAL TITLES (v3.0.3) ====================
+    // ==================== EXPANDED TIERED ACHIEVEMENTS (1, 10, 25, 50) & MAT CHALLENGES (v3.0.7) ====================
     function getAllAchievements() {
       const hits = state.moveHits || {};
       const sumMove = (id) => ((hits[id]?.train || 0) + (hits[id]?.comp || 0));
@@ -4173,6 +4965,8 @@
       let totalSweeps = 0;
       let totalPasses = 0;
       let totalTakedowns = 0;
+      let totalChokes = 0;
+      let totalJointLocks = 0;
 
       MOVES_DB.forEach(m => {
         const tr = hits[m.id]?.train || 0;
@@ -4182,28 +4976,74 @@
         if (m.cat === "Sweep") totalSweeps += tr + cp;
         if (m.cat === "Guard Pass") totalPasses += tr + cp;
         if (m.cat === "Takedown" || m.cat === "Judo Throw") totalTakedowns += tr + cp;
+        if (m.cat === "Submission") {
+          if (m.diagram === "choke") totalChokes += tr + cp;
+          else totalJointLocks += tr + cp;
+        }
       });
 
       const sessions = (state.diary || []).length;
       const drillsDone = Object.values(state.exDoneCounts || {}).reduce((a, b) => a + b, 0);
-      const uniquePartners = new Set((state.diary || []).map(e => (e.partnerName || "").trim().toLowerCase()).filter(Boolean)).size;
+      const triangleTotal = sumMove("triangle") + sumMove("rev_triangle");
+      const kesaTotal = sumMove("kesa_control") + sumMove("kesa_armbar") + sumMove("kesa_choke");
 
       return [
-        { id: "ach_first_roll", badgeIcon: "🥋", tier: "Bronze", title: "First Step on the Mats", desc: "Log your first training or sparring session", rewardTitle: "Mat Initiate", progress: `${Math.min(sessions, 1)}/1`, done: sessions >= 1 },
-        { id: "ach_habit_3", badgeIcon: "🔥", tier: "Bronze", title: "Consistent Mat Habit", desc: "Log 3 sessions in your training diary", rewardTitle: "Consistent Grappler", progress: `${Math.min(sessions, 3)}/3`, done: sessions >= 3 },
-        { id: "ach_iron_10", badgeIcon: "🛡️", tier: "Silver", title: "Ten Rounds Deep", desc: "Log 10 sessions in your training diary", rewardTitle: "Tatami Regular", progress: `${Math.min(sessions, 10)}/10`, done: sessions >= 10 },
-        { id: "ach_kimura_10", badgeIcon: "🦾", tier: "Gold", title: "Kimura Collector (10 Hits)", desc: "Hit 10 Kimuras in training", rewardTitle: "Kimura Trap Specialist", progress: `${Math.min(trainMove("kimura"), 10)}/10`, done: trainMove("kimura") >= 10 },
-        { id: "ach_americana_10", badgeIcon: "⚓", tier: "Gold", title: "Heavy Top Keylock (10 Hits)", desc: "Hit 10 Americanas in training", rewardTitle: "Top Pressure Enforcer", progress: `${Math.min(trainMove("americana"), 10)}/10`, done: trainMove("americana") >= 10 },
-        { id: "ach_armbar_10", badgeIcon: "⚔️", tier: "Gold", title: "Juji Gatame Ace (10 Hits)", desc: "Hit 10 Armbars across training & comp", rewardTitle: "Armbar Hunter", progress: `${Math.min(sumMove("armbar"), 10)}/10`, done: sumMove("armbar") >= 10 },
-        { id: "ach_triangle_10", badgeIcon: "🔺", tier: "Gold", title: "Sankaku Sniper (10 Hits)", desc: "Hit 10 Triangles or Reverse Triangles", rewardTitle: "Triangle Architect", progress: `${Math.min(sumMove("triangle") + sumMove("rev_triangle"), 10)}/10`, done: (sumMove("triangle") + sumMove("rev_triangle")) >= 10 },
-        { id: "ach_rnc_10", badgeIcon: "🦁", tier: "Gold", title: "Back-Take Finisher (10 Hits)", desc: "Hit 10 Rear Naked Chokes", rewardTitle: "Mata Leão Finisher", progress: `${Math.min(sumMove("rnc"), 10)}/10`, done: sumMove("rnc") >= 10 },
-        { id: "ach_kesa_5", badgeIcon: "🧱", tier: "Silver", title: "Scarf Hold Specialist", desc: "Hit 5 Kesa Gatame pins or submissions", rewardTitle: "Kesa Gatame Anchor", progress: `${Math.min(sumMove("kesa_control") + sumMove("kesa_armbar") + sumMove("kesa_choke"), 5)}/5`, done: (sumMove("kesa_control") + sumMove("kesa_armbar") + sumMove("kesa_choke")) >= 5 },
-        { id: "ach_sweeper_10", badgeIcon: "🌊", tier: "Silver", title: "Sweep Architect (10 Sweeps)", desc: "Hit 10 sweeps or escapes in live rolling", rewardTitle: "Guard Off-Balancer", progress: `${Math.min(totalSweeps, 10)}/10`, done: totalSweeps >= 10 },
-        { id: "ach_passer_10", badgeIcon: "🚜", tier: "Silver", title: "Guard Passer (10 Passes)", desc: "Complete 10 guard passes in training", rewardTitle: "Pressure Passer", progress: `${Math.min(totalPasses, 10)}/10`, done: totalPasses >= 10 },
-        { id: "ach_takedown_5", badgeIcon: "🥋", tier: "Silver", title: "Judo & Wrestling Roots", desc: "Score 5 Judo throws or takedowns", rewardTitle: "Tachi-Waza Tactician", progress: `${Math.min(totalTakedowns, 5)}/5`, done: totalTakedowns >= 5 },
-        { id: "ach_solo_5", badgeIcon: "⏱️", tier: "Bronze", title: "Solo Mat Work (5 Drills)", desc: "Complete 5 solo drills or mobility flows", rewardTitle: "Disciplined Driller", progress: `${Math.min(drillsDone, 5)}/5`, done: drillsDone >= 5 },
-        { id: "ach_comp_1", badgeIcon: "🏆", tier: "Elite", title: "Competition Tested", desc: "Log at least 1 competition move hit", rewardTitle: "Game Fight Competitor", progress: `${Math.min(totalCompHits, 1)}/1`, done: totalCompHits >= 1 }
+        // Sessions & Mat Consistency
+        { id: "ach_sess_1", badgeIcon: "🥋", tier: "Tier 1", title: "First Step on the Mats", desc: "Log 1 training or sparring session", rewardTitle: "Mat Initiate", progress: `${Math.min(sessions, 1)}/1`, done: sessions >= 1 },
+        { id: "ach_sess_10", badgeIcon: "🛡️", tier: "Tier 10", title: "Ten Sessions Logged", desc: "Log 10 training or sparring sessions", rewardTitle: "Tatami Regular", progress: `${Math.min(sessions, 10)}/10`, done: sessions >= 10 },
+        { id: "ach_sess_25", badgeIcon: "🔥", tier: "Tier 25", title: "25 Mat Sessions", desc: "Log 25 training or sparring sessions", rewardTitle: "Iron Mat Warrior", progress: `${Math.min(sessions, 25)}/25`, done: sessions >= 25 },
+        { id: "ach_sess_50", badgeIcon: "👑", tier: "Tier 50", title: "50 Sessions Milestone", desc: "Log 50 training or sparring sessions", rewardTitle: "Game Fight Veteran", progress: `${Math.min(sessions, 50)}/50`, done: sessions >= 50 },
+
+        // Kimura (1, 10, 25, 50)
+        { id: "ach_kim_1", badgeIcon: "🦾", tier: "Tier 1", title: "First Kimura Tap", desc: "Hit 1 Kimura", rewardTitle: "Kimura Starter", progress: `${Math.min(sumMove("kimura"), 1)}/1`, done: sumMove("kimura") >= 1 },
+        { id: "ach_kim_10", badgeIcon: "🦾", tier: "Tier 10", title: "Kimura Collector (10)", desc: "Hit 10 Kimuras", rewardTitle: "Kimura Trap Specialist", progress: `${Math.min(sumMove("kimura"), 10)}/10`, done: sumMove("kimura") >= 10 },
+        { id: "ach_kim_25", badgeIcon: "🦾", tier: "Tier 25", title: "Kimura Enforcer (25)", desc: "Hit 25 Kimuras", rewardTitle: "Figure-4 Architect", progress: `${Math.min(sumMove("kimura"), 25)}/25`, done: sumMove("kimura") >= 25 },
+        { id: "ach_kim_50", badgeIcon: "🦾", tier: "Tier 50", title: "Kimura Master (50)", desc: "Hit 50 Kimuras", rewardTitle: "Grandmaster of the Kimura", progress: `${Math.min(sumMove("kimura"), 50)}/50`, done: sumMove("kimura") >= 50 },
+
+        // Americana (1, 10, 25, 50)
+        { id: "ach_ame_1", badgeIcon: "⚓", tier: "Tier 1", title: "First Americana Tap", desc: "Hit 1 Americana keylock", rewardTitle: "Keylock Initiate", progress: `${Math.min(sumMove("americana"), 1)}/1`, done: sumMove("americana") >= 1 },
+        { id: "ach_ame_10", badgeIcon: "⚓", tier: "Tier 10", title: "Top Pressure Keylock (10)", desc: "Hit 10 Americanas", rewardTitle: "Top Pressure Enforcer", progress: `${Math.min(sumMove("americana"), 10)}/10`, done: sumMove("americana") >= 10 },
+        { id: "ach_ame_25", badgeIcon: "⚓", tier: "Tier 25", title: "Americana Heavyweight (25)", desc: "Hit 25 Americanas", rewardTitle: "Chest-Pin Crusher", progress: `${Math.min(sumMove("americana"), 25)}/25`, done: sumMove("americana") >= 25 },
+        { id: "ach_ame_50", badgeIcon: "⚓", tier: "Tier 50", title: "Americana Legend (50)", desc: "Hit 50 Americanas", rewardTitle: "Keylock Sovereign", progress: `${Math.min(sumMove("americana"), 50)}/50`, done: sumMove("americana") >= 50 },
+
+        // Armbar (1, 10, 25, 50)
+        { id: "ach_arm_1", badgeIcon: "⚔️", tier: "Tier 1", title: "First Juji Gatame", desc: "Hit 1 Armbar", rewardTitle: "Armbar Initiate", progress: `${Math.min(sumMove("armbar"), 1)}/1`, done: sumMove("armbar") >= 1 },
+        { id: "ach_arm_10", badgeIcon: "⚔️", tier: "Tier 10", title: "Juji Gatame Ace (10)", desc: "Hit 10 Armbars", rewardTitle: "Armbar Hunter", progress: `${Math.min(sumMove("armbar"), 10)}/10`, done: sumMove("armbar") >= 10 },
+        { id: "ach_arm_25", badgeIcon: "⚔️", tier: "Tier 25", title: "Armbar Technician (25)", desc: "Hit 25 Armbars", rewardTitle: "Hip-Fulcrum Ace", progress: `${Math.min(sumMove("armbar"), 25)}/25`, done: sumMove("armbar") >= 25 },
+        { id: "ach_arm_50", badgeIcon: "⚔️", tier: "Tier 50", title: "Armbar Virtuoso (50)", desc: "Hit 50 Armbars", rewardTitle: "Juji Gatame Master", progress: `${Math.min(sumMove("armbar"), 50)}/50`, done: sumMove("armbar") >= 50 },
+
+        // Triangle & RNC & Chokes (1, 10, 25, 50)
+        { id: "ach_tri_1", badgeIcon: "🔺", tier: "Tier 1", title: "First Triangle Choke", desc: "Hit 1 Triangle or Reverse Triangle", rewardTitle: "Sankaku Starter", progress: `${Math.min(triangleTotal, 1)}/1`, done: triangleTotal >= 1 },
+        { id: "ach_tri_10", badgeIcon: "🔺", tier: "Tier 10", title: "Sankaku Sniper (10)", desc: "Hit 10 Triangles / Reverse Triangles", rewardTitle: "Triangle Architect", progress: `${Math.min(triangleTotal, 10)}/10`, done: triangleTotal >= 10 },
+        { id: "ach_rnc_1", badgeIcon: "🦁", tier: "Tier 1", title: "First Rear Naked Choke", desc: "Hit 1 Rear Naked Choke", rewardTitle: "Back-Take Starter", progress: `${Math.min(sumMove("rnc"), 1)}/1`, done: sumMove("rnc") >= 1 },
+        { id: "ach_rnc_10", badgeIcon: "🦁", tier: "Tier 10", title: "Mata Leão Finisher (10)", desc: "Hit 10 Rear Naked Chokes", rewardTitle: "Back-Control Predator", progress: `${Math.min(sumMove("rnc"), 10)}/10`, done: sumMove("rnc") >= 10 },
+        { id: "ach_chk_25", badgeIcon: "🎯", tier: "Tier 25", title: "25 Chokes Landed", desc: "Land 25 chokes across training & comp", rewardTitle: "Choke Specialist", progress: `${Math.min(totalChokes, 25)}/25`, done: totalChokes >= 25 },
+        { id: "ach_jnt_25", badgeIcon: "🔒", tier: "Tier 25", title: "25 Joint Locks Landed", desc: "Land 25 arm/shoulder/leg locks", rewardTitle: "Joint Lock Technician", progress: `${Math.min(totalJointLocks, 25)}/25`, done: totalJointLocks >= 25 },
+
+        // Sweeps, Passes, Kesa, Takedowns & 50-Hit Mastery
+        { id: "ach_kesa_5", badgeIcon: "🧱", tier: "Tier 10", title: "Scarf Hold Specialist", desc: "Hit 5 Kesa Gatame pins or finishes", rewardTitle: "Kesa Gatame Anchor", progress: `${Math.min(kesaTotal, 5)}/5`, done: kesaTotal >= 5 },
+        { id: "ach_swp_10", badgeIcon: "🌊", tier: "Tier 10", title: "Sweep Architect (10)", desc: "Hit 10 sweeps or escapes", rewardTitle: "Guard Off-Balancer", progress: `${Math.min(totalSweeps, 10)}/10`, done: totalSweeps >= 10 },
+        { id: "ach_pas_10", badgeIcon: "🚜", tier: "Tier 10", title: "Guard Passer (10)", desc: "Complete 10 guard passes", rewardTitle: "Pressure Passer", progress: `${Math.min(totalPasses, 10)}/10`, done: totalPasses >= 10 },
+        { id: "ach_td_5", badgeIcon: "🥋", tier: "Tier 10", title: "Judo & Wrestling Roots (5)", desc: "Score 5 Judo throws or takedowns", rewardTitle: "Tachi-Waza Tactician", progress: `${Math.min(totalTakedowns, 5)}/5`, done: totalTakedowns >= 5 },
+        { id: "ach_all_50", badgeIcon: "🏆", tier: "Tier 50", title: "50 Total Moves Hit", desc: "Land 50 total moves across all rolls", rewardTitle: "Mat Assassin", progress: `${Math.min(totalHits, 50)}/50`, done: totalHits >= 50 },
+        { id: "ach_solo_5", badgeIcon: "⏱️", tier: "Tier 1", title: "Solo Mat Work (5 Drills)", desc: "Complete 5 solo drills or mobility flows", rewardTitle: "Disciplined Driller", progress: `${Math.min(drillsDone, 5)}/5`, done: drillsDone >= 5 }
       ];
+    }
+
+    const MAT_CHALLENGES_DB = [
+      { id: "ch_survive_higher_5m", badge: "🔥 Survival Challenge", title: "Survive a Full 5-Min Round With a Higher Belt", desc: "Roll for 5 full minutes against a Blue, Purple, Brown, or Black belt without tapping—keep frames tight and breathe through pressure." },
+      { id: "ch_no_tap_session", badge: "🛡️ Defense Challenge", title: "Zero-Tap Sparring Night", desc: "Complete an entire class or open mat session without getting submitted by focusing on early frame-building and posture." },
+      { id: "ch_5step_chain", badge: "🥋 Standing & Sweep Challenge", desc: "Attempt a Multi-Step Chain (e.g., Sasai → Ouchi → Uchi Mata or Scissor → Hip Bump → Kimura) in live sparring.", title: "Chain Attacks Instead of Stopping at Move 1" },
+      { id: "ch_escape_3_pins", badge: "⚡ Escape Challenge", desc: "Escape from bottom Side Control or Mount back to guard 3 times during live rolling.", title: "3 Clean Pin Escapes in One Session" },
+      { id: "ch_kesa_hold_30s", badge: "🧱 Control Challenge", desc: "Pin and control an equal or larger partner in Side Control or Kesa Gatame for 30+ seconds without losing chest/hip connection.", title: "Heavy 30-Second Pin Control" },
+      { id: "ch_weak_side_roll", badge: "🧭 Adaptability Challenge", desc: "Roll a full round leading with your non-dominant side or starting in your least favourite position.", title: "Test Your Weak Side Under Pressure" }
+    ];
+
+    function toggleMatChallenge(chId) {
+      if (!state.completedChallenges) state.completedChallenges = {};
+      state.completedChallenges[chId] = !state.completedChallenges[chId];
+      saveState();
+      renderHomeWidgets();
     }
 
     function equipSpecialTitle(titleStr) {
@@ -4211,6 +5051,7 @@
       saveState();
       renderHome();
       renderHomeWidgets();
+      renderAcademyPage();
     }
 
     function renderHomeWidgets() {
@@ -4240,48 +5081,37 @@
         }).join("");
       }
 
-      // 2. Belt & Weight-Aware Curriculum Focus + Expanded Achievements & Equippable Titles
-      const nextMovesBox = document.getElementById("home-belt-next-moves");
+      // 2. Mat Challenges (Push the User to Level Up!)
       const achList = document.getElementById("home-achievements-list");
       const achBadge = document.getElementById("home-ach-badge");
-
-      if (nextMovesBox) {
-        const uBelt = state.profile.belt || "White";
-        const wKg = Number(state.profile.weightKg || 0);
-        const isHeavy = wKg >= 95;
-        const beltTracks = {
-          White: {
-            sub: isHeavy ? "Americana, Kimura, Kesa Armbar & Arm Triangle" : "Americana, Kimura, RNC & Cross-Collar",
-            sweep: isHeavy ? "Hip Bump, Old School Half-Guard & John Wayne Lever" : "Scissor, Hip Bump & Old School Half-Guard",
-            pin: isHeavy ? "Chest-to-Chest Half Guard, Over-Under Pass & Kesa Gatame" : "Side Control, Kesa Gatame & Hip Escape (Shrimp)"
-          },
-          Blue: { sub: "D'Arce, Armbar, Triangle & Wristlocks", sweep: "Butterfly, Single-Leg X & X-Guard Sweeps", pin: "Knee-Cut + Over-Under Passing Chain" },
-          Purple: { sub: "Reverse Triangle, Crucifix & Tarikoplata", sweep: "De La Riva Berimbolo, K-Guard & Deep Half", pin: "Crab Ride Back-Takes & Leg-Drag Passing" },
-          Brown: { sub: "Kneebars, Toe Holds, Slicers & Heel Hooks", sweep: "Backside 50/50 & Inside Sankaku Entries", pin: "Camping Pressure & Seamless Mount/Back Transitions" },
-          Black: { sub: "Invisible Leverage & Chain Dilemmas", sweep: "Effortless Kuzushi & Counter-Wrestling", pin: "Total Positional Control Across Gi & No-Gi" }
-        };
-        const tr = beltTracks[uBelt] || beltTracks.White;
-        nextMovesBox.innerHTML = `
-          <div class="row-between mb-1">
-            <span class="eyebrow" style="color:var(--tatami-hi);">${uBelt} Belt${isHeavy ? ' • Heavyweight (' + wKg + 'kg)' : ''} Priority Focus</span>
-            <span style="font-size:11px;color:#93c5fd;font-weight:800;cursor:pointer;" onclick="switchTab('positions'); setMoveFilter('belt','${uBelt === 'Black' ? 'Brown' : uBelt}',null);">Filter Moves →</span>
-          </div>
-          <div style="display:grid;gap:4px;">
-            <div><span style="color:#fda4af;font-weight:800;">Submissions:</span> ${tr.sub}</div>
-            <div><span style="color:#5eead4;font-weight:800;">Sweeps:</span> ${tr.sweep}</div>
-            <div><span style="color:#fcd34d;font-weight:800;">Control & Escapes:</span> ${tr.pin}</div>
-          </div>
-        `;
-      }
-
-      const achievements = getAllAchievements();
-      const unlocked = achievements.filter(a => a.done).length;
-      if (achBadge) achBadge.textContent = `${unlocked} / ${achievements.length} Unlocked`;
+      if (!state.completedChallenges) state.completedChallenges = {};
 
       if (achList) {
-        achList.innerHTML = achievements.map(a => {
+        const chDoneCount = MAT_CHALLENGES_DB.filter(c => state.completedChallenges[c.id]).length;
+        const achDoneCount = getAllAchievements().filter(a => a.done).length;
+        if (achBadge) achBadge.textContent = `${achDoneCount} Badges • ${chDoneCount}/${MAT_CHALLENGES_DB.length} Challenges`;
+
+        const challengesHTML = `
+          <div class="eyebrow mb-2" style="color:#fda4af;">🔥 High-Push Mat Challenges (Tap to Mark Complete)</div>
+          ${MAT_CHALLENGES_DB.map(ch => {
+            const isDone = Boolean(state.completedChallenges[ch.id]);
+            return `
+            <div class="challenge-card ${isDone ? 'done' : ''}" onclick="toggleMatChallenge('${ch.id}')" style="cursor:pointer;">
+              <div class="row-between mb-1">
+                <span class="badge ${isDone ? 'badge-emerald' : 'badge-red'}">${ch.badge}</span>
+                <span class="btn btn-sm ${isDone ? 'btn-emerald' : 'btn-ghost'}" style="padding:3px 8px;font-size:10.5px;">${isDone ? '✓ Completed' : 'Mark Done'}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${ch.title}</div>
+              <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;">${ch.desc}</div>
+            </div>`;
+          }).join("")}
+          <div class="eyebrow mt-3 mb-2" style="color:#fcd34d;">🏅 Tiered Achievements & Equippable Titles (1 • 10 • 25 • 50)</div>
+        `;
+
+        const achievements = getAllAchievements();
+        achList.innerHTML = challengesHTML + achievements.map(a => {
           const isEquipped = state.profile.equippedTitle === a.rewardTitle;
-          const tierBadge = a.tier === "Elite" ? "badge-red" : (a.tier === "Gold" ? "badge-gold" : (a.tier === "Silver" ? "badge-tatami" : "badge-blue"));
+          const tierBadge = a.tier === "Tier 50" ? "badge-red" : (a.tier === "Tier 25" ? "badge-gold" : (a.tier === "Tier 10" ? "badge-tatami" : "badge-blue"));
           return `
           <div class="ach-card" style="${a.done ? 'border-color:rgba(16,185,129,0.45);' : ''}">
             <div class="row-center" style="flex:1;">
@@ -4293,7 +5123,7 @@
                 </div>
                 <div style="font-size:11.5px;color:var(--ink-muted);">${a.desc}</div>
                 <div style="font-size:11px;color:${a.done ? '#fcd34d' : 'var(--ink-sub)'};font-weight:700;margin-top:2px;">
-                  🏅 Reward Title: <em>"${a.rewardTitle}"</em>
+                  🏅 Title: <em>"${a.rewardTitle}"</em>
                 </div>
               </div>
             </div>
@@ -4407,6 +5237,160 @@
       }).join("");
     }
 
+
+    // ==================== LOGICAL MULTI-STEP DECISION-TREE FLOWCHARTS (v3.0.7) ====================
+    // Inspired by Owen Livesey's 5-step Judo/Wrestling chain (Sasai -> Ouchi -> Uchi Mata -> Kouchi -> Ankle Pick) & full escape trees
+    const DECISION_TREES_DB = {
+      deashi: {
+        title: "Owen Livesey 5-Step Standing Chain (Sasai → Ouchi → Uchi Mata → Kouchi → Ankle Pick)",
+        subtitle: "If Move 1 is blocked or stepped out of, ride their weight shift straight into the next attack",
+        steps: [
+          { tag: "Step 1 • Entry & Kuzushi", cls: "entry", title: "Sasae Tsurikomi Ashi / De Ashi Harai (Foot Prop)", detail: "Circle laterally and block their advancing shin/ankle while pulling their collar & sleeve steering wheel.", targetMove: "deashi" },
+          { arrow: "If opponent steps over the foot prop & plants heavy →" },
+          { tag: "Step 2 • Inside Reap", cls: "primary", title: "Ouchi Gari (Major Inner Reap)", detail: "Their weight shifts onto the back leg—immediately hook inside their calf/heel and drive your chest forward.", targetMove: "ouchi_kouchi" },
+          { arrow: "If opponent hops their leg back out of Ouchi Gari →" },
+          { tag: "Step 3 • Forward Hip/Thigh Throw", cls: "branch-a", title: "Uchi Mata (Inner Thigh Throw)", detail: "As they pull their leg back, their upper body leans forward—backstep and reap high inside the thigh.", targetMove: "uchimata" },
+          { arrow: "If opponent defends Uchi Mata by posting leg wide →" },
+          { tag: "Step 4 • Rear-Corner Heel Sweep", cls: "branch-b", title: "Kouchi Gari (Minor Inner Heel Reap)", detail: "Attack the posted front heel with a sickle-foot sweep while driving your head into their shoulder.", targetMove: "ouchi_kouchi" },
+          { arrow: "If opponent squares up & pulls hips away →" },
+          { tag: "Step 5 • Low-Level Takedown Finish", cls: "branch-c", title: "Ankle Pick / Single-Leg Takedown (+2)", detail: "Drop your level off the collar snap, scoop the near ankle/heel, and drive across into Side Control.", targetMove: "singleleg" }
+        ]
+      },
+      uchimata: {
+        title: "5-Step Uchi Mata & Foot-Sweep Dilemma Chain",
+        subtitle: "Forward-backward Judo & wrestling chain when opponents defend the inner-thigh throw",
+        steps: [
+          { tag: "Step 1 • Grip & Kuzushi", cls: "entry", title: "High Collar / Overhook + Wrist Control", detail: "Pull Uke forward onto their toes so their heels lift off the mat.", targetMove: "uchimata" },
+          { arrow: "Primary Attack →" },
+          { tag: "Step 2 • Primary Throw", cls: "primary", title: "Uchi Mata (Inner Thigh Reap)", detail: "Backstep, load hip, and drive head down while sweeping the inner thigh.", targetMove: "uchimata" },
+          { arrow: "If Uke hops out / circles away →" },
+          { tag: "Step 3 • Follow-Up Foot Sweep", cls: "branch-a", title: "Kouchi Gari or Sasae Foot Prop", detail: "Catch the landing foot before weight settles onto it.", targetMove: "deashi" },
+          { arrow: "If Uke blocks hips & leans back →" },
+          { tag: "Step 4 • Backward Reap", cls: "branch-b", title: "Ouchi Gari / Osoto Gari", detail: "Switch direction backward onto their heels and reap through.", targetMove: "osotogari" },
+          { arrow: "If Uke sprawls hips far back →" },
+          { tag: "Step 5 • Wrestling Finish", cls: "branch-c", title: "Single-Leg / Ankle Pick to Top Pass", detail: "Drop to the near leg and run the pipe straight into Side Control.", targetMove: "singleleg" }
+        ]
+      },
+      ouchi_kouchi: {
+        title: "5-Step Inner Reap & Standing Chain (Owen Livesey System)",
+        subtitle: "Connecting Kouchi / Ouchi Gari into Sasai, Uchi Mata, and Single-Leg finishes",
+        steps: [
+          { tag: "Step 1 • Setup", cls: "entry", title: "Collar-Tie / Lapel Push-Pull", detail: "Force Uke to step backward onto their heels.", targetMove: "ouchi_kouchi" },
+          { arrow: "Primary Attack →" },
+          { tag: "Step 2 • Inner Reap", cls: "primary", title: "Ouchi Gari / Kouchi Gari", detail: "Reap the weighted inside heel while driving chest forward.", targetMove: "ouchi_kouchi" },
+          { arrow: "If Uke steps out laterally →" },
+          { tag: "Step 3 • Lateral Foot Sweep", cls: "branch-a", title: "Sasae / De Ashi Harai", detail: "Block the stepping ankle mid-stride.", targetMove: "deashi" },
+          { arrow: "If Uke leans forward over your hips →" },
+          { tag: "Step 4 • Forward Throw", cls: "branch-b", title: "Uchi Mata / Harai Goshi", detail: "Backstep and elevate Uke over your hip.", targetMove: "uchimata" },
+          { arrow: "If Uke breaks posture down →" },
+          { tag: "Step 5 • Mat Transition", cls: "branch-c", title: "Snap-Down or Knee-Cut Pass (+3)", detail: "Follow straight to the mat into Knee-Cut Pass or Front Headlock.", targetMove: "kneecut_pass" }
+        ]
+      },
+      upa_shrimp: {
+        title: "Complete Pin Escape Decision Tree (Side Control, Mount & Turtle)",
+        subtitle: "Every potential escape when an opponent counters your first escape attempt",
+        steps: [
+          { tag: "Step 1 • Survival Posture", cls: "entry", title: "T-Rex Elbows + Forearm Frames (Neck & Hip)", detail: "Never push with straight arms. Lock forearm across collarbone/throat and second forearm inside near hip.", targetMove: "upa_shrimp" },
+          { arrow: "Escape 1 • Primary Hip Escape →" },
+          { tag: "Step 2 • Bridge & Shrimp", cls: "primary", title: "Bridge Into Opponent → Shrimp Hips Out → Knee Shield", detail: "Create 6 inches of space, turn onto your side at 45°, and thread your bottom knee across their belt line.", targetMove: "oldschool" },
+          { arrow: "If opponent blocks your hip & flattens your knee →" },
+          { tag: "Step 3 • Underhook Wrestle-Up", cls: "branch-a", title: "Pummel Underhook → Dogfight / Old School Sweep", detail: "Shoot your bottom arm under their armpit as they drive forward and come up to your knees.", targetMove: "oldschool" },
+          { arrow: "If opponent posts high on Mount or blocks the Upa →" },
+          { tag: "Step 4 • Mount Upa ↔ Elbow-Knee Chain", cls: "branch-b", title: "Trap Arm & Ankle (Upa) ↔ Elbow-Knee to Half Guard", detail: "Bridge over shoulder; when they post wide to stop the roll, slide your knee inside to Half Guard.", targetMove: "johnwayne_sweep" },
+          { arrow: "If opponent sprawls heavy without a cross-face →" },
+          { tag: "Step 5 • Back-Door / Granby Escape", cls: "branch-c", title: "Octopus Reach-Around or Granby Roll to Guard", detail: "Sit up into Octopus guard or roll across shoulders (Granby) to recover full guard.", targetMove: "octopus_sweep" }
+        ]
+      },
+      scissor: {
+        title: "4-Step Closed Guard Dilemma Tree (Scissor ↔ Hip Bump ↔ Kimura ↔ Triangle)",
+        subtitle: "How every defensive posture shift in Closed Guard opens the next attack",
+        steps: [
+          { tag: "Step 1 • Setup", cls: "entry", title: "Collar & Sleeve Grip + Break Posture", detail: "Pull knees to chest and off-balance Uke's hands toward the mat.", targetMove: "scissor" },
+          { arrow: "If Uke leans forward →" },
+          { tag: "Step 2 • Primary Sweep", cls: "primary", title: "Scissor Sweep (+2) → Top Mount (+4)", detail: "Shrimp onto hip, place top shin across chest, and chop bottom ankle.", targetMove: "scissor" },
+          { arrow: "If Uke sits back tall to stop the Scissor Sweep →" },
+          { tag: "Step 3 • Posture-Break Counter", cls: "branch-a", title: "Explosive Hip Bump Sweep (+2)", detail: "Sit up onto your hand, drive hips into Uke's chest, and roll them over.", targetMove: "kimura" },
+          { arrow: "If Uke posts hand on mat to stop Hip Bump →" },
+          { tag: "Step 4 • Submission Dilemma", cls: "branch-b", title: "Figure-4 Kimura or High-Elbow Guillotine", detail: "Overhook the posted arm into Kimura, or snap head down into Guillotine.", targetMove: "guillotine" }
+        ]
+      },
+      kneecut_pass: {
+        title: "4-Step Guard Passing Chain (Knee-Cut ↔ Long-Step ↔ Over-Under ↔ Back Take)",
+        subtitle: "Logical passing branches whenever the bottom player frames or inserts a knee shield",
+        steps: [
+          { tag: "Step 1 • Hub", cls: "entry", title: "Headquarters Position + Underhook & Collar/Head Control", detail: "Pin bottom shin, win the passing-side underhook, and keep active toes.", targetMove: "kneecut_pass" },
+          { arrow: "Primary Pass →" },
+          { tag: "Step 2 • Inside Slice", cls: "primary", title: "Knee-Cut Pass Across Thigh (+3)", detail: "Slide lead knee to the mat and settle chest-to-chest in Side Control.", targetMove: "kneecut_pass" },
+          { arrow: "If blocked by a high Knee Shield / Z-Guard →" },
+          { tag: "Step 3 • Angle Switch", cls: "branch-a", title: "Backstep or Wide Long-Step Pass", detail: "Step around the knee shield into North-South / Reverse Half Guard.", targetMove: "longstep_pass" },
+          { arrow: "If opponent turns away to turtle to avoid the pass →" },
+          { tag: "Step 4 • Back-Take Finish", cls: "branch-b", title: "Seatbelt + Hooks Back Control (+4) → RNC", detail: "Follow their hip turn immediately into Back Control or Kimura Trap.", targetMove: "rnc" }
+        ]
+      }
+    };
+
+    function renderLogicalFlowchartHTML(m, activePos) {
+      const tree = DECISION_TREES_DB[m.id];
+      if (tree) {
+        return `
+        <div class="mb-3">
+          <div class="row-between mb-1">
+            <span class="eyebrow" style="color:var(--tatami-hi);">Logical Action–Reaction Decision Tree</span>
+            <span class="badge badge-tatami">${tree.steps.filter(s => s.title).length}-Step Chain</span>
+          </div>
+          <div style="font-size:12px;color:var(--ink-sub);margin-bottom:8px;">${tree.subtitle}</div>
+          <div>
+            ${tree.steps.map(st => {
+              if (st.arrow) return `<div class="dtree-connector">↓ ${st.arrow}</div>`;
+              const canJump = st.targetMove && st.targetMove !== m.id;
+              return `
+              <div class="dtree-step ${st.cls}">
+                <div style="font-size:10px;font-weight:800;color:#93c5fd;text-transform:uppercase;">${st.tag}</div>
+                <div style="font-size:13px;font-weight:800;margin-top:2px;">${st.title}</div>
+                <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">${st.detail}</div>
+                ${canJump ? `<span class="dtree-jump" onclick="openMoveModal('${st.targetMove}')">Jump to 3D Move →</span>` : ''}
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+      }
+
+      if (!m.flow || !m.flow.length) return "";
+      return `
+      <div class="mb-3">
+        <div class="row-between mb-1">
+          <span class="eyebrow" style="color:var(--tatami-hi);">Logical Action–Reaction Flowchart</span>
+          <span class="badge badge-tatami">If → Then Chain</span>
+        </div>
+        <div>
+          <div class="dtree-step entry">
+            <div style="font-size:10px;font-weight:800;color:#93c5fd;text-transform:uppercase;">Step 1 • Setup & Control (${activePos})</div>
+            <div style="font-size:12.5px;margin-top:2px;">${m.flow[0]}</div>
+          </div>
+          ${m.flow[1] ? `
+            <div class="dtree-connector">↓ Primary Attack Trigger</div>
+            <div class="dtree-step primary">
+              <div style="font-size:10px;font-weight:800;color:#6ee7b7;text-transform:uppercase;">Step 2 • Primary Execution</div>
+              <div style="font-size:12.5px;margin-top:2px;">${m.flow[1]}</div>
+            </div>
+          ` : ''}
+          ${m.flow[2] ? `
+            <div class="dtree-connector">↓ Opponent Defends / Counters</div>
+            <div class="flow-branch-grid">
+              <div class="dtree-step branch-c">
+                <div style="font-size:10px;font-weight:800;color:#fda4af;text-transform:uppercase;">Path A • Direct Finish</div>
+                <div style="font-size:12px;margin-top:2px;">Lock & finish ${m.name} with tight hip/limb control.</div>
+              </div>
+              <div class="dtree-step branch-a">
+                <div style="font-size:10px;font-weight:800;color:#fcd34d;text-transform:uppercase;">Path B • Counter / Follow-Up</div>
+                <div style="font-size:12px;margin-top:2px;">${m.flow[2]}</div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      </div>`;
+    }
+
     function openMoveModal(moveId, selectedPos) {
       const m = MOVES_DB.find(x => x.id === moveId);
       if (!m) return;
@@ -4459,39 +5443,7 @@
           <p style="font-size:13px;margin-top:3px;">${m.entries[activePos] || 'Establish control of hips/shoulders and isolate target.'}</p>
         </div>
 
-        ${m.flow ? `
-        <div class="mb-3">
-          <div class="row-between mb-1">
-            <span class="eyebrow" style="color:var(--tatami-hi);">Action–Reaction Flowchart</span>
-            <span class="badge badge-tatami">If → Then System</span>
-          </div>
-          <div>
-            <div class="flow-node start">
-              <div style="font-size:10px;font-weight:800;color:#93c5fd;text-transform:uppercase;">Phase 1 • Setup & Control (${activePos})</div>
-              <div style="margin-top:2px;">${m.flow[0]}</div>
-            </div>
-            ${m.flow[1] ? `
-              <div class="chain-arrow">↓ Primary Attack Trigger</div>
-              <div class="flow-node primary">
-                <div style="font-size:10px;font-weight:800;color:#6ee7b7;text-transform:uppercase;">Phase 2 • Primary Execution</div>
-                <div style="margin-top:2px;">${m.flow[1]}</div>
-              </div>
-            ` : ''}
-            ${m.flow[2] ? `
-              <div class="chain-arrow">↓ Opponent Defends / Counters</div>
-              <div class="flow-branch-grid">
-                <div class="flow-node finish">
-                  <div style="font-size:10px;font-weight:800;color:#fda4af;text-transform:uppercase;">Path A • Direct Finish</div>
-                  <div style="margin-top:2px;">Lock & finish ${m.name} with tight hip/limb control.</div>
-                </div>
-                <div class="flow-node counter">
-                  <div style="font-size:10px;font-weight:800;color:#fcd34d;text-transform:uppercase;">Path B • Dilemma Chain</div>
-                  <div style="margin-top:2px;">${m.flow[2]}</div>
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        </div>` : ''}
+        ${renderLogicalFlowchartHTML(m, activePos)}
 
         <div class="mb-2">
           <div class="eyebrow mb-1" style="color:#6ee7b7;">Key Execution Cues</div>
@@ -4635,43 +5587,165 @@
       ["log-passed-by", "edit-log-passed-by"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = passByOptions; });
     }
 
+    function inferRollFieldsFromCoach(notesText, currentFields) {
+      const clean = (notesText || "").toLowerCase().replace(/[^a-z0-9'\s-]/g, " ");
+      const parsed = parseSessionWriteUp(notesText);
+
+      let inferredSubId = currentFields.subId || "";
+      let inferredSubName = currentFields.subName || "";
+      let inferredSubBy = currentFields.subBy || "";
+      let inferredSweepId = currentFields.sweepId || "";
+      let inferredSweepName = currentFields.sweepName || "";
+      let inferredPassedBy = currentFields.passedBy || "";
+      const coachInferredLabels = [];
+
+      // Offensive hits inferred from write-up
+      parsed.offensiveHits.forEach(m => {
+        if (m.cat === "Submission" && !inferredSubId && m.moveId) {
+          const moveObj = MOVES_DB.find(x => x.id === m.moveId);
+          if (moveObj) {
+            inferredSubId = moveObj.id;
+            inferredSubName = moveObj.name;
+            coachInferredLabels.push(`Sub Hit: ${inferredSubName}`);
+          }
+        } else if ((m.cat === "Sweep" || m.cat === "Guard Pass" || m.cat === "Takedown" || m.cat === "Judo Throw") && !inferredSweepId && m.moveId) {
+          if (m.moveId === "unnamed_sweep") {
+            inferredSweepId = "unnamed_sweep";
+            inferredSweepName = "Unnamed Sweep / Reversal";
+            coachInferredLabels.push(`Sweep/Pass: ${inferredSweepName}`);
+          } else if (m.moveId === "unnamed_takedown") {
+            inferredSweepId = "unnamed_takedown";
+            inferredSweepName = "Unnamed Takedown / Throw";
+            coachInferredLabels.push(`Sweep/Pass: ${inferredSweepName}`);
+          } else {
+            const moveObj = MOVES_DB.find(x => x.id === m.moveId);
+            if (moveObj) {
+              inferredSweepId = moveObj.id;
+              inferredSweepName = moveObj.name;
+              coachInferredLabels.push(`Sweep/Pass: ${inferredSweepName}`);
+            }
+          }
+        }
+      });
+
+      // Defensive leaks inferred from write-up (e.g., got caught / tapped / foot lock / leg entanglement / guard passed)
+      parsed.defensiveLeaks.forEach(m => {
+        if (m.cat === "Submission" && !inferredSubBy) {
+          inferredSubBy = m.canonical;
+          coachInferredLabels.push(`Sub By: ${inferredSubBy}`);
+        } else if (m.cat === "Guard Pass" && !inferredPassedBy) {
+          inferredPassedBy = m.canonical;
+          coachInferredLabels.push(`Passed By: ${inferredPassedBy}`);
+        }
+      });
+
+      // Contextual / situational inference for common phrasing like "foot lock", "leg entanglement", "got tapped", "passed my guard"
+      if (!inferredSubBy) {
+        if (clean.includes("foot lock") || clean.includes("footlock") || clean.includes("achilles") || (clean.includes("leg entanglement") && clean.includes("lock"))) {
+          if (/ (caught|tapped|tap|trapped|stuck|in a foot lock|on the foot lock|leg lock) /.test(clean)) {
+            inferredSubBy = "Straight Ankle Lock";
+            coachInferredLabels.push(`Sub By: ${inferredSubBy} (Coach inferred from leg/foot lock)`);
+          }
+        } else if (clean.includes("heel hook") || clean.includes("heelhook")) {
+          if (/ (caught|tapped|tap|trapped|stuck|in a heel hook) /.test(clean)) {
+            inferredSubBy = "Inside / Outside Heel Hook";
+            coachInferredLabels.push(`Sub By: ${inferredSubBy}`);
+          }
+        } else if (/ (got tapped|tapped out|i tapped|caught me|submitted me|got caught) /.test(clean)) {
+          inferredSubBy = "Submission (Coach Inferred — Specify in Edit)";
+          coachInferredLabels.push(`Sub By: ${inferredSubBy}`);
+        }
+      }
+
+      if (!inferredPassedBy) {
+        if (/ (passed my guard|got passed|guard passed|passed me) /.test(clean)) {
+          inferredPassedBy = "Guard Pass (Coach Inferred)";
+          coachInferredLabels.push(`Passed By: ${inferredPassedBy}`);
+        }
+      }
+
+      if (!inferredSweepId) {
+        if (/ (got into side control|passed guard|mounted|took the back|swept) /.test(clean) && !/ (passed my guard|got passed) /.test(clean)) {
+          if (clean.includes("swept")) {
+            inferredSweepId = "unnamed_sweep";
+            inferredSweepName = "Unnamed Sweep / Reversal";
+            coachInferredLabels.push(`Sweep/Pass: ${inferredSweepName}`);
+          } else if (clean.includes("side control") || clean.includes("mounted") || clean.includes("passed")) {
+            inferredSweepId = "kneecut_pass";
+            inferredSweepName = "Knee-Cut Pass (Coach Inferred)";
+            coachInferredLabels.push(`Sweep/Pass: ${inferredSweepName}`);
+          }
+        }
+      }
+
+      return {
+        subId: inferredSubId,
+        subName: inferredSubName,
+        subBy: inferredSubBy,
+        sweepId: inferredSweepId,
+        sweepName: inferredSweepName,
+        passedBy: inferredPassedBy,
+        coachInferredLabels
+      };
+    }
+
     function saveDiaryEntry() {
       const date = document.getElementById("log-date").value || new Date().toISOString().slice(0, 10);
       const type = document.getElementById("log-type").value;
       const partnerName = (document.getElementById("log-partner-name")?.value || "").trim();
       const partnerBelt = document.getElementById("log-partner-belt")?.value || "";
-      const subId = document.getElementById("log-sub-hit").value;
-      const subBy = document.getElementById("log-sub-by").value;
-      const sweepId = document.getElementById("log-sweep-hit").value;
-      const passedBy = document.getElementById("log-passed-by").value;
+      const rawSubId = document.getElementById("log-sub-hit").value;
+      const rawSubBy = document.getElementById("log-sub-by").value;
+      const rawSweepId = document.getElementById("log-sweep-hit").value;
+      const rawPassedBy = document.getElementById("log-passed-by").value;
       const notes = document.getElementById("log-notes").value.trim();
 
-      if (!subId && !subBy && !sweepId && !passedBy && !notes && !partnerName) {
+      if (!rawSubId && !rawSubBy && !rawSweepId && !rawPassedBy && !notes && !partnerName) {
         alert("Select at least one roll detail or write a quick note before saving.");
         return;
       }
 
+      let subId = rawSubId;
       let subName = "";
       if (subId) {
         const foundSub = MOVES_DB.find(m => m.id === subId);
         subName = foundSub ? foundSub.name : "";
-        if (!state.moveHits[subId]) state.moveHits[subId] = { train: 0, comp: 0 };
-        if (type === "Competition") state.moveHits[subId].comp += 1;
-        else state.moveHits[subId].train += 1;
       }
 
+      let sweepId = rawSweepId;
       let sweepName = "";
       if (sweepId === "unnamed_sweep") sweepName = "Unnamed Sweep / Reversal";
       else if (sweepId === "unnamed_takedown") sweepName = "Unnamed Takedown / Throw";
       else if (sweepId) {
         const foundSw = MOVES_DB.find(m => m.id === sweepId);
         sweepName = foundSw ? foundSw.name : "";
+      }
+
+      const inferred = inferRollFieldsFromCoach(notes, {
+        subId, subName, subBy: rawSubBy, sweepId, sweepName, passedBy: rawPassedBy
+      });
+
+      subId = inferred.subId;
+      subName = inferred.subName;
+      sweepId = inferred.sweepId;
+      sweepName = inferred.sweepName;
+      const subBy = inferred.subBy;
+      const passedBy = inferred.passedBy;
+      const coachInferred = inferred.coachInferredLabels;
+
+      // Credit offensive hits toward move counters
+      if (subId) {
+        if (!state.moveHits[subId]) state.moveHits[subId] = { train: 0, comp: 0 };
+        if (type === "Competition") state.moveHits[subId].comp += 1;
+        else state.moveHits[subId].train += 1;
+      }
+      if (sweepId && sweepId !== "unnamed_sweep" && sweepId !== "unnamed_takedown") {
         if (!state.moveHits[sweepId]) state.moveHits[sweepId] = { train: 0, comp: 0 };
         if (type === "Competition") state.moveHits[sweepId].comp += 1;
         else state.moveHits[sweepId].train += 1;
       }
 
-      state.diary.unshift({ id: Date.now(), date, type, partnerName, partnerBelt, subId, subName, subBy, sweepId, sweepName, passedBy, notes });
+      state.diary.unshift({ id: Date.now(), date, type, partnerName, partnerBelt, subId, subName, subBy, sweepId, sweepName, passedBy, notes, coachInferred });
       if (document.getElementById("log-partner-name")) document.getElementById("log-partner-name").value = "";
       if (document.getElementById("log-partner-belt")) document.getElementById("log-partner-belt").value = "";
       document.getElementById("log-sub-hit").value = "";
@@ -4777,6 +5851,7 @@
               <div class="row-center" style="flex-wrap:wrap;">
                 <span class="badge ${entry.type === 'Competition' ? 'badge-red' : 'badge-tatami'}">${entry.type}</span>
                 ${(entry.partnerName || entry.partnerBelt) ? `<span class="badge badge-gold">vs ${entry.partnerName || 'Partner'}${entry.partnerBelt ? ' (' + entry.partnerBelt + ' Belt)' : ''}</span>` : ''}
+                ${(entry.coachInferred && entry.coachInferred.length) ? `<span class="badge badge-blue">🤖 Coach Filled</span>` : ''}
                 <span class="subtext" style="font-size:11px;">${entry.date}</span>
               </div>
               <div style="display:flex;gap:5px;">
@@ -4799,7 +5874,7 @@
         : `<p class="subtext">No rolls logged yet. Log a session above or ask Coach Rafa & Coach Thiago for a custom game plan.</p>`;
     }
 
-    // ==================== FUZZY NLP PARSER + DEEP-REASONING COACH RAFA & COACH THIAGO (V3.0.3) ====================
+    // ==================== FUZZY NLP PARSER + DEEP-REASONING COACH RAFA & COACH THIAGO (V3.0.7) ====================
     function levenshteinDist(a, b) {
       if (a === b) return 0;
       const al = a.length, bl = b.length;
@@ -4907,10 +5982,22 @@
       if (!box) return;
       if (!val || val.trim().length < 3) { box.classList.add("hidden"); return; }
       const parsed = parseSessionWriteUp(val);
+      const inferred = inferRollFieldsFromCoach(val, {
+        subId: document.getElementById("log-sub-hit")?.value || "",
+        subBy: document.getElementById("log-sub-by")?.value || "",
+        sweepId: document.getElementById("log-sweep-hit")?.value || "",
+        passedBy: document.getElementById("log-passed-by")?.value || ""
+      });
+
+      const lines = [];
+      if (parsed.matched.length) {
+        lines.push(`<strong style="color:var(--tatami-hi);">Detected Moves:</strong> ` + parsed.matched.map(m => `<span class="badge badge-tatami" style="margin:2px;">${m.canonical}</span>`).join(" "));
+      }
+      if (inferred.coachInferredLabels.length) {
+        lines.push(`<div style="margin-top:4px;color:#fcd34d;"><strong>Coach Will Auto-Fill:</strong> ${inferred.coachInferredLabels.join(" • ")}</div>`);
+      }
       box.classList.remove("hidden");
-      box.innerHTML = parsed.matched.length
-        ? `<strong style="color:var(--tatami-hi);">Coach Rafa Detected:</strong> ` + parsed.matched.map(m => `<span class="badge badge-tatami" style="margin:2px;">${m.canonical}</span>`).join(" ")
-        : `<span class="subtext">Coach Rafa is reading your session write-up...</span>`;
+      box.innerHTML = lines.length ? lines.join("") : `<span class="subtext">Coaches are reading your session write-up...</span>`;
     }
 
     let activeCoachId = "rafa";
@@ -4995,6 +6082,21 @@
         return { id: m.id, name: m.name, cat: m.cat, total: (h.train || 0) + (h.comp || 0) };
       }).filter(m => m.total > 0).sort((a, b) => b.total - a.total);
 
+      const pickedClassNotes = [];
+      if (state.attendedClasses && state.classLearnedNotes) {
+        Object.entries(state.attendedClasses).forEach(([slotId, isAttended]) => {
+          if (!isAttended) return;
+          const noteVal = (state.classLearnedNotes[slotId] || "").trim();
+          if (noteVal) {
+            pickedClassNotes.push(noteVal);
+            const cParsed = parseSessionWriteUp(noteVal);
+            cParsed.offensiveHits.forEach(m => {
+              detectedWriteUpMoves[m.canonical] = (detectedWriteUpMoves[m.canonical] || 0) + 1;
+            });
+          }
+        });
+      }
+
       return {
         rankedMoves,
         topMove: rankedMoves[0] || null,
@@ -5005,6 +6107,7 @@
         manualTakedownsCount,
         noteThemes,
         allNoteSnippets,
+        pickedClassNotes,
         detectedWriteUpMoves,
         matchups: getMatchupStatsByBelt()
       };
@@ -5072,7 +6175,7 @@
       }
     }
 
-    // Deep-Reasoning Weight- & Belt-Aware BJJ & Judo Coach Engine (v3.0.3)
+    // Deep-Reasoning Weight- & Belt-Aware BJJ & Judo Coach Engine (v3.0.7)
     function generateCoachReply(coachId, userText) {
       const athleteName = state.profile.name || "Champ";
       const belt = state.profile.belt || "White";
@@ -5211,7 +6314,8 @@
 
       const strengths = [];
       if (t.topMove) strengths.push(`A-game weapon: <strong>${t.topMove.name}</strong> (${t.topMove.total}x)`);
-      if (writeUpMoves.length) strengths.push(`Detected in your written logs: <strong>${writeUpMoves.join(", ")}</strong>`);
+      if (writeUpMoves.length) strengths.push(`Detected in your logs & class notes: <strong>${writeUpMoves.join(", ")}</strong>`);
+      if (t.pickedClassNotes && t.pickedClassNotes.length) strengths.push(`Class takeaways learned: <em>"${t.pickedClassNotes.join(" • ")}"</em>`);
       if (t.manualSweepsCount > 0) strengths.push(`<strong>${t.manualSweepsCount}</strong> sweep(s)/reversal(s)`);
       if (t.noteThemes.kesa > 0) strengths.push(`Strong <strong>Kesa Gatame</strong> control`);
       if (isUltraHeavy) strengths.push(`<strong>${wKg}kg</strong> heavyweight top-pressure profile active`);
