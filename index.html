@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.0.7</title>
+  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.0.9</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -579,7 +579,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Academy Syllabus & Interactive Decision-Tree Flowcharts (v3.0.7) */
+    /* Academy Syllabus & Interactive Decision-Tree Flowcharts (v3.0.9) */
     .academy-hero {
       background: linear-gradient(145deg, #161d24 0%, #111419 100%);
       border: 1px solid var(--border-hi);
@@ -681,7 +681,7 @@
     }
 
 
-    /* Mat Challenges & Timetable Class Picker (v3.0.7) */
+    /* Mat Challenges & Timetable Class Picker (v3.0.9) */
     .challenge-card {
       background: var(--surface-2);
       border: 1px solid var(--border-hi);
@@ -713,7 +713,7 @@
   <div id="welcome-screen" class="app-shell" style="padding: 26px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 18px;">
       <div id="welcome-logo-slot" style="width: 96px; height: 96px; margin: 0 auto 12px;"></div>
-      <span class="badge badge-red">Game Fight BJJ • V3.0.7</span>
+      <span class="badge badge-red">Game Fight BJJ • V3.0.9</span>
       <h1 id="welcome-heading" class="title-xl" style="margin-top: 8px;">Game Fight Mat Log</h1>
       <p id="welcome-sub" class="subtext" style="margin-top: 4px;">Your personal grappling logbook, 3D studio & dual AI corner coaches.</p>
     </div>
@@ -728,18 +728,18 @@
       <div id="welcome-quote-author" style="font-size: 11px; color: var(--tatami-hi); font-weight: 800; margin-top: 4px; text-transform: uppercase;"></div>
     </div>
 
-    <!-- What's New in V3.0.7 -->
-    <div class="card" style="border-left: 4px solid var(--tatami-hi); padding: 14px;">
-      <div class="row-between mb-1">
-        <span class="eyebrow" style="color: var(--tatami-hi);">🆕 What's New in V3.0.7</span>
-        <span class="badge badge-tatami">Fresh Overhaul</span>
-      </div>
-      <ul style="padding-left: 16px; font-size: 12px; color: #e2e8f0; line-height: 1.48;">
-        <li><strong>Digitsu-Style Anatomical 3D Mannequins:</strong> Rebuilt 3D studio models with smooth sculpted human anatomy, rashguards, shorts, socks/spats, and accurate multi-phase BJJ animations for every position.</li>
-        <li><strong>14 Achievements, Custom Badges & Equippable Titles:</strong> Unlock move-specific milestones (Kimura Hunter, Americana Enforcer, Triangle Specialist, Sweep Architect) and equip your earned title on your profile.</li>
-        <li><strong>Weight-Aware Coach Rafa & Coach Thiago:</strong> Enter your body weight (kg) in your profile so both coaches tailor top-pressure, knee-safe, and leverage game plans to your build.</li>
+    <!-- What's New in V3.0.9 (Collapsible) -->
+    <details class="card" style="border-left: 4px solid var(--tatami-hi); padding: 12px 14px;">
+      <summary class="row-between" style="cursor: pointer; list-style: none;">
+        <span class="eyebrow" style="color: var(--tatami-hi);">🆕 What's New in V3.0.9 (Tap to Expand)</span>
+        <span class="badge badge-tatami">Details ▾</span>
+      </summary>
+      <ul style="padding-left: 16px; font-size: 12px; color: #e2e8f0; line-height: 1.48; margin-top: 10px;">
+        <li><strong>Overhauled 3D Mat Animations:</strong> Fixed floating/clipping limbs, duplicate joint overrides, and position-aware keyframes across standing throws, guard sweeps, passes, and submissions.</li>
+        <li><strong>14 New Moves Added (60 Total Techniques):</strong> Expanded library with Von Flue Choke, Omoplata, Scissor Sweep, Hip Bump Sweep, Calf Slicer, Heel Hook, Toe Hold, Knee on Belly, Bodylock Pass, X-Guard Sweep, Single-Leg X Sweep, Harai Goshi, Sumi Gaeshi, and Ankle Pick.</li>
+        <li><strong>Cleaner, Interactive Home Stats Bar:</strong> Compact, tap-to-open Sessions, Moves Hit, and Week Plan strip—tap any metric to jump straight to your log, move breakdown, or interactive week checklist.</li>
       </ul>
-    </div>
+    </details>
 
     <!-- First-Time Setup -->
     <div id="onboarding-card" class="card-hero">
@@ -826,7 +826,7 @@
 
     <main style="padding: 14px;">
 
-      <!-- ===== TAB 1: HOME DASHBOARD (CLEAN & UNCLUTTERED v3.0.7) ===== -->
+      <!-- ===== TAB 1: HOME DASHBOARD (CLEAN & UNCLUTTERED v3.0.9) ===== -->
       <section id="tab-home">
         <div id="coach-rafa-reminder" class="card hidden" style="border-left: 4px solid var(--gold); background: #181612; padding: 12px 14px;"></div>
 
@@ -842,19 +842,37 @@
           <div id="home-today-box" class="subcard"></div>
         </div>
 
-        <!-- KPI Strip -->
-        <div class="grid-3 mb-3">
-          <div class="kpi">
-            <div class="kpi-num" id="kpi-sessions">0</div>
-            <div class="kpi-lbl">Sessions</div>
+        <!-- Compact Interactive Mat Pulse Bar (Less In-Your-Face, Tap to Work With) -->
+        <div class="card" style="padding: 10px 12px; margin-bottom: 12px;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center;">
+            <div style="cursor: pointer; padding: 4px; border-radius: 8px; background: var(--surface-2);" onclick="switchTab('diary'); setDiarySub('log');" title="Open Session History & Log">
+              <div style="font-size: 16px; font-weight: 900; color: var(--ink);" id="kpi-sessions">0</div>
+              <div style="font-size: 10px; font-weight: 700; color: var(--ink-sub); text-transform: uppercase;">Sessions ↗</div>
+            </div>
+            <div style="cursor: pointer; padding: 4px; border-radius: 8px; background: var(--surface-2);" onclick="toggleHomeQuickMoves()" title="Quick-Log Move Hits">
+              <div style="font-size: 16px; font-weight: 900; color: var(--tatami-hi);" id="kpi-total-hits">0</div>
+              <div style="font-size: 10px; font-weight: 700; color: var(--ink-sub); text-transform: uppercase;">Moves Hit ▾</div>
+            </div>
+            <div style="cursor: pointer; padding: 4px; border-radius: 8px; background: var(--surface-2);" onclick="toggleHomeQuickWeek()" title="Toggle This Week's Classes">
+              <div style="font-size: 16px; font-weight: 900; color: var(--gold);" id="kpi-week-done">0/7</div>
+              <div style="font-size: 10px; font-weight: 700; color: var(--ink-sub); text-transform: uppercase;">Week Plan ▾</div>
+            </div>
           </div>
-          <div class="kpi">
-            <div class="kpi-num" id="kpi-total-hits">0</div>
-            <div class="kpi-lbl">Moves Hit</div>
+          <!-- Inline Quick-Interact Drawer for Moves Hit -->
+          <div id="home-quick-moves-drawer" class="hidden mt-2 pt-2" style="border-top: 1px solid var(--border);">
+            <div class="row-between mb-1">
+              <span class="eyebrow" style="color: var(--tatami-hi);">Quick +1 Move Hit</span>
+              <button type="button" class="btn btn-sm btn-ghost" style="padding: 2px 7px; font-size: 10px;" onclick="switchTab('positions')">All Moves →</button>
+            </div>
+            <div id="home-quick-moves-list" style="display: grid; gap: 5px;"></div>
           </div>
-          <div class="kpi">
-            <div class="kpi-num" id="kpi-week-done">0/7</div>
-            <div class="kpi-lbl">Week Plan</div>
+          <!-- Inline Quick-Interact Drawer for Week Plan -->
+          <div id="home-quick-week-drawer" class="hidden mt-2 pt-2" style="border-top: 1px solid var(--border);">
+            <div class="row-between mb-1">
+              <span class="eyebrow" style="color: var(--gold);">Tap Any Day to Check Off</span>
+              <button type="button" class="btn btn-sm btn-ghost" style="padding: 2px 7px; font-size: 10px;" onclick="switchTab('diary'); setDiarySub('timetable');">Full Timetable →</button>
+            </div>
+            <div id="home-quick-week-list" style="display: grid; gap: 4px;"></div>
           </div>
         </div>
 
@@ -935,7 +953,7 @@
         <div id="moves-list"></div>
       </section>
 
-      <!-- ===== TAB 3: DIARY, COACHES & TIMETABLE (ORGANIZED SUB-VIEWS v3.0.7) ===== -->
+      <!-- ===== TAB 3: DIARY, COACHES & TIMETABLE (ORGANIZED SUB-VIEWS v3.0.9) ===== -->
       <section id="tab-diary" class="hidden">
         <div class="pill-strip mb-3">
           <button type="button" class="pill on" id="dsub-btn-log" onclick="setDiarySub('log',this)">✍️ Log Roll & History</button>
@@ -1164,6 +1182,8 @@
             <button type="button" class="btn btn-tatami btn-block mb-3" onclick="importTeammateSync()">+ Add Teammate Card</button>
             <div id="teammates-roster-list"></div>
           </div>
+
+          <div class="card" id="future-platform-framework-box"></div>
         </div>
 
         <div id="tool-belts" class="hidden">
@@ -1255,7 +1275,7 @@
           </div>
         </div>
       </section>
-      <!-- ===== TAB 6: ACADEMY CURRICULUM & BEGINNER ROADMAP (v3.0.7) ===== -->
+      <!-- ===== TAB 6: ACADEMY CURRICULUM & BEGINNER ROADMAP (v3.0.9) ===== -->
       <section id="tab-academy" class="hidden">
         <div class="academy-hero">
           <div class="row-between mb-1">
@@ -1542,7 +1562,7 @@
     </svg>`;
 
 
-    // ==================== DIGITSU-GRADE ANATOMICAL 3D GRAPPLING & DRILL ENGINE (v3.0.7) ====================
+    // ==================== DIGITSU-GRADE ANATOMICAL 3D GRAPPLING & DRILL ENGINE (v3.0.9) ====================
     let active3DAnimId = null;
     let viewer3DState = {
       yaw: 0.58,
@@ -1612,602 +1632,522 @@
       return frames[0];
     }
 
-    // 4-Phase Biomechanical Keyframe Library — White Belt Basics & Core Positions (v3.0.7)
+    // 4-Phase Biomechanical Keyframe Library — Fixed Mat Grounding & Joint Geometry (v3.0.9)
+    // Coordinate system: Y=0 is mat surface. Supine pelvis center at Y=0.22; seated/kneeling pelvis at Y=0.38; standing pelvis at Y=0.92.
+    // Default limb rest poses included in every frame so no joint ever snaps or carries stale rotations.
+    const BASE_SUPINE_UKE = {
+      uPos: [0.05, 0.22, 0.0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
+      uLSh: [0.12, 0, 1.25], uLEl: [-0.55, 0, 0], uRSh: [-0.18, 0, -1.35], uREl: [-0.75, 0, 0],
+      uLHip: [-0.28, 0, -0.15], uLKnee: [0.42, 0, 0], uRHip: [-0.28, 0, 0.15], uRKnee: [0.42, 0, 0]
+    };
+    const BASE_GUARD_TORI = {
+      tPos: [-0.34, 0.22, 0.0], tRot: [0, 0, -1.42], tTorso: [0.18, 0, 0],
+      tLSh: [-1.15, 0.22, 0.2], tLEl: [-1.15, 0, 0], tRSh: [-1.15, -0.22, -0.2], tREl: [-1.15, 0, 0],
+      tLHip: [-1.45, 0, -0.22], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
+    };
+    const BASE_KNEEL_UKE = {
+      uPos: [0.28, 0.38, 0.0], uRot: [0, -1.57, 0], uTorso: [0.42, 0, 0],
+      uLSh: [-0.85, 0, 0.22], uLEl: [-1.1, 0, 0], uRSh: [-0.85, 0, -0.22], uREl: [-1.1, 0, 0],
+      uLHip: [-0.4, 0, -0.18], uLKnee: [1.55, 0, 0], uRHip: [-0.4, 0, 0.18], uRKnee: [1.55, 0, 0]
+    };
+    const BASE_STAND_PAIR = {
+      uPos: [0.36, 0.92, 0.0], uRot: [0, -1.57, 0], uTorso: [0.12, 0, 0],
+      uLSh: [-0.95, 0.2, 0.18], uLEl: [-0.9, 0, 0], uRSh: [-0.95, -0.2, -0.18], uREl: [-0.9, 0, 0],
+      uLHip: [-0.15, 0, -0.12], uLKnee: [0.22, 0, 0], uRHip: [-0.15, 0, 0.12], uRKnee: [0.22, 0, 0],
+      tPos: [-0.36, 0.92, 0.0], tRot: [0, 1.57, 0], tTorso: [0.15, 0, 0],
+      tLSh: [-1.1, 0.22, 0.18], tLEl: [-0.95, 0, 0], tRSh: [-1.1, -0.22, -0.18], tREl: [-0.95, 0, 0],
+      tLHip: [-0.18, 0, -0.12], tLKnee: [0.25, 0, 0], tRHip: [-0.18, 0, 0.12], tRKnee: [0.25, 0, 0]
+    };
+
+    function kfFrame(t, label, overrides) {
+      return Object.assign({ t, label }, BASE_SUPINE_UKE, BASE_GUARD_TORI, overrides);
+    }
+
     const TECHNIQUE_KEYFRAMES = {
       rev_triangle: {
         defaultCam: { yaw: 0.48, pitch: 0.64 },
         frames: [
-          { t: 0.00, label: "1/4 • Top Side Control Chest Pin & Far Arm Control",
-            uPos: [0.02, 0.16, 0.04], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [0.15, 0, 1.3], uLEl: [-0.45, 0, 0], uRSh: [-0.25, 0, -1.4], uREl: [-0.85, 0, 0],
-            uLHip: [-0.22, 0, -0.14], uLKnee: [0.32, 0, 0], uRHip: [-0.28, 0, 0.14], uRKnee: [0.38, 0, 0],
-            tPos: [-0.12, 0.34, -0.34], tRot: [0.42, 0.15, -0.15], tTorso: [0.48, -0.22, 0],
-            tLSh: [-1.18, 0.35, 0.25], tLEl: [-1.1, 0, 0], tRSh: [-1.25, -0.32, -0.22], tREl: [-1.15, 0, 0],
-            tLHip: [-1.42, -0.35, -0.35], tLKnee: [1.82, 0, 0], tRHip: [-1.05, 0.28, 0.38], tRKnee: [1.72, 0, 0]
-          },
-          { t: 0.33, label: "2/4 • Switch Hips & Step Top Leg Over Uke's Head",
-            uPos: [0.02, 0.16, 0.04], uRot: [0, 0.12, 1.57], uTorso: [0, 0.12, 0],
-            uLSh: [0.2, 0, 1.35], uLEl: [-0.55, 0, 0], uRSh: [-0.35, 0, -1.48], uREl: [-0.6, 0, 0],
-            uLHip: [-0.28, 0, -0.18], uLKnee: [0.4, 0, 0], uRHip: [-0.24, 0, 0.18], uRKnee: [0.35, 0, 0],
-            tPos: [0.16, 0.32, -0.24], tRot: [0.32, 1.08, -0.38], tTorso: [0.42, -0.35, 0],
-            tLSh: [-1.25, 0.22, 0.2], tLEl: [-1.18, 0, 0], tRSh: [-1.12, -0.38, -0.2], tREl: [-1.05, 0, 0],
-            tLHip: [-1.78, -0.18, -0.22], tLKnee: [1.38, 0, 0], tRHip: [-0.85, 0.45, 0.42], tRKnee: [1.62, 0, 0]
-          },
-          { t: 0.67, label: "3/4 • Thread Bottom Shin Behind Neck & Roll to Hip",
-            uPos: [0.04, 0.17, 0.06], uRot: [0, 0.32, 1.48], uTorso: [0.1, 0.22, 0],
-            uLSh: [0.22, 0, 1.25], uLEl: [-0.75, 0, 0], uRSh: [-0.55, 0, -1.55], uREl: [-0.45, 0, 0],
-            uLHip: [-0.32, 0, -0.18], uLKnee: [0.5, 0, 0], uRHip: [-0.28, 0, 0.18], uRKnee: [0.42, 0, 0],
-            tPos: [0.08, 0.21, 0.24], tRot: [-0.14, 2.05, -1.25], tTorso: [0.34, 0.2, 0],
-            tLSh: [-1.35, 0.12, 0.15], tLEl: [-1.28, 0, 0], tRSh: [-1.22, -0.22, -0.15], tREl: [-1.25, 0, 0],
-            tLHip: [-1.85, 0.15, -0.15], tLKnee: [1.32, 0, 0], tRHip: [-1.65, -0.45, 0.32], tRKnee: [1.15, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Locked Reverse Triangle Figure-4 & Carotid Squeeze",
-            uPos: [0.04, 0.18, 0.08], uRot: [0, 0.38, 1.42], uTorso: [0.14, 0.28, 0],
-            uLSh: [0.25, 0, 1.18], uLEl: [-0.85, 0, 0], uRSh: [-0.65, 0, -1.58], uREl: [-0.35, 0, 0],
-            uLHip: [-0.36, 0, -0.22], uLKnee: [0.6, 0, 0], uRHip: [-0.32, 0, 0.22], uRKnee: [0.5, 0, 0],
-            tPos: [0.02, 0.2, 0.32], tRot: [-0.2, 2.35, -1.38], tTorso: [0.38, 0.25, 0],
-            tLSh: [-1.45, 0.15, 0.18], tLEl: [-1.38, 0, 0], tRSh: [-1.35, -0.25, -0.18], tREl: [-1.42, 0, 0],
-            tLHip: [-1.92, 0.22, -0.12], tLKnee: [1.55, 0, 0], tRHip: [-1.82, -0.52, 0.28], tRKnee: [1.48, 0, 0]
-          }
+          kfFrame(0.00, "1/4 • Top Side Control Chest Pin & Far Arm Control", {
+            tPos: [-0.12, 0.36, -0.34], tRot: [0.38, 0.12, -0.12], tTorso: [0.48, -0.2, 0],
+            tLHip: [-1.35, -0.3, -0.32], tLKnee: [1.75, 0, 0], tRHip: [-1.05, 0.25, 0.35], tRKnee: [1.68, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Switch Hips & Step Top Leg Over Uke's Head", {
+            uRot: [0, 0.12, 1.57], uTorso: [0, 0.12, 0],
+            tPos: [0.14, 0.34, -0.22], tRot: [0.28, 1.05, -0.35], tTorso: [0.42, -0.32, 0],
+            tLHip: [-1.72, -0.18, -0.2], tLKnee: [1.35, 0, 0], tRHip: [-0.88, 0.42, 0.38], tRKnee: [1.58, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Thread Bottom Shin Behind Neck & Roll to Hip", {
+            uPos: [0.05, 0.22, 0.04], uRot: [0, 0.28, 1.48], uTorso: [0.1, 0.22, 0],
+            tPos: [0.06, 0.24, 0.24], tRot: [-0.12, 2.02, -1.22], tTorso: [0.34, 0.18, 0],
+            tLHip: [-1.82, 0.15, -0.15], tLKnee: [1.32, 0, 0], tRHip: [-1.62, -0.42, 0.3], tRKnee: [1.18, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Locked Reverse Triangle Figure-4 & Carotid Squeeze", {
+            uPos: [0.05, 0.22, 0.06], uRot: [0, 0.35, 1.44], uTorso: [0.14, 0.26, 0],
+            tPos: [0.02, 0.23, 0.3], tRot: [-0.18, 2.3, -1.35], tTorso: [0.38, 0.24, 0],
+            tLHip: [-1.88, 0.22, -0.12], tLKnee: [1.55, 0, 0], tRHip: [-1.78, -0.48, 0.26], tRKnee: [1.45, 0, 0]
+          })
         ]
       },
       kimura: {
         defaultCam: { yaw: 2.32, pitch: 0.52 },
         frames: [
-          { t: 0.00, label: "1/4 • Pin Wrist to Mat & Isolate Elbow at 90°",
-            uPos: [0.1, 0.16, 0.06], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [0.1, 0, 1.25], uLEl: [-0.5, 0, 0], uRSh: [0.15, 0, -1.45], uREl: [1.57, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.14, 0.33, -0.44], tRot: [0.25, -0.1, 0], tTorso: [0.52, -0.15, 0],
-            tLSh: [-1.1, -0.25, 0.2], tLEl: [-1.0, 0, 0], tRSh: [-1.15, 0.25, -0.2], tREl: [-0.95, 0, 0],
-            tLHip: [-0.25, 0, -0.2], tLKnee: [1.65, 0, 0], tRHip: [-0.25, 0, 0.2], tRKnee: [1.65, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Lock Figure-4 Thumbless Grip & Step Over Head",
-            uPos: [0.1, 0.17, 0.06], uRot: [0, 0.12, 1.52], uTorso: [0, 0.1, 0],
-            uLSh: [0.15, 0, 1.2], uLEl: [-0.6, 0, 0], uRSh: [-0.15, 0, -1.48], uREl: [1.57, 0, 0],
-            uLHip: [-0.3, 0, -0.15], uLKnee: [0.4, 0, 0], uRHip: [-0.3, 0, 0.15], uRKnee: [0.4, 0, 0],
-            tPos: [-0.12, 0.33, -0.42], tRot: [0.2, -0.22, 0], tTorso: [0.56, -0.25, 0],
-            tLSh: [-1.18, -0.3, 0.22], tLEl: [-1.1, 0, 0], tRSh: [-1.22, 0.2, -0.18], tREl: [-0.9, 0, 0],
-            tLHip: [-0.2, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.65, 0.35, 0.35], tRKnee: [1.55, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Turn Uke Onto Side & Lift Elbow Off Mat",
-            uPos: [0.1, 0.18, 0.06], uRot: [0, 0.28, 1.32], uTorso: [0.08, 0.22, 0],
-            uLSh: [0.2, 0, 1.15], uLEl: [-0.7, 0, 0], uRSh: [-0.72, 0, -1.52], uREl: [1.57, 0, 0],
-            uLHip: [-0.35, 0, -0.2], uLKnee: [0.5, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [0.5, 0, 0],
-            tPos: [-0.1, 0.33, -0.42], tRot: [0.18, -0.32, 0], tTorso: [0.58, -0.35, 0],
-            tLSh: [-1.28, -0.35, 0.25], tLEl: [-1.15, 0, 0], tRSh: [-1.32, 0.18, -0.15], tREl: [-0.85, 0, 0],
-            tLHip: [-0.2, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.85, 0.45, 0.4], tRKnee: [1.55, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Drive Wrist Behind Uke's Back for Kimura Finish",
-            uPos: [0.1, 0.19, 0.06], uRot: [0, 0.35, 1.25], uTorso: [0.12, 0.28, 0],
-            uLSh: [0.25, 0, 1.1], uLEl: [-0.8, 0, 0], uRSh: [-1.05, 0, -1.55], uREl: [1.57, 0, 0],
-            uLHip: [-0.4, 0, -0.2], uLKnee: [0.55, 0, 0], uRHip: [-0.4, 0, 0.2], uRKnee: [0.55, 0, 0],
-            tPos: [-0.08, 0.33, -0.42], tRot: [0.15, -0.38, 0], tTorso: [0.6, -0.42, 0],
-            tLSh: [-1.35, -0.38, 0.25], tLEl: [-1.2, 0, 0], tRSh: [-1.38, 0.15, -0.15], tREl: [-0.82, 0, 0],
-            tLHip: [-0.2, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.95, 0.5, 0.42], tRKnee: [1.55, 0, 0]
-          }
+          kfFrame(0.00, "1/4 • Pin Wrist to Mat & Isolate Elbow at 90°", {
+            uPos: [0.08, 0.22, 0.05], uRSh: [0.15, 0, -1.45], uREl: [1.57, 0, 0],
+            tPos: [-0.12, 0.36, -0.42], tRot: [0.25, -0.1, 0], tTorso: [0.52, -0.15, 0],
+            tLHip: [-0.3, 0, -0.22], tLKnee: [1.62, 0, 0], tRHip: [-0.3, 0, 0.22], tRKnee: [1.62, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Lock Figure-4 Thumbless Grip & Step Over Head", {
+            uPos: [0.08, 0.22, 0.05], uRot: [0, 0.12, 1.52], uRSh: [-0.15, 0, -1.48], uREl: [1.57, 0, 0],
+            tPos: [-0.1, 0.36, -0.4], tRot: [0.2, -0.22, 0], tTorso: [0.56, -0.25, 0],
+            tLHip: [-0.25, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.65, 0.32, 0.32], tRKnee: [1.55, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Turn Uke Onto Side & Lift Elbow Off Mat", {
+            uPos: [0.08, 0.22, 0.05], uRot: [0, 0.26, 1.35], uTorso: [0.08, 0.2, 0], uRSh: [-0.72, 0, -1.52], uREl: [1.57, 0, 0],
+            tPos: [-0.08, 0.36, -0.4], tRot: [0.18, -0.32, 0], tTorso: [0.58, -0.34, 0],
+            tLHip: [-0.25, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.85, 0.42, 0.38], tRKnee: [1.55, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Drive Wrist Behind Uke's Back for Kimura Finish", {
+            uPos: [0.08, 0.22, 0.05], uRot: [0, 0.32, 1.28], uTorso: [0.12, 0.26, 0], uRSh: [-1.02, 0, -1.55], uREl: [1.57, 0, 0],
+            tPos: [-0.06, 0.36, -0.4], tRot: [0.15, -0.38, 0], tTorso: [0.6, -0.4, 0],
+            tLHip: [-0.25, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.92, 0.48, 0.4], tRKnee: [1.55, 0, 0]
+          })
         ]
       },
       americana: {
         defaultCam: { yaw: 0.42, pitch: 0.56 },
         frames: [
-          { t: 0.00, label: "1/4 • Heavy Side Control Chest Pin",
-            uPos: [0.06, 0.16, 0.05], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [0.1, 0, 1.2], uLEl: [-0.7, 0, 0], uRSh: [-0.2, 0, -1.35], uREl: [-1.1, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.1, 0.34, -0.36], tRot: [0.35, 0, 0], tTorso: [0.55, -0.15, 0],
-            tLSh: [-1.15, 0.25, 0.2], tLEl: [-1.1, 0, 0], tRSh: [-1.2, -0.25, -0.2], tREl: [-1.05, 0, 0],
-            tLHip: [-0.25, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.25, 0, 0.25], tRKnee: [1.65, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Pin Bent Wrist to Mat & Thread Forearm Under Elbow",
-            uPos: [0.06, 0.16, 0.05], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [0.1, 0, 1.2], uLEl: [-0.7, 0, 0], uRSh: [-0.65, 0, -1.52], uREl: [-1.57, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.08, 0.33, -0.34], tRot: [0.38, 0.05, 0], tTorso: [0.6, -0.18, 0],
+          kfFrame(0.00, "1/4 • Heavy Side Control Chest Pin", {
+            tPos: [-0.1, 0.36, -0.35], tRot: [0.35, 0, 0], tTorso: [0.55, -0.15, 0],
+            tLHip: [-0.3, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.3, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Pin Bent Wrist to Mat & Thread Forearm Under Elbow", {
+            uRSh: [-0.65, 0, -1.52], uREl: [-1.57, 0, 0],
+            tPos: [-0.08, 0.35, -0.33], tRot: [0.38, 0.05, 0], tTorso: [0.6, -0.18, 0],
             tLSh: [-1.25, 0.3, 0.25], tLEl: [-1.25, 0, 0], tRSh: [-1.25, -0.3, -0.25], tREl: [-1.25, 0, 0],
-            tLHip: [-0.22, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.22, 0, 0.25], tRKnee: [1.65, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Lock Thumbless Figure-4 & Drag Wrist Toward Hip",
-            uPos: [0.06, 0.16, 0.05], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [0.1, 0, 1.2], uLEl: [-0.7, 0, 0], uRSh: [-0.35, 0, -1.55], uREl: [-1.57, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.06, 0.31, -0.34], tRot: [0.42, 0.08, 0], tTorso: [0.65, -0.2, 0],
+            tLHip: [-0.28, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.28, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Lock Thumbless Figure-4 & Drag Wrist Toward Hip", {
+            uRSh: [-0.35, 0, -1.55], uREl: [-1.57, 0, 0],
+            tPos: [-0.06, 0.34, -0.32], tRot: [0.42, 0.08, 0], tTorso: [0.64, -0.2, 0],
             tLSh: [-1.3, 0.35, 0.28], tLEl: [-1.35, 0, 0], tRSh: [-1.3, -0.35, -0.28], tREl: [-1.35, 0, 0],
-            tLHip: [-0.2, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.2, 0, 0.25], tRKnee: [1.65, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Elevate Elbow While Keeping Knuckles Pinned (Americana Tap)",
-            uPos: [0.06, 0.16, 0.05], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [0.1, 0, 1.2], uLEl: [-0.7, 0, 0], uRSh: [-0.15, -0.25, -1.57], uREl: [-1.57, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.05, 0.3, -0.33], tRot: [0.44, 0.1, 0], tTorso: [0.68, -0.22, 0],
+            tLHip: [-0.25, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.25, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Elevate Elbow While Keeping Knuckles Pinned (Americana Tap)", {
+            uRSh: [-0.15, -0.25, -1.57], uREl: [-1.57, 0, 0],
+            tPos: [-0.05, 0.34, -0.32], tRot: [0.44, 0.1, 0], tTorso: [0.68, -0.22, 0],
             tLSh: [-1.35, 0.38, 0.3], tLEl: [-1.42, 0, 0], tRSh: [-1.35, -0.38, -0.3], tREl: [-1.42, 0, 0],
-            tLHip: [-0.18, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.18, 0, 0.25], tRKnee: [1.65, 0, 0]
-          }
+            tLHip: [-0.25, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.25, 0, 0.25], tRKnee: [1.62, 0, 0]
+          })
         ]
       },
       armbar: {
         defaultCam: { yaw: 0.62, pitch: 0.52 },
         frames: [
-          { t: 0.00, label: "1/4 • Climb to S-Mount & Isolate Near Arm",
-            uPos: [0.15, 0.16, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [-0.15, 0, -1.35], uLEl: [-0.6, 0, 0], uRSh: [0.15, 0, 1.3], uREl: [-0.7, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [0.05, 0.41, -0.12], tRot: [0.2, 0.35, 0], tTorso: [0.35, 0, 0],
-            tLSh: [-1.1, 0.2, 0.2], tLEl: [-1.1, 0, 0], tRSh: [-1.1, -0.2, -0.2], tREl: [-1.1, 0, 0],
-            tLHip: [-0.65, 0, -0.55], tLKnee: [1.65, 0, 0], tRHip: [-0.85, 0.3, 0.55], tRKnee: [1.75, 0, 0]
-          },
-          { t: 0.40, label: "2/4 • Pass Top Leg Over Face & Hug Wrist",
-            uPos: [0.15, 0.16, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [-0.2, 0, -1.45], uLEl: [-0.25, 0, 0], uRSh: [0.15, 0, 1.3], uREl: [-0.7, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.08, 0.35, -0.05], tRot: [0.1, 0.85, -0.55], tTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Climb to S-Mount & Isolate Near Arm", {
+            uPos: [0.15, 0.22, 0], uLSh: [-0.15, 0, -1.35], uLEl: [-0.55, 0, 0],
+            tPos: [0.05, 0.42, -0.1], tRot: [0.18, 0.35, 0], tTorso: [0.35, 0, 0],
+            tLHip: [-0.65, 0, -0.52], tLKnee: [1.62, 0, 0], tRHip: [-0.85, 0.28, 0.52], tRKnee: [1.72, 0, 0]
+          }),
+          kfFrame(0.40, "2/4 • Pass Top Leg Over Face & Hug Wrist", {
+            uPos: [0.15, 0.22, 0], uLSh: [-0.2, 0, -1.45], uLEl: [-0.25, 0, 0],
+            tPos: [-0.08, 0.36, -0.04], tRot: [0.08, 0.85, -0.55], tTorso: [0.15, 0, 0],
             tLSh: [-1.25, 0.15, 0.15], tLEl: [-1.35, 0, 0], tRSh: [-1.25, -0.15, -0.15], tREl: [-1.35, 0, 0],
-            tLHip: [-1.55, 0, -0.2], tLKnee: [1.35, 0, 0], tRHip: [-1.45, 0, 0.2], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.72, label: "3/4 • Fall Back With Knees Pinched Tightly",
-            uPos: [0.18, 0.16, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [-0.2, 0, -1.48], uLEl: [-0.1, 0, 0], uRSh: [0.15, 0, 1.3], uREl: [-0.7, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.26, 0.19, 0], tRot: [0, 1.57, -1.42], tTorso: [0.1, 0, 0],
+            tLHip: [-1.52, 0, -0.18], tLKnee: [1.35, 0, 0], tRHip: [-1.42, 0, 0.18], tRKnee: [1.42, 0, 0]
+          }),
+          kfFrame(0.72, "3/4 • Fall Back With Knees Pinched Tightly", {
+            uPos: [0.18, 0.22, 0], uLSh: [-0.2, 0, -1.48], uLEl: [-0.1, 0, 0],
+            tPos: [-0.26, 0.22, 0], tRot: [0, 1.57, -1.42], tTorso: [0.1, 0, 0],
             tLSh: [-1.3, 0.1, 0.1], tLEl: [-1.45, 0, 0], tRSh: [-1.3, -0.1, -0.1], tREl: [-1.45, 0, 0],
-            tLHip: [-1.62, 0, -0.12], tLKnee: [1.25, 0, 0], tRHip: [-1.62, 0, 0.12], tRKnee: [1.25, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Bridge Hips & Hyperextend Elbow Fulcrum",
-            uPos: [0.18, 0.16, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLSh: [-0.2, 0, -1.52], uLEl: [0.05, 0, 0], uRSh: [0.15, 0, 1.3], uREl: [-0.7, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [-0.28, 0.33, 0], tRot: [0, 1.57, -1.52], tTorso: [0.15, 0, 0],
+            tLHip: [-1.58, 0, -0.12], tLKnee: [1.28, 0, 0], tRHip: [-1.58, 0, 0.12], tRKnee: [1.28, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Bridge Hips & Hyperextend Elbow Fulcrum", {
+            uPos: [0.18, 0.22, 0], uLSh: [-0.2, 0, -1.52], uLEl: [0.05, 0, 0],
+            tPos: [-0.28, 0.34, 0], tRot: [0, 1.57, -1.52], tTorso: [0.15, 0, 0],
             tLSh: [-1.35, 0.1, 0.1], tLEl: [-1.5, 0, 0], tRSh: [-1.35, -0.1, -0.1], tREl: [-1.5, 0, 0],
-            tLHip: [-1.55, 0, -0.1], tLKnee: [1.25, 0, 0], tRHip: [-1.55, 0, 0.1], tRKnee: [1.25, 0, 0]
-          }
+            tLHip: [-1.52, 0, -0.1], tLKnee: [1.28, 0, 0], tRHip: [-1.52, 0, 0.1], tRKnee: [1.28, 0, 0]
+          })
         ]
       },
       rnc: {
         defaultCam: { yaw: 2.55, pitch: 0.48 },
         frames: [
-          { t: 0.00, label: "1/4 • Seatbelt Control & Both Hooks In",
-            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Seatbelt Control & Both Hooks In", {
+            uPos: [0, 0.25, 0.22], uRot: [0, 0, 0], uTorso: [0.15, 0, 0],
             uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0, 0.24, -0.22], tRot: [0, 0, 0], tTorso: [0.1, 0, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0, 0.26, -0.22], tRot: [0, 0, 0], tTorso: [0.1, 0, 0],
             tLSh: [-1.1, 0.35, 0.3], tLEl: [-1.3, 0, 0], tRSh: [-1.2, -0.3, -0.25], tREl: [-1.4, 0, 0],
-            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Hand-Fight & Slide Choking Arm Under Chin",
-            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.18, 0, 0],
+            tLHip: [-1.42, -0.35, -0.35], tLKnee: [1.35, 0, 0], tRHip: [-1.42, 0.35, 0.35], tRKnee: [1.35, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Hand-Fight & Slide Choking Arm Under Chin", {
+            uPos: [0, 0.25, 0.22], uRot: [0, 0, 0], uTorso: [0.18, 0, 0],
             uLSh: [-0.7, 0.2, 0.25], uLEl: [-1.1, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0, 0.24, -0.22], tRot: [0, 0, 0], tTorso: [0.12, 0.08, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0, 0.26, -0.22], tRot: [0, 0, 0], tTorso: [0.12, 0.08, 0],
             tLSh: [-1.2, 0.3, 0.35], tLEl: [-1.4, 0, 0], tRSh: [-1.35, -0.42, -0.3], tREl: [-1.85, 0, 0],
-            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Lock Hand on Bicep & Hide Top Hand Behind Head",
-            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.2, 0, 0],
+            tLHip: [-1.42, -0.35, -0.35], tLKnee: [1.35, 0, 0], tRHip: [-1.42, 0.35, 0.35], tRKnee: [1.35, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Lock Hand on Bicep & Hide Top Hand Behind Head", {
+            uPos: [0, 0.25, 0.22], uRot: [0, 0, 0], uTorso: [0.2, 0, 0],
             uLSh: [-0.7, 0.2, 0.25], uLEl: [-1.1, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0, 0.24, -0.22], tRot: [0, 0, 0], tTorso: [0.14, 0.1, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0, 0.26, -0.22], tRot: [0, 0, 0], tTorso: [0.14, 0.1, 0],
             tLSh: [-1.52, 0.35, 0.42], tLEl: [-1.75, 0, 0], tRSh: [-1.38, -0.45, -0.32], tREl: [-1.95, 0, 0],
-            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Rotational Shoulder Squeeze & Finish",
-            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.24, 0, 0],
+            tLHip: [-1.42, -0.35, -0.35], tLKnee: [1.35, 0, 0], tRHip: [-1.42, 0.35, 0.35], tRKnee: [1.35, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Rotational Shoulder Squeeze & Finish", {
+            uPos: [0, 0.25, 0.22], uRot: [0, 0, 0], uTorso: [0.24, 0, 0],
             uLSh: [-0.7, 0.2, 0.25], uLEl: [-1.1, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0, 0.24, -0.21], tRot: [0, 0, 0], tTorso: [0.16, 0.12, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0, 0.26, -0.21], tRot: [0, 0, 0], tTorso: [0.16, 0.12, 0],
             tLSh: [-1.58, 0.38, 0.45], tLEl: [-1.82, 0, 0], tRSh: [-1.42, -0.48, -0.35], tREl: [-2.05, 0, 0],
-            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
-          }
+            tLHip: [-1.42, -0.35, -0.35], tLKnee: [1.35, 0, 0], tRHip: [-1.42, 0.35, 0.35], tRKnee: [1.35, 0, 0]
+          })
         ]
       },
       triangle: {
         defaultCam: { yaw: 0.58, pitch: 0.54 },
         frames: [
-          { t: 0.00, label: "1/4 • Closed Guard Posture Break & One Arm In",
-            uPos: [0.26, 0.35, 0], uRot: [0, -1.57, 0], uTorso: [0.42, 0, 0],
-            uLSh: [-0.85, 0, 0.25], uLEl: [-1.1, 0, 0], uRSh: [-0.95, 0, -0.25], uREl: [-1.2, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.34, 0.2, 0], tRot: [0, 0, -1.35], tTorso: [0.15, 0, 0],
-            tLSh: [-1.15, 0.2, 0.2], tLEl: [-1.2, 0, 0], tRSh: [-1.15, -0.2, -0.2], tREl: [-1.2, 0, 0],
-            tLHip: [-1.45, 0, -0.22], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Shoot Hips Up & Clamp Shin Behind Neck",
-            uPos: [0.26, 0.34, 0], uRot: [0, -1.57, 0.12], uTorso: [0.55, 0, 0],
-            uLSh: [-0.9, 0, 0.2], uLEl: [-1.2, 0, 0], uRSh: [-0.9, 0, -0.2], uREl: [-1.2, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.28, 0.24, 0.04], tRot: [0.12, 0.25, -1.45], tTorso: [0.25, 0, 0],
-            tLSh: [-1.25, 0.15, 0.15], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.15, -0.15], tREl: [-1.3, 0, 0],
-            tLHip: [-1.78, 0.2, -0.12], tLKnee: [1.75, 0, 0], tRHip: [-1.52, -0.2, 0.12], tRKnee: [1.55, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Lock Figure-4 Behind Knee & Drag Arm Across",
-            uPos: [0.26, 0.33, 0], uRot: [0, -1.57, 0.18], uTorso: [0.65, 0, 0],
-            uLSh: [-0.85, 0, 0.15], uLEl: [-1.25, 0, 0], uRSh: [-0.85, 0, -0.15], uREl: [-1.25, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.24, 0.23, 0.1], tRot: [0.22, 0.58, -1.48], tTorso: [0.3, 0.12, 0],
-            tLSh: [-1.3, 0.2, 0.2], tLEl: [-1.35, 0, 0], tRSh: [-1.3, -0.2, -0.2], tREl: [-1.35, 0, 0],
-            tLHip: [-1.88, 0.28, -0.08], tLKnee: [1.85, 0, 0], tRHip: [-1.68, -0.28, 0.08], tRKnee: [1.65, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Cut 45° Angle, Pull Head Down & Squeeze",
-            uPos: [0.26, 0.32, 0], uRot: [0, -1.57, 0.22], uTorso: [0.72, 0, 0],
-            uLSh: [-0.8, 0, 0.15], uLEl: [-1.3, 0, 0], uRSh: [-0.8, 0, -0.15], uREl: [-1.3, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.22, 0.22, 0.14], tRot: [0.28, 0.78, -1.5], tTorso: [0.35, 0.18, 0],
-            tLSh: [-1.35, 0.25, 0.2], tLEl: [-1.4, 0, 0], tRSh: [-1.35, -0.25, -0.2], tREl: [-1.4, 0, 0],
-            tLHip: [-1.92, 0.32, -0.06], tLKnee: [1.92, 0, 0], tRHip: [-1.75, -0.32, 0.06], tRKnee: [1.72, 0, 0]
-          }
+          kfFrame(0.00, "1/4 • Closed Guard Posture Break & One Arm In", Object.assign({}, BASE_KNEEL_UKE, BASE_GUARD_TORI)),
+          kfFrame(0.35, "2/4 • Shoot Hips Up & Clamp Shin Behind Neck", Object.assign({}, BASE_KNEEL_UKE, {
+            uRot: [0, -1.57, 0.1], uTorso: [0.55, 0, 0],
+            tPos: [-0.28, 0.25, 0.04], tRot: [0.12, 0.25, -1.45], tTorso: [0.25, 0, 0],
+            tLHip: [-1.75, 0.2, -0.12], tLKnee: [1.72, 0, 0], tRHip: [-1.52, -0.2, 0.12], tRKnee: [1.55, 0, 0]
+          })),
+          kfFrame(0.70, "3/4 • Lock Figure-4 Behind Knee & Drag Arm Across", Object.assign({}, BASE_KNEEL_UKE, {
+            uRot: [0, -1.57, 0.15], uTorso: [0.65, 0, 0],
+            tPos: [-0.24, 0.24, 0.1], tRot: [0.22, 0.55, -1.48], tTorso: [0.3, 0.12, 0],
+            tLHip: [-1.85, 0.26, -0.08], tLKnee: [1.82, 0, 0], tRHip: [-1.66, -0.26, 0.08], tRKnee: [1.62, 0, 0]
+          })),
+          kfFrame(1.00, "4/4 • Cut 45° Angle, Pull Head Down & Squeeze", Object.assign({}, BASE_KNEEL_UKE, {
+            uRot: [0, -1.57, 0.2], uTorso: [0.72, 0, 0],
+            tPos: [-0.22, 0.24, 0.14], tRot: [0.26, 0.75, -1.5], tTorso: [0.35, 0.18, 0],
+            tLHip: [-1.9, 0.3, -0.06], tLKnee: [1.88, 0, 0], tRHip: [-1.72, -0.3, 0.06], tRKnee: [1.68, 0, 0]
+          }))
         ]
       },
       guillotine: {
         defaultCam: { yaw: 0.52, pitch: 0.52 },
         frames: [
-          { t: 0.00, label: "1/4 • Collar-Tie / Front Headlock Snap-Down",
-            uPos: [0.26, 0.36, 0], uRot: [0, -1.57, 0], uTorso: [0.52, 0, 0],
-            uLSh: [-0.9, 0, 0.2], uLEl: [-1.2, 0, 0], uRSh: [-0.9, 0, -0.2], uREl: [-1.2, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.32, 0.21, 0], tRot: [0, 0, -1.35], tTorso: [0.25, 0, 0],
-            tLSh: [-1.2, 0.25, 0.2], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.35, 0, 0],
-            tLHip: [-1.45, 0, -0.2], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.2], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Wrap Chin-Strap Wrist & Lock Support Hand",
-            uPos: [0.26, 0.35, 0], uRot: [0, -1.57, 0.1], uTorso: [0.62, 0, 0],
-            uLSh: [-0.95, 0, 0.15], uLEl: [-1.25, 0, 0], uRSh: [-0.95, 0, -0.15], uREl: [-1.25, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.28, 0.22, 0.04], tRot: [0.1, 0.2, -1.4], tTorso: [0.38, 0, 0],
-            tLSh: [-1.38, 0.3, 0.25], tLEl: [-1.65, 0, 0], tRSh: [-1.42, -0.3, -0.25], tREl: [-1.7, 0, 0],
-            tLHip: [-1.52, 0, -0.2], tLKnee: [1.52, 0, 0], tRHip: [-1.52, 0, 0.2], tRKnee: [1.52, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Hip Crunch & High-Elbow Neck Seal",
-            uPos: [0.26, 0.34, 0], uRot: [0, -1.57, 0.15], uTorso: [0.68, 0, 0],
-            uLSh: [-0.9, 0, 0.15], uLEl: [-1.3, 0, 0], uRSh: [-0.9, 0, -0.15], uREl: [-1.3, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.26, 0.21, 0.08], tRot: [0.18, 0.35, -1.42], tTorso: [0.52, 0.1, 0],
-            tLSh: [-1.45, 0.35, 0.3], tLEl: [-1.78, 0, 0], tRSh: [-1.48, -0.35, -0.3], tREl: [-1.82, 0, 0],
-            tLHip: [-1.58, 0, -0.2], tLKnee: [1.58, 0, 0], tRHip: [-1.58, 0, 0.2], tRKnee: [1.58, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Side-Bend Crunch & Guillotine Finish",
-            uPos: [0.26, 0.33, 0], uRot: [0, -1.57, 0.18], uTorso: [0.74, 0, 0],
-            uLSh: [-0.85, 0, 0.15], uLEl: [-1.3, 0, 0], uRSh: [-0.85, 0, -0.15], uREl: [-1.3, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.55, 0, 0],
-            tPos: [-0.24, 0.2, 0.1], tRot: [0.24, 0.45, -1.44], tTorso: [0.64, 0.15, 0],
-            tLSh: [-1.52, 0.38, 0.32], tLEl: [-1.85, 0, 0], tRSh: [-1.55, -0.38, -0.32], tREl: [-1.9, 0, 0],
-            tLHip: [-1.62, 0, -0.2], tLKnee: [1.62, 0, 0], tRHip: [-1.62, 0, 0.2], tRKnee: [1.62, 0, 0]
-          }
+          kfFrame(0.00, "1/4 • Collar-Tie / Front Headlock Snap-Down", Object.assign({}, BASE_KNEEL_UKE, {
+            uTorso: [0.55, 0, 0], tTorso: [0.28, 0, 0]
+          })),
+          kfFrame(0.35, "2/4 • Wrap Chin-Strap Wrist & Lock Support Hand", Object.assign({}, BASE_KNEEL_UKE, {
+            uTorso: [0.64, 0, 0], tPos: [-0.28, 0.24, 0.04], tRot: [0.1, 0.2, -1.42], tTorso: [0.38, 0, 0],
+            tLSh: [-1.38, 0.3, 0.25], tLEl: [-1.65, 0, 0], tRSh: [-1.42, -0.3, -0.25], tREl: [-1.7, 0, 0]
+          })),
+          kfFrame(0.70, "3/4 • Hip Crunch & High-Elbow Neck Seal", Object.assign({}, BASE_KNEEL_UKE, {
+            uTorso: [0.7, 0, 0], tPos: [-0.26, 0.23, 0.08], tRot: [0.18, 0.35, -1.45], tTorso: [0.52, 0.1, 0],
+            tLSh: [-1.45, 0.35, 0.3], tLEl: [-1.78, 0, 0], tRSh: [-1.48, -0.35, -0.3], tREl: [-1.82, 0, 0]
+          })),
+          kfFrame(1.00, "4/4 • Side-Bend Crunch & Guillotine Finish", Object.assign({}, BASE_KNEEL_UKE, {
+            uTorso: [0.75, 0, 0], tPos: [-0.24, 0.23, 0.1], tRot: [0.24, 0.45, -1.46], tTorso: [0.64, 0.15, 0],
+            tLSh: [-1.52, 0.38, 0.32], tLEl: [-1.85, 0, 0], tRSh: [-1.55, -0.38, -0.32], tREl: [-1.9, 0, 0]
+          }))
         ]
       },
       bowarrow: {
         defaultCam: { yaw: 2.52, pitch: 0.5 },
         frames: [
-          { t: 0.00, label: "1/4 • Seatbelt Control & Hooks Secured",
-            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Seatbelt Control & Hooks Secured", {
+            uPos: [0, 0.25, 0.22], uRot: [0, 0, 0], uTorso: [0.15, 0, 0],
             uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0, 0.24, -0.22], tRot: [0, 0, 0], tTorso: [0.1, 0, 0],
-            tLSh: [-1.1, 0.3, 0.25], tLEl: [-1.25, 0, 0], tRSh: [-1.15, -0.3, -0.25], tREl: [-1.3, 0, 0],
-            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Feed Deep Cross-Collar Grip Behind Neck",
-            uPos: [0, 0.22, 0.22], uRot: [0, 0, 0], uTorso: [0.18, 0, 0],
-            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0.02, 0.24, -0.22], tRot: [0.08, 0.15, 0], tTorso: [0.18, 0.12, 0],
-            tLSh: [-1.35, 0.4, 0.35], tLEl: [-1.55, 0, 0], tRSh: [-1.25, -0.2, -0.2], tREl: [-1.2, 0, 0],
-            tLHip: [-1.4, -0.35, -0.35], tLKnee: [1.3, 0, 0], tRHip: [-1.4, 0.35, 0.35], tRKnee: [1.3, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Grip Pant Leg & Step Leg Across Shoulder",
-            uPos: [0.02, 0.22, 0.22], uRot: [0, 0, 0.15], uTorso: [0.22, 0, 0],
-            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0.04, 0.25, -0.22], tRot: [0.15, 0.25, 0.12], tTorso: [0.25, 0.18, 0],
-            tLSh: [-1.45, 0.45, 0.4], tLEl: [-1.65, 0, 0], tRSh: [-1.35, -0.35, -0.3], tREl: [-0.9, 0, 0],
-            tLHip: [-1.45, -0.3, -0.3], tLKnee: [1.35, 0, 0], tRHip: [-1.75, 0.45, 0.45], tRKnee: [1.4, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Extend Hips & Pull Collar for Bow & Arrow Finish",
-            uPos: [0.04, 0.22, 0.22], uRot: [0, 0, 0.22], uTorso: [0.28, 0, 0],
-            uLSh: [-0.9, 0.3, 0.2], uLEl: [-1.3, 0, 0], uRSh: [-0.9, -0.3, -0.2], uREl: [-1.3, 0, 0],
-            uLHip: [-1.3, 0, -0.2], uLKnee: [1.4, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.4, 0, 0],
-            tPos: [0.06, 0.26, -0.22], tRot: [0.2, 0.32, 0.18], tTorso: [0.32, 0.22, 0],
-            tLSh: [-1.55, 0.48, 0.45], tLEl: [-1.75, 0, 0], tRSh: [-1.45, -0.45, -0.35], tREl: [-0.65, 0, 0],
-            tLHip: [-1.5, -0.25, -0.25], tLKnee: [1.4, 0, 0], tRHip: [-1.92, 0.5, 0.5], tRKnee: [1.25, 0, 0]
-          }
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0, 0.26, -0.22], tRot: [0, 0, 0], tTorso: [0.1, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Feed Deep Cross-Collar Grip Behind Neck", {
+            uPos: [0, 0.25, 0.22], uRot: [0, 0, 0], uTorso: [0.18, 0, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0.02, 0.26, -0.22], tRot: [0.08, 0.15, 0], tTorso: [0.18, 0.12, 0],
+            tLSh: [-1.35, 0.4, 0.35], tLEl: [-1.55, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Grip Pant Leg & Step Leg Across Shoulder", {
+            uPos: [0.02, 0.25, 0.22], uRot: [0, 0, 0.15], uTorso: [0.22, 0, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0.04, 0.26, -0.22], tRot: [0.15, 0.25, 0.12], tTorso: [0.25, 0.18, 0],
+            tLSh: [-1.45, 0.45, 0.4], tLEl: [-1.65, 0, 0], tRHip: [-1.75, 0.45, 0.45], tRKnee: [1.4, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Extend Hips & Pull Collar for Bow & Arrow Finish", {
+            uPos: [0.04, 0.25, 0.22], uRot: [0, 0, 0.22], uTorso: [0.28, 0, 0],
+            uLHip: [-1.35, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [0.06, 0.27, -0.22], tRot: [0.2, 0.32, 0.18], tTorso: [0.32, 0.22, 0],
+            tLSh: [-1.55, 0.48, 0.45], tLEl: [-1.75, 0, 0], tRHip: [-1.92, 0.5, 0.5], tRKnee: [1.25, 0, 0]
+          })
         ]
       },
       ezekiel: {
         defaultCam: { yaw: 0.62, pitch: 0.56 },
         frames: [
-          { t: 0.00, label: "1/4 • High Mount Control & Head/Arm Isolation",
-            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [0.08, 0.41, 0], tRot: [0, 1.57, 0], tTorso: [0.55, 0, 0],
+          kfFrame(0.00, "1/4 • High Mount Control & Head/Arm Isolation", {
+            uPos: [0.15, 0.22, 0],
+            tPos: [0.08, 0.42, 0], tRot: [0, 1.57, 0], tTorso: [0.55, 0, 0],
+            tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Thread Forearm Behind Neck & Grip Inside Sleeve", {
+            uPos: [0.15, 0.22, 0],
+            tPos: [0.08, 0.42, 0], tRot: [0, 1.57, 0], tTorso: [0.65, 0, 0],
             tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
-            tLSh: [-1.2, 0.2, 0.2], tLEl: [-1.2, 0, 0], tRSh: [-1.2, -0.2, -0.2], tREl: [-1.2, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Thread Forearm Behind Neck & Grip Inside Sleeve",
-            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [0.08, 0.41, 0], tRot: [0, 1.57, 0], tTorso: [0.65, 0, 0],
-            tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
-            tLSh: [-1.45, 0.35, 0.3], tLEl: [-1.65, 0, 0], tRSh: [-1.35, -0.25, -0.2], tREl: [-1.35, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Slide Second Hand Across Throat & Connect Grip",
-            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [0.08, 0.41, 0], tRot: [0, 1.57, 0], tTorso: [0.72, 0, 0],
+            tLSh: [-1.45, 0.35, 0.3], tLEl: [-1.65, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Slide Second Hand Across Throat & Connect Grip", {
+            uPos: [0.15, 0.22, 0],
+            tPos: [0.08, 0.42, 0], tRot: [0, 1.57, 0], tTorso: [0.72, 0, 0],
             tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
             tLSh: [-1.52, 0.38, 0.32], tLEl: [-1.75, 0, 0], tRSh: [-1.48, -0.38, -0.32], tREl: [-1.75, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Drop Chest Low & Squeeze Forearms for Ezekiel Tap",
-            uPos: [0.15, 0.17, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.25, 0, -0.15], uLKnee: [0.35, 0, 0], uRHip: [-0.25, 0, 0.15], uRKnee: [0.35, 0, 0],
-            tPos: [0.08, 0.39, 0], tRot: [0, 1.57, 0], tTorso: [0.8, 0, 0],
+          }),
+          kfFrame(1.00, "4/4 • Drop Chest Low & Squeeze Forearms for Ezekiel Tap", {
+            uPos: [0.15, 0.22, 0],
+            tPos: [0.08, 0.4, 0], tRot: [0, 1.57, 0], tTorso: [0.8, 0, 0],
             tLHip: [-0.45, 0, -0.58], tLKnee: [1.65, 0, 0], tRHip: [-0.45, 0, 0.58], tRKnee: [1.65, 0, 0],
             tLSh: [-1.58, 0.4, 0.35], tLEl: [-1.85, 0, 0], tRSh: [-1.55, -0.4, -0.35], tREl: [-1.85, 0, 0]
-          }
+          })
         ]
       },
       anklelock: {
         defaultCam: { yaw: 0.58, pitch: 0.55 },
         frames: [
-          { t: 0.00, label: "1/4 • Single-Leg X (Ashi Garami) Leg Isolation",
-            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.35, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.45, 0, 0],
-            tPos: [-0.24, 0.2, 0], tRot: [0, 0, -1.35], tTorso: [0.15, 0, 0],
-            tLHip: [-1.55, 0, -0.22], tLKnee: [1.55, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Position Forearm Blade Under Achilles Tendon",
-            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.45, 0, 0],
-            tPos: [-0.22, 0.21, 0.04], tRot: [0.1, 0.25, -1.42], tTorso: [0.2, 0, 0],
-            tLSh: [-1.25, 0.25, 0.2], tLEl: [-1.55, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.55, 0, 0],
-            tLHip: [-1.62, 0, -0.22], tLKnee: [1.62, 0, 0], tRHip: [-1.52, 0, 0.22], tRKnee: [1.52, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Turn Onto Hip & Pinch Knees Around Leg",
-            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.5, 0, 0],
-            tPos: [-0.2, 0.22, 0.08], tRot: [0.18, 0.45, -1.48], tTorso: [0.15, 0.1, 0],
-            tLSh: [-1.32, 0.3, 0.25], tLEl: [-1.7, 0, 0], tRSh: [-1.32, -0.3, -0.25], tREl: [-1.7, 0, 0],
-            tLHip: [-1.72, 0.15, -0.18], tLKnee: [1.72, 0, 0], tRHip: [-1.62, -0.15, 0.18], tRKnee: [1.62, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Arch Hips Forward & Drive Ribcage Into Ankle",
-            uPos: [0.22, 0.22, 0], uRot: [0, 0, 1.57], uTorso: [0, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.55, 0, 0],
+          kfFrame(0.00, "1/4 • Single-Leg X (Ashi Garami) Leg Isolation", {
+            uPos: [0.22, 0.24, 0], uLHip: [-0.45, 0, -0.2], uLKnee: [1.35, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [-0.24, 0.23, 0], tRot: [0, 0, -1.42]
+          }),
+          kfFrame(0.35, "2/4 • Position Forearm Blade Under Achilles Tendon", {
+            uPos: [0.22, 0.24, 0], uLHip: [-0.45, 0, -0.2], uLKnee: [1.45, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.45, 0, 0],
+            tPos: [-0.22, 0.23, 0.04], tRot: [0.1, 0.25, -1.45], tTorso: [0.2, 0, 0],
+            tLSh: [-1.25, 0.25, 0.2], tLEl: [-1.55, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.55, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Turn Onto Hip & Pinch Knees Around Leg", {
+            uPos: [0.22, 0.24, 0], uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.5, 0, 0],
+            tPos: [-0.2, 0.23, 0.08], tRot: [0.18, 0.45, -1.5], tTorso: [0.15, 0.1, 0],
+            tLSh: [-1.32, 0.3, 0.25], tLEl: [-1.7, 0, 0], tRSh: [-1.32, -0.3, -0.25], tREl: [-1.7, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Arch Hips Forward & Drive Ribcage Into Ankle", {
+            uPos: [0.22, 0.24, 0], uLHip: [-0.45, 0, -0.2], uLKnee: [1.55, 0, 0], uRHip: [-0.35, 0, 0.2], uRKnee: [1.55, 0, 0],
             tPos: [-0.18, 0.26, 0.1], tRot: [0.22, 0.55, -1.52], tTorso: [0.05, 0.15, 0],
-            tLSh: [-1.38, 0.32, 0.28], tLEl: [-1.8, 0, 0], tRSh: [-1.38, -0.32, -0.28], tREl: [-1.8, 0, 0],
-            tLHip: [-1.8, 0.2, -0.15], tLKnee: [1.8, 0, 0], tRHip: [-1.7, -0.2, 0.15], tRKnee: [1.7, 0, 0]
-          }
+            tLSh: [-1.38, 0.32, 0.28], tLEl: [-1.8, 0, 0], tRSh: [-1.38, -0.32, -0.28], tREl: [-1.8, 0, 0]
+          })
         ]
       },
       scissor: {
         defaultCam: { yaw: 0.56, pitch: 0.52 },
         frames: [
-          { t: 0.00, label: "1/4 • Closed Guard Sleeve & Collar Control",
-            uPos: [0.28, 0.35, 0], uRot: [0, -1.57, 0], uTorso: [0.35, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
-            tPos: [-0.34, 0.2, 0], tRot: [0, 0, -1.35], tTorso: [0.15, 0, 0],
-            tLHip: [-1.45, 0, -0.22], tLKnee: [1.45, 0, 0], tRHip: [-1.45, 0, 0.22], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Shrimp Onto Hip & Place Top Shin Across Chest",
-            uPos: [0.28, 0.34, 0], uRot: [0, -1.57, 0], uTorso: [0.45, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
-            tPos: [-0.32, 0.2, -0.06], tRot: [0.15, 0.2, -1.45], tTorso: [0.25, 0, 0],
+          kfFrame(0.00, "1/4 • Closed Guard Sleeve & Collar Control", Object.assign({}, BASE_KNEEL_UKE, BASE_GUARD_TORI)),
+          kfFrame(0.35, "2/4 • Shrimp Onto Hip & Place Top Shin Across Chest", Object.assign({}, BASE_KNEEL_UKE, {
+            uTorso: [0.48, 0, 0],
+            tPos: [-0.32, 0.23, -0.06], tRot: [0.15, 0.2, -1.48], tTorso: [0.25, 0, 0],
             tLHip: [-1.68, 0.2, -0.25], tLKnee: [1.55, 0, 0], tRHip: [-1.25, -0.2, 0.25], tRKnee: [1.35, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Load Weight Onto Top Shin & Chop Bottom Leg",
-            uPos: [0.24, 0.28, 0.05], uRot: [0, -1.57, -0.45], uTorso: [0.45, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
-            tPos: [-0.28, 0.21, -0.04], tRot: [0.22, 0.35, -1.48], tTorso: [0.35, 0.1, 0],
-            tLHip: [-1.45, 0.25, -0.2], tLKnee: [1.35, 0, 0], tRHip: [-1.55, -0.25, 0.2], tRKnee: [1.45, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Scissor Sweep Roll & Follow to Top Mount",
-            uPos: [0.16, 0.18, 0.08], uRot: [0, -1.57, -1.25], uTorso: [0.35, 0, 0],
-            uLHip: [-0.35, 0, -0.15], uLKnee: [1.5, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [1.5, 0, 0],
-            tPos: [-0.22, 0.24, 0.02], tRot: [0.25, 0.5, -1.42], tTorso: [0.45, 0.15, 0],
-            tLHip: [-1.25, 0.2, -0.2], tLKnee: [1.25, 0, 0], tRHip: [-1.35, -0.2, 0.2], tRKnee: [1.35, 0, 0]
-          }
+          })),
+          kfFrame(0.70, "3/4 • Load Weight Onto Top Shin & Chop Bottom Leg", Object.assign({}, BASE_KNEEL_UKE, {
+            uPos: [0.24, 0.3, 0.05], uRot: [0, -1.57, -0.55],
+            tPos: [-0.28, 0.23, -0.04], tRot: [0.22, 0.35, -1.5], tTorso: [0.35, 0.1, 0]
+          })),
+          kfFrame(1.00, "4/4 • Scissor Sweep Roll & Follow to Top Mount", Object.assign({}, BASE_KNEEL_UKE, {
+            uPos: [0.16, 0.22, 0.08], uRot: [0, -1.57, -1.45],
+            tPos: [-0.2, 0.26, 0.02], tRot: [0.25, 0.5, -1.42], tTorso: [0.45, 0.15, 0]
+          }))
         ]
       },
       oldschool: {
         defaultCam: { yaw: 0.54, pitch: 0.54 },
         frames: [
-          { t: 0.00, label: "1/4 • Half Guard Knee Shield & Underhook Entry",
-            uPos: [0.2, 0.32, 0], uRot: [0, -1.57, 0], uTorso: [0.45, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
-            tPos: [-0.32, 0.2, 0], tRot: [0, 0, -1.4], tTorso: [0.2, 0, 0],
-            tLHip: [-1.55, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-1.35, 0, 0.2], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Come Up to Dogfight & Grip Far Ankle",
-            uPos: [0.2, 0.31, 0], uRot: [0, -1.57, 0], uTorso: [0.55, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
-            tPos: [-0.24, 0.32, 0.02], tRot: [0, 0, -0.35], tTorso: [0.55, 0.15, 0],
-            tLHip: [-1.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-1.45, 0, 0.2], tRKnee: [1.55, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Drive Head Across & Sweep Far Leg",
-            uPos: [0.16, 0.24, 0.05], uRot: [0, -1.57, -0.65], uTorso: [0.55, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
-            tPos: [-0.16, 0.34, 0.05], tRot: [0.1, 0.15, -0.1], tTorso: [0.65, 0.2, 0],
-            tLHip: [-1.35, 0, -0.2], tLKnee: [1.5, 0, 0], tRHip: [-1.35, 0, 0.2], tRKnee: [1.5, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Land on Top in Side Control (+2 Sweep)",
-            uPos: [0.08, 0.16, 0.08], uRot: [0, -1.57, -1.45], uTorso: [0.45, 0, 0],
-            uLHip: [-0.45, 0, -0.2], uLKnee: [1.5, 0, 0], uRHip: [-0.45, 0, 0.2], uRKnee: [1.5, 0, 0],
-            tPos: [-0.1, 0.34, 0.06], tRot: [0.2, 0.2, 0], tTorso: [0.6, 0.15, 0],
-            tLHip: [-0.35, 0, -0.2], tLKnee: [1.5, 0, 0], tRHip: [-0.35, 0, 0.2], tRKnee: [1.5, 0, 0]
-          }
+          kfFrame(0.00, "1/4 • Half Guard Knee Shield & Underhook Entry", Object.assign({}, BASE_KNEEL_UKE, {
+            uPos: [0.22, 0.36, 0], tPos: [-0.32, 0.22, 0], tRot: [0, 0, -1.45]
+          })),
+          kfFrame(0.35, "2/4 • Come Up to Dogfight & Grip Far Ankle", Object.assign({}, BASE_KNEEL_UKE, {
+            uPos: [0.22, 0.36, 0], uTorso: [0.55, 0, 0],
+            tPos: [-0.24, 0.35, 0.02], tRot: [0, 0, -0.45], tTorso: [0.55, 0.15, 0]
+          })),
+          kfFrame(0.70, "3/4 • Drive Head Across & Sweep Far Leg", Object.assign({}, BASE_KNEEL_UKE, {
+            uPos: [0.16, 0.28, 0.05], uRot: [0, -1.57, -0.75],
+            tPos: [-0.16, 0.36, 0.05], tRot: [0.1, 0.15, -0.15], tTorso: [0.65, 0.2, 0]
+          })),
+          kfFrame(1.00, "4/4 • Land on Top in Side Control (+2 Sweep)", Object.assign({}, BASE_KNEEL_UKE, {
+            uPos: [0.08, 0.22, 0.08], uRot: [0, -1.57, -1.52],
+            tPos: [-0.1, 0.36, 0.06], tRot: [0.2, 0.2, 0], tTorso: [0.6, 0.15, 0],
+            tLHip: [-0.35, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-0.35, 0, 0.2], tRKnee: [1.55, 0, 0]
+          }))
         ]
       },
       upa_shrimp: {
         defaultCam: { yaw: 0.56, pitch: 0.54 },
         frames: [
-          { t: 0.00, label: "1/4 • Build Forearm Frames & Trap Arm/Ankle",
-            uPos: [0.08, 0.41, 0], uRot: [0, 1.57, 0], uTorso: [0.58, 0, 0],
+          // Fixed duplicate uRot key bug in v3.0.7! Tori is bottom (supine), Uke is top (mounted)
+          kfFrame(0.00, "1/4 • Build Forearm Frames & Trap Arm/Ankle", {
+            uPos: [0.08, 0.42, 0], uRot: [0, 1.57, 0], uTorso: [0.58, 0, 0],
             uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
-            tPos: [-0.15, 0.17, 0], uRot: [0, 0, 1.57], tRot: [0, 0, 1.57], tTorso: [0, 0, 0],
-            tLHip: [-0.25, 0, -0.15], tLKnee: [0.4, 0, 0], tRHip: [-0.25, 0, 0.15], tRKnee: [0.4, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Explosive Hip Bridge Onto Shoulder",
+            tPos: [-0.15, 0.22, 0], tRot: [0, 0, 1.57], tTorso: [0, 0, 0],
+            tLSh: [-1.1, 0.2, 0.25], tLEl: [-1.45, 0, 0], tRSh: [-1.1, -0.2, -0.25], tREl: [-1.45, 0, 0],
+            tLHip: [-0.35, 0, -0.15], tLKnee: [0.55, 0, 0], tRHip: [-0.35, 0, 0.15], tRKnee: [0.55, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Explosive Hip Bridge Onto Shoulder", {
             uPos: [0.12, 0.46, 0.05], uRot: [0, 1.57, -0.45], uTorso: [0.58, 0, 0],
             uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
-            tPos: [-0.15, 0.26, 0], tRot: [0, 0, 1.32], tTorso: [0, 0, 0],
+            tPos: [-0.15, 0.28, 0], tRot: [0, 0, 1.32], tTorso: [0, 0, 0],
             tLHip: [-1.35, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-1.35, 0, 0.2], tRKnee: [1.55, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Roll Opponent Over & Shrimp Hips Out",
-            uPos: [0.16, 0.24, 0.1], uRot: [0, 1.57, -1.35], uTorso: [0.45, 0, 0],
+          }),
+          kfFrame(0.70, "3/4 • Roll Opponent Over & Shrimp Hips Out", {
+            uPos: [0.16, 0.26, 0.1], uRot: [0, 1.57, -1.35], uTorso: [0.45, 0, 0],
             uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
-            tPos: [-0.15, 0.2, -0.06], tRot: [0, 0, 1.52], tTorso: [0.15, 0.25, 0],
+            tPos: [-0.15, 0.22, -0.06], tRot: [0, 0, 1.52], tTorso: [0.15, 0.25, 0],
             tLHip: [-1.55, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-1.45, 0, 0.25], tRKnee: [1.55, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Re-Insert Knee Shield / Recover Closed Guard",
-            uPos: [0.22, 0.2, 0.12], uRot: [0, 1.57, -1.57], uTorso: [0.35, 0, 0],
+          }),
+          kfFrame(1.00, "4/4 • Re-Insert Knee Shield / Recover Closed Guard", {
+            uPos: [0.22, 0.22, 0.12], uRot: [0, 1.57, -1.57], uTorso: [0.35, 0, 0],
             uLHip: [-0.45, 0, -0.58], uLKnee: [1.65, 0, 0], uRHip: [-0.45, 0, 0.58], uRKnee: [1.65, 0, 0],
-            tPos: [-0.16, 0.19, -0.04], tRot: [0, 0, 1.55], tTorso: [0.2, 0.3, 0],
+            tPos: [-0.16, 0.22, -0.04], tRot: [0, 0, 1.55], tTorso: [0.2, 0.3, 0],
             tLHip: [-1.62, 0, -0.25], tLKnee: [1.72, 0, 0], tRHip: [-1.52, 0, 0.25], tRKnee: [1.62, 0, 0]
-          }
+          })
         ]
       },
       kneecut_pass: {
         defaultCam: { yaw: 0.52, pitch: 0.56 },
         frames: [
-          { t: 0.00, label: "1/4 • Headquarters Position & Underhook Control",
-            uPos: [-0.28, 0.2, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Headquarters Position & Underhook Control", {
+            uPos: [-0.28, 0.22, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
             uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
-            tPos: [0.28, 0.34, 0], tRot: [0, -1.57, 0], tTorso: [0.45, 0, 0],
+            tPos: [0.28, 0.38, 0], tRot: [0, -1.57, 0], tTorso: [0.45, 0, 0],
             tLHip: [-0.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-0.45, 0, 0.2], tRKnee: [1.55, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Cross-Face / Collar Grip & Slide Knee Across",
-            uPos: [-0.24, 0.19, 0.04], uRot: [0, 0, -1.52], uTorso: [0.15, 0, 0],
+          }),
+          kfFrame(0.35, "2/4 • Cross-Face / Collar Grip & Slide Knee Across", {
+            uPos: [-0.24, 0.22, 0.04], uRot: [0, 0, -1.52], uTorso: [0.15, 0, 0],
             uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
-            tPos: [0.16, 0.33, 0.04], tRot: [0.15, -1.42, 0.25], tTorso: [0.55, -0.15, 0],
+            tPos: [0.16, 0.36, 0.04], tRot: [0.15, -1.42, 0.22], tTorso: [0.55, -0.15, 0],
             tLHip: [-0.55, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.45, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Step Lead Foot to Mat & Cut Hip Angle",
-            uPos: [-0.2, 0.18, 0.06], uRot: [0, 0, -1.57], uTorso: [0.1, 0, 0],
+          }),
+          kfFrame(0.70, "3/4 • Step Lead Foot to Mat & Cut Hip Angle", {
+            uPos: [-0.2, 0.22, 0.06], uRot: [0, 0, -1.57], uTorso: [0.1, 0, 0],
             uLHip: [-1.45, 0, -0.22], uLKnee: [1.45, 0, 0], uRHip: [-1.35, 0, 0.22], uRKnee: [1.35, 0, 0],
-            tPos: [0.04, 0.32, 0.06], tRot: [0.28, -1.15, 0.35], tTorso: [0.6, -0.22, 0],
+            tPos: [0.04, 0.35, 0.06], tRot: [0.28, -1.15, 0.3], tTorso: [0.6, -0.22, 0],
             tLHip: [-0.65, 0, -0.25], tLKnee: [1.75, 0, 0], tRHip: [-0.25, 0, 0.25], tRKnee: [1.35, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Settle Chest-to-Chest in Side Control (+3 Pass)",
-            uPos: [-0.16, 0.17, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
+          }),
+          kfFrame(1.00, "4/4 • Settle Chest-to-Chest in Side Control (+3 Pass)", {
+            uPos: [-0.16, 0.22, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
             uLHip: [-0.35, 0, -0.15], uLKnee: [0.45, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [0.45, 0, 0],
-            tPos: [-0.08, 0.34, 0.08], tRot: [0.35, -0.75, 0.2], tTorso: [0.62, -0.2, 0],
+            tPos: [-0.08, 0.36, 0.08], tRot: [0.35, -0.75, 0.2], tTorso: [0.62, -0.2, 0],
             tLHip: [-0.35, 0, -0.25], tLKnee: [1.65, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.65, 0, 0]
-          }
+          })
         ]
       },
       toreando_pass: {
         defaultCam: { yaw: 0.58, pitch: 0.58 },
         frames: [
-          { t: 0.00, label: "1/4 • Control Both Ankles / Pant Cuffs",
-            uPos: [-0.28, 0.2, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Control Both Ankles / Pant Cuffs", {
+            uPos: [-0.28, 0.22, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
             uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
-            tPos: [0.34, 0.36, 0], tRot: [0, -1.57, 0], tTorso: [0.42, 0, 0],
-            tLSh: [-1.25, 0.2, 0.2], tLEl: [-0.4, 0, 0], tRSh: [-1.25, -0.2, -0.2], tREl: [-0.4, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Push Both Legs Laterally to One Side",
-            uPos: [-0.26, 0.19, 0.06], uRot: [0, 0, -1.52], uTorso: [0.15, 0.15, 0],
+            tPos: [0.34, 0.4, 0], tRot: [0, -1.57, 0], tTorso: [0.42, 0, 0],
+            tLSh: [-1.25, 0.2, 0.2], tLEl: [-0.4, 0, 0], tRSh: [-1.25, -0.2, -0.2], tREl: [-0.4, 0, 0],
+            tLHip: [-0.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-0.45, 0, 0.2], tRKnee: [1.55, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Push Both Legs Laterally to One Side", {
+            uPos: [-0.26, 0.22, 0.06], uRot: [0, 0, -1.52], uTorso: [0.15, 0.15, 0],
             uLHip: [-1.65, 0.25, -0.32], uLKnee: [1.5, 0, 0], uRHip: [-1.55, 0.25, -0.18], uRKnee: [1.5, 0, 0],
-            tPos: [0.22, 0.35, 0.08], tRot: [0.15, -1.35, 0.22], tTorso: [0.5, -0.15, 0]
-          },
-          { t: 0.70, label: "3/4 • Step Around Hips While Legs Stay Pinned",
-            uPos: [-0.22, 0.18, 0.08], uRot: [0, 0, -1.57], uTorso: [0.1, 0.2, 0],
+            tPos: [0.22, 0.38, 0.08], tRot: [0.15, -1.35, 0.22], tTorso: [0.5, -0.15, 0],
+            tLHip: [-0.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-0.45, 0, 0.2], tRKnee: [1.55, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Step Around Hips While Legs Stay Pinned", {
+            uPos: [-0.22, 0.22, 0.08], uRot: [0, 0, -1.57], uTorso: [0.1, 0.2, 0],
             uLHip: [-1.65, 0.3, -0.35], uLKnee: [1.5, 0, 0], uRHip: [-1.55, 0.3, -0.2], uRKnee: [1.5, 0, 0],
-            tPos: [0.06, 0.34, 0.12], tRot: [0.25, -1.05, 0.28], tTorso: [0.58, -0.2, 0]
-          },
-          { t: 1.00, label: "4/4 • Pin Hip & Shoulder in Side Control (+3 Pass)",
-            uPos: [-0.16, 0.17, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
+            tPos: [0.06, 0.37, 0.12], tRot: [0.25, -1.05, 0.28], tTorso: [0.58, -0.2, 0],
+            tLHip: [-0.4, 0, -0.2], tLKnee: [1.58, 0, 0], tRHip: [-0.4, 0, 0.2], tRKnee: [1.58, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Pin Hip & Shoulder in Side Control (+3 Pass)", {
+            uPos: [-0.16, 0.22, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
             uLHip: [-0.35, 0, -0.15], uLKnee: [0.45, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [0.45, 0, 0],
-            tPos: [-0.08, 0.34, 0.1], tRot: [0.35, -0.78, 0.2], tTorso: [0.62, -0.2, 0]
-          }
+            tPos: [-0.08, 0.36, 0.1], tRot: [0.35, -0.78, 0.2], tTorso: [0.62, -0.2, 0],
+            tLHip: [-0.35, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.62, 0, 0]
+          })
         ]
       },
       overunder_pass: {
         defaultCam: { yaw: 0.52, pitch: 0.56 },
         frames: [
-          { t: 0.00, label: "1/4 • Open Guard & Shoot Over-Under Grips",
-            uPos: [-0.28, 0.2, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Open Guard & Shoot Over-Under Grips", {
+            uPos: [-0.28, 0.22, 0], uRot: [0, 0, -1.45], uTorso: [0.15, 0, 0],
             uLHip: [-1.55, 0, -0.22], uLKnee: [1.55, 0, 0], uRHip: [-1.45, 0, 0.22], uRKnee: [1.45, 0, 0],
-            tPos: [0.28, 0.33, 0], tRot: [0, -1.57, 0], tTorso: [0.55, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Glue Head to Hip & Pin Bottom Leg",
-            uPos: [-0.25, 0.19, 0.04], uRot: [0, 0, -1.52], uTorso: [0.15, 0, 0],
+            tPos: [0.28, 0.38, 0], tRot: [0, -1.57, 0], tTorso: [0.55, 0, 0],
+            tLHip: [-0.45, 0, -0.2], tLKnee: [1.55, 0, 0], tRHip: [-0.45, 0, 0.2], tRKnee: [1.55, 0, 0]
+          }),
+          kfFrame(0.35, "2/4 • Glue Head to Hip & Pin Bottom Leg", {
+            uPos: [-0.25, 0.22, 0.04], uRot: [0, 0, -1.52], uTorso: [0.15, 0, 0],
             uLHip: [-1.62, 0, -0.22], uLKnee: [1.62, 0, 0], uRHip: [-1.42, 0, 0.22], uRKnee: [1.42, 0, 0],
-            tPos: [0.15, 0.31, 0.05], tRot: [0.2, -1.32, 0.25], tTorso: [0.68, -0.15, 0]
-          },
-          { t: 0.70, label: "3/4 • Walk Hips Around While Keeping Weight Low",
-            uPos: [-0.2, 0.18, 0.06], uRot: [0, 0, -1.57], uTorso: [0.1, 0, 0],
+            tPos: [0.15, 0.36, 0.05], tRot: [0.2, -1.32, 0.25], tTorso: [0.68, -0.15, 0],
+            tLHip: [-0.4, 0, -0.2], tLKnee: [1.58, 0, 0], tRHip: [-0.4, 0, 0.2], tRKnee: [1.58, 0, 0]
+          }),
+          kfFrame(0.70, "3/4 • Walk Hips Around While Keeping Weight Low", {
+            uPos: [-0.2, 0.22, 0.06], uRot: [0, 0, -1.57], uTorso: [0.1, 0, 0],
             uLHip: [-1.55, 0, -0.2], uLKnee: [1.55, 0, 0], uRHip: [-1.35, 0, 0.2], uRKnee: [1.35, 0, 0],
-            tPos: [0.02, 0.31, 0.08], tRot: [0.3, -1.02, 0.28], tTorso: [0.72, -0.2, 0]
-          },
-          { t: 1.00, label: "4/4 • Clear Legs & Lock Heavy Side Control (+3 Pass)",
-            uPos: [-0.16, 0.17, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
+            tPos: [0.02, 0.36, 0.08], tRot: [0.3, -1.02, 0.28], tTorso: [0.72, -0.2, 0],
+            tLHip: [-0.38, 0, -0.22], tLKnee: [1.6, 0, 0], tRHip: [-0.38, 0, 0.22], tRKnee: [1.6, 0, 0]
+          }),
+          kfFrame(1.00, "4/4 • Clear Legs & Lock Heavy Side Control (+3 Pass)", {
+            uPos: [-0.16, 0.22, 0.08], uRot: [0, 0, -1.57], uTorso: [0, 0, 0],
             uLHip: [-0.35, 0, -0.15], uLKnee: [0.45, 0, 0], uRHip: [-0.35, 0, 0.15], uRKnee: [0.45, 0, 0],
-            tPos: [-0.08, 0.33, 0.08], tRot: [0.35, -0.75, 0.2], tTorso: [0.65, -0.2, 0]
-          }
+            tPos: [-0.08, 0.36, 0.08], tRot: [0.35, -0.75, 0.2], tTorso: [0.65, -0.2, 0],
+            tLHip: [-0.35, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.62, 0, 0]
+          })
         ]
       },
       osotogari: {
         defaultCam: { yaw: 0.56, pitch: 0.48 },
         frames: [
-          { t: 0.00, label: "1/4 • Collar & Sleeve / Clinch Grip-Fight",
-            uPos: [0.36, 0.92, 0], uRot: [0, -1.57, 0], uTorso: [0.1, 0, 0],
-            tPos: [-0.36, 0.92, 0], tRot: [0, 1.57, 0], tTorso: [0.15, 0, 0],
-            tLSh: [-1.15, 0.2, 0], tRSh: [-1.15, -0.2, 0]
-          },
-          { t: 0.35, label: "2/4 • Kuzushi Off-Balance Onto Rear Heel",
+          kfFrame(0.00, "1/4 • Collar & Sleeve / Clinch Grip-Fight", BASE_STAND_PAIR),
+          kfFrame(0.35, "2/4 • Kuzushi Off-Balance Onto Rear Heel", Object.assign({}, BASE_STAND_PAIR, {
             uPos: [0.38, 0.9, 0.04], uRot: [0, -1.57, -0.22], uTorso: [0.15, 0, 0],
             tPos: [-0.24, 0.9, 0.04], tRot: [0, 1.57, 0.1], tTorso: [0.25, 0, 0],
             tLSh: [-1.25, 0.25, 0], tRSh: [-1.25, -0.25, 0]
-          },
-          { t: 0.70, label: "3/4 • Step Beside Foot & Reap Back of Thigh",
+          })),
+          kfFrame(0.70, "3/4 • Step Beside Foot & Reap Back of Thigh", Object.assign({}, BASE_STAND_PAIR, {
             uPos: [0.42, 0.65, 0.06], uRot: [0, -1.57, -0.85], uTorso: [0.2, 0, 0],
-            tPos: [-0.14, 0.84, 0.06], tRot: [0, 1.57, 0.25], tTorso: [0.42, 0, 0],
+            tPos: [-0.14, 0.86, 0.06], tRot: [0, 1.57, 0.25], tTorso: [0.42, 0, 0],
             tRHip: [-1.15, 0, 0.15], tRKnee: [0.35, 0, 0]
-          },
-          { t: 1.00, label: "4/4 • Drive Chest Forward & Land in Side Control",
-            uPos: [0.38, 0.2, 0.08], uRot: [0, -1.57, -1.52], uTorso: [0.1, 0, 0],
-            tPos: [-0.08, 0.35, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.58, -0.15, 0]
-          }
+          })),
+          kfFrame(1.00, "4/4 • Drive Chest Forward & Land in Side Control", Object.assign({}, BASE_STAND_PAIR, {
+            uPos: [0.38, 0.22, 0.08], uRot: [0, -1.57, -1.52], uTorso: [0.1, 0, 0],
+            tPos: [-0.08, 0.36, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.58, -0.15, 0],
+            tLHip: [-0.35, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }))
         ]
       },
       singleleg: {
         defaultCam: { yaw: 0.56, pitch: 0.48 },
         frames: [
-          { t: 0.00, label: "1/4 • Stance & Collar-Tie / Underhook Setup",
-            uPos: [0.36, 0.92, 0], uRot: [0, -1.57, 0], uTorso: [0.12, 0, 0],
-            tPos: [-0.36, 0.92, 0], tRot: [0, 1.57, 0], tTorso: [0.18, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Level Change & Head-Inside Leg Capture",
-            uPos: [0.36, 0.9, 0], uRot: [0, -1.57, 0], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Stance & Collar-Tie / Underhook Setup", BASE_STAND_PAIR),
+          kfFrame(0.35, "2/4 • Level Change & Head-Inside Leg Capture", Object.assign({}, BASE_STAND_PAIR, {
+            uPos: [0.36, 0.9, 0], uTorso: [0.15, 0, 0],
             tPos: [-0.18, 0.68, 0], tRot: [0, 1.57, 0.15], tTorso: [0.45, 0, 0],
-            tLSh: [-1.25, 0.25, 0.2], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.3, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Clamp Leg Between Thighs & Run the Pipe",
+            tLSh: [-1.25, 0.25, 0.2], tLEl: [-1.3, 0, 0], tRSh: [-1.25, -0.25, -0.2], tREl: [-1.3, 0, 0],
+            tLHip: [-1.2, 0, -0.15], tLKnee: [1.35, 0, 0], tRHip: [-0.55, 0, 0.15], tRKnee: [0.65, 0, 0]
+          })),
+          kfFrame(0.70, "3/4 • Clamp Leg Between Thighs & Run the Pipe", Object.assign({}, BASE_STAND_PAIR, {
             uPos: [0.4, 0.58, 0.05], uRot: [0, -1.57, -0.95], uTorso: [0.2, 0, 0],
-            tPos: [-0.12, 0.64, 0.05], tRot: [0, 1.57, 0.2], tTorso: [0.38, 0.15, 0]
-          },
-          { t: 1.00, label: "4/4 • Finish Takedown (+2) & Follow to Top Control",
-            uPos: [0.36, 0.2, 0.08], uRot: [0, -1.57, -1.5], uTorso: [0.1, 0, 0],
-            tPos: [-0.08, 0.35, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.55, -0.15, 0]
-          }
+            tPos: [-0.12, 0.64, 0.05], tRot: [0, 1.57, 0.2], tTorso: [0.38, 0.15, 0],
+            tLHip: [-1.1, 0, -0.15], tLKnee: [1.25, 0, 0], tRHip: [-0.5, 0, 0.15], tRKnee: [0.6, 0, 0]
+          })),
+          kfFrame(1.00, "4/4 • Finish Takedown (+2) & Follow to Top Control", Object.assign({}, BASE_STAND_PAIR, {
+            uPos: [0.36, 0.22, 0.08], uRot: [0, -1.57, -1.5], uTorso: [0.1, 0, 0],
+            tPos: [-0.08, 0.36, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.55, -0.15, 0],
+            tLHip: [-0.35, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }))
         ]
       },
       doubleleg: {
         defaultCam: { yaw: 0.56, pitch: 0.48 },
         frames: [
-          { t: 0.00, label: "1/4 • Hand-Fight & Fake Snap Setup",
-            uPos: [0.36, 0.92, 0], uRot: [0, -1.57, 0], uTorso: [0.12, 0, 0],
-            tPos: [-0.36, 0.92, 0], tRot: [0, 1.57, 0], tTorso: [0.18, 0, 0]
-          },
-          { t: 0.35, label: "2/4 • Drop Level & Deep Penetration Step",
-            uPos: [0.36, 0.9, 0], uRot: [0, -1.57, 0], uTorso: [0.15, 0, 0],
+          kfFrame(0.00, "1/4 • Hand-Fight & Fake Snap Setup", BASE_STAND_PAIR),
+          kfFrame(0.35, "2/4 • Drop Level & Deep Penetration Step", Object.assign({}, BASE_STAND_PAIR, {
+            uPos: [0.36, 0.9, 0], uTorso: [0.15, 0, 0],
             tPos: [-0.14, 0.62, 0], tRot: [0, 1.57, 0.12], tTorso: [0.48, 0, 0],
             tLHip: [-1.35, 0, -0.15], tLKnee: [1.45, 0, 0], tRHip: [-0.55, 0, 0.15], tRKnee: [0.45, 0, 0]
-          },
-          { t: 0.70, label: "3/4 • Lock Behind Both Knees & Cut 45° Angle",
+          })),
+          kfFrame(0.70, "3/4 • Lock Behind Both Knees & Cut 45° Angle", Object.assign({}, BASE_STAND_PAIR, {
             uPos: [0.42, 0.55, 0.06], uRot: [0, -1.57, -1.05], uTorso: [0.2, 0, 0],
-            tPos: [-0.08, 0.58, 0.06], tRot: [0, 1.57, 0.22], tTorso: [0.55, 0.18, 0]
-          },
-          { t: 1.00, label: "4/4 • Drive Across Mat Into Side Control (+2 Takedown)",
-            uPos: [0.36, 0.2, 0.08], uRot: [0, -1.57, -1.5], uTorso: [0.1, 0, 0],
-            tPos: [-0.08, 0.35, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.58, -0.15, 0]
-          }
+            tPos: [-0.08, 0.58, 0.06], tRot: [0, 1.57, 0.22], tTorso: [0.55, 0.18, 0],
+            tLHip: [-1.2, 0, -0.15], tLKnee: [1.3, 0, 0], tRHip: [-0.5, 0, 0.15], tRKnee: [0.55, 0, 0]
+          })),
+          kfFrame(1.00, "4/4 • Drive Across Mat Into Side Control (+2 Takedown)", Object.assign({}, BASE_STAND_PAIR, {
+            uPos: [0.36, 0.22, 0.08], uRot: [0, -1.57, -1.5], uTorso: [0.1, 0, 0],
+            tPos: [-0.08, 0.36, 0.08], tRot: [0.3, -1.1, 0.2], tTorso: [0.58, -0.15, 0],
+            tLHip: [-0.35, 0, -0.25], tLKnee: [1.62, 0, 0], tRHip: [-0.35, 0, 0.25], tRKnee: [1.62, 0, 0]
+          }))
         ]
       }
     };
@@ -2260,26 +2200,31 @@
 
       function computePoseForState(p, mId, mType, pos, isSoloFlag) {
         const s = Math.sin(p * Math.PI);
-        const pose = {
-          uPos: [0, 0.24, 0], uRot: [0, 0, 0], uTorso: [0, 0, 0],
-          uLSh: [0, 0, 0], uLEl: [0, 0, 0], uRSh: [0, 0, 0], uREl: [0, 0, 0],
-          uLHip: [-1.3, 0, -0.2], uLKnee: [1.3, 0, 0], uRHip: [-1.3, 0, 0.2], uRKnee: [1.3, 0, 0],
-          tPos: [0, 0.24, 0], tRot: [0, 0, 0], tTorso: [0, 0, 0],
-          tLSh: [0, 0, 0], tLEl: [0, 0, 0], tRSh: [0, 0, 0], tREl: [0, 0, 0],
-          tLHip: [-1.3, 0, -0.2], tLKnee: [1.3, 0, 0], tRHip: [-1.3, 0, 0.2], tRKnee: [1.3, 0, 0],
+        const pose = Object.assign({}, BASE_SUPINE_UKE, BASE_GUARD_TORI, {
           label: p < 0.5 ? "1/2 • Setup & Positioning" : "2/2 • Execution & Finish"
-        };
+        });
 
-        const useKF = !isSoloFlag && Boolean(TECHNIQUE_KEYFRAMES[mId]);
+        // Use dedicated 4-phase keyframes when the move matches its primary position context
+        const kfEntry = !isSoloFlag ? TECHNIQUE_KEYFRAMES[mId] : null;
+        const posMatchesKF = kfEntry && (
+          !pos ||
+          (mId === "rnc" && pos === "Back Control") ||
+          (["triangle", "guillotine", "scissor"].includes(mId) && pos === "Closed Guard") ||
+          (mId === "oldschool" && (pos === "Half Guard" || pos === "Deep Half / Z-Guard")) ||
+          (mId === "upa_shrimp" && (pos === "Mount" || pos === "Side Control")) ||
+          (["osotogari", "singleleg", "doubleleg"].includes(mId) && pos === "Standing / Judo") ||
+          (["rev_triangle", "kimura", "americana", "armbar", "ezekiel", "kneecut_pass", "toreando_pass", "overunder_pass", "anklelock"].includes(mId) &&
+            !["Standing / Judo", "Back Control", "Turtle", "Closed Guard"].includes(pos))
+        );
 
-        if (useKF) {
-          return evalKeyframes(TECHNIQUE_KEYFRAMES[mId].frames, p);
+        if (posMatchesKF) {
+          return evalKeyframes(kfEntry.frames, p);
         }
 
         if (isSoloFlag) {
           if (mId === "ex1") {
             pose.label = p < 0.5 ? "1/2 • Bridge Onto Shoulder" : "2/2 • Shoot Hips Back (Shrimp)";
-            pose.tPos = [-0.22 + s * 0.48, 0.2 + s * 0.1, 0];
+            pose.tPos = [-0.22 + s * 0.48, 0.22 + s * 0.1, 0];
             pose.tRot = [0, 0, -Math.PI / 2];
             pose.tTorso = [0, 0.55 * s, 0];
             pose.tLHip = [-1.6, 0, 0]; pose.tLKnee = [1.9, 0, 0];
@@ -2297,25 +2242,27 @@
           } else if (mId === "ex3" || mId === "ex23") {
             pose.label = p < 0.5 ? "1/2 • Post Hand & Frame Face" : "2/2 • Sweep Hip & Stand Base";
             pose.tPos = [0, 0.24 + s * 0.68, 0];
+            pose.tRot = [0, 0, 0];
             pose.tTorso = [0.45 * (1 - s), 0, 0];
             pose.tLHip = [-1.3 + s * 1.1, 0, -0.2]; pose.tLKnee = [1.4 - s * 1.2, 0, 0];
             pose.tRHip = [-1.2 + s * 1.0, 0, 0.2]; pose.tRKnee = [1.3 - s * 1.1, 0, 0];
           } else if (mId === "ex4") {
             pose.label = p < 0.5 ? "1/2 • Tuck Chin & Invert Over Shoulder" : "2/2 • Roll Through to Guard Base";
-            pose.tPos = [0, 0.34 + s * 0.32, 0];
+            pose.tPos = [0, 0.34 + s * 0.28, 0];
             pose.tRot = [p * Math.PI * 2, 0, 0];
             pose.tLHip = [-2.1, 0, 0]; pose.tLKnee = [2.2, 0, 0];
             pose.tRHip = [-2.1, 0, 0]; pose.tRKnee = [2.2, 0, 0];
           } else if (mId === "ex10") {
             const sw = Math.sin(p * Math.PI * 2);
             pose.label = "90/90 Hip Switches • Smooth Internal/External Rotation";
-            pose.tPos = [0, 0.22, 0];
+            pose.tPos = [0, 0.24, 0];
+            pose.tRot = [0, 0, 0];
             pose.tTorso = [0, sw * 0.45, 0];
             pose.tLHip = [-1.35, sw * 0.85, -0.35]; pose.tLKnee = [1.57, 0, 0];
             pose.tRHip = [-1.35, sw * 0.85, 0.35]; pose.tRKnee = [1.57, 0, 0];
           } else if (mId === "ex11" || mId === "ex17") {
             pose.label = p < 0.5 ? "1/2 • Pin Knee & Reach Across" : "2/2 • Open Thoracic Chest Rotation";
-            pose.tPos = [0, 0.22, 0];
+            pose.tPos = [0, 0.24, 0];
             pose.tRot = [0, 0, Math.PI / 2];
             pose.tTorso = [0, -0.3 + s * 1.3, 0];
             pose.tLSh = [0, 0, -1.4 - s * 1.2];
@@ -2323,6 +2270,7 @@
           } else {
             pose.label = p < 0.5 ? "1/2 • Stance & Tension Setup" : "2/2 • Controlled Rep & Reset";
             pose.tPos = [-0.2 + s * 0.32, 0.92 - s * 0.24, 0];
+            pose.tRot = [0, 0, 0];
             pose.tTorso = [0.22 * s, 0, 0];
             pose.tLHip = [-s * 1.05, 0, -0.15]; pose.tLKnee = [s * 1.25, 0, 0];
             pose.tRHip = [s * 0.45, 0, 0.15]; pose.tRKnee = [s * 0.75, 0, 0];
@@ -2333,14 +2281,14 @@
 
         if (pos === "Kesa Gatame") {
           pose.label = p < 0.5 ? "1/2 • Kesa Gatame Head & Near-Arm Clamp" : `2/2 • ${mType.toUpperCase()} Finish From Scarf Hold`;
-          pose.uPos = [0.1, 0.17, 0.05];
+          pose.uPos = [0.1, 0.22, 0.05];
           pose.uRot = [0, 0, 1.57];
           pose.uLSh = [0.2, 0, 1.45]; pose.uLEl = [-0.4, 0, 0];
           pose.uRSh = [-0.25, 0, -1.25]; pose.uREl = [-0.9, 0, 0];
           pose.uLHip = [-0.3, 0, -0.15]; pose.uLKnee = [0.4, 0, 0];
           pose.uRHip = [-0.3, 0, 0.15]; pose.uRKnee = [0.4, 0, 0];
 
-          pose.tPos = [-0.08, 0.22, -0.24];
+          pose.tPos = [-0.08, 0.25, -0.24];
           pose.tRot = [0.15, 0.55, -0.85];
           pose.tTorso = [0.35 + s * 0.12, -0.25, 0];
           pose.tLHip = [-0.95, -0.3, -0.35]; pose.tLKnee = [0.85, 0, 0];
@@ -2349,28 +2297,20 @@
           pose.tRSh = [-1.15 - s * 0.25, -0.2, -0.25]; pose.tREl = [-1.25 - s * 0.2, 0, 0];
         } else if (pos === "Side Control") {
           pose.label = p < 0.5 ? "1/2 • Side Control Chest & Hip Pin" : `2/2 • ${mType.toUpperCase()} Mechanic From Side`;
-          pose.uPos = [0.08, 0.17, 0.06];
+          pose.uPos = [0.08, 0.22, 0.06];
           pose.uRot = [0, 0, 1.57];
-          pose.uLSh = [0.1, 0, 1.25]; pose.uLEl = [-0.6, 0, 0];
-          pose.uRSh = [-0.2, 0, -1.35]; pose.uREl = [-0.8, 0, 0];
-          pose.uLHip = [-0.25, 0, -0.15]; pose.uLKnee = [0.35, 0, 0];
-          pose.uRHip = [-0.3, 0, 0.15]; pose.uRKnee = [0.4, 0, 0];
-
-          pose.tPos = [-0.12 + s * 0.06, 0.34 - s * 0.05, -0.36 + s * 0.04];
+          pose.tPos = [-0.12 + s * 0.06, 0.36 - s * 0.02, -0.36 + s * 0.04];
           pose.tRot = [0.38, 0, 0];
-          pose.tTorso = [0.55 + s * 0.2, -0.15, 0];
-          pose.tLHip = [-0.25, 0, -0.25]; pose.tLKnee = [1.65, 0, 0];
-          pose.tRHip = [-0.25, 0, 0.25]; pose.tRKnee = [1.65, 0, 0];
+          pose.tTorso = [0.55 + s * 0.18, -0.15, 0];
+          pose.tLHip = [-0.28, 0, -0.25]; pose.tLKnee = [1.62, 0, 0];
+          pose.tRHip = [-0.28, 0, 0.25]; pose.tRKnee = [1.62, 0, 0];
           pose.tLSh = [-1.2 - s * 0.25, 0.3, 0.25]; pose.tLEl = [-1.25 - s * 0.35, 0, 0];
           pose.tRSh = [-1.25 - s * 0.2, -0.3, -0.25]; pose.tREl = [-1.2 - s * 0.35, 0, 0];
         } else if (pos === "Mount") {
           pose.label = p < 0.5 ? "1/2 • Mount Hip & Chest Control" : `2/2 • ${mType.toUpperCase()} Execution From Mount`;
-          pose.uPos = [0.15, 0.17, 0];
+          pose.uPos = [0.15, 0.22, 0];
           pose.uRot = [0, 0, 1.57];
-          pose.uLHip = [-0.25, 0, -0.15]; pose.uLKnee = [0.35, 0, 0];
-          pose.uRHip = [-0.25, 0, 0.15]; pose.uRKnee = [0.35, 0, 0];
-
-          pose.tPos = [0.08, 0.41, 0];
+          pose.tPos = [0.08, 0.42, 0];
           pose.tRot = [0, 1.57, 0];
           pose.tTorso = [0.58 + s * 0.18, 0, 0];
           pose.tLHip = [-0.45, 0, -0.58]; pose.tLKnee = [1.65, 0, 0];
@@ -2379,14 +2319,14 @@
           pose.tRSh = [-1.25 - s * 0.2, -0.25, -0.2]; pose.tREl = [-1.3, 0, 0];
         } else if (pos === "Turtle") {
           pose.label = p < 0.5 ? "1/2 • Turtle Base & Breakdown" : `2/2 • ${mType.toUpperCase()} Entry From Turtle`;
-          pose.uPos = [0.18, 0.34, 0.08];
+          pose.uPos = [0.18, 0.36, 0.08];
           pose.uRot = [0, -1.57, 0];
-          pose.uTorso = [1.25, 0, 0];
+          pose.uTorso = [1.22, 0, 0];
           pose.uLHip = [-1.57, 0, -0.2]; pose.uLKnee = [1.65, 0, 0];
           pose.uRHip = [-1.57, 0, 0.2]; pose.uRKnee = [1.65, 0, 0];
           pose.uLSh = [-1.2, 0, 0.15]; pose.uRSh = [-1.2, 0, -0.15];
 
-          pose.tPos = [-0.22 + s * 0.08, 0.35, -0.25];
+          pose.tPos = [-0.22 + s * 0.08, 0.38, -0.25];
           pose.tRot = [0.35, 0.4, 0];
           pose.tTorso = [0.65 + s * 0.15, 0, 0];
           pose.tLHip = [-0.3, 0, -0.25]; pose.tLKnee = [1.65, 0, 0];
@@ -2395,36 +2335,58 @@
           pose.tRSh = [-1.35, -0.3, -0.25]; pose.tREl = [-1.45 - s * 0.25, 0, 0];
         } else if (pos === "Back Control") {
           pose.label = p < 0.5 ? "1/2 • Back Control Hooks & Seatbelt" : `2/2 • ${mType.toUpperCase()} Finish From Back`;
-          pose.uPos = [0, 0.22, 0.22];
-          pose.tPos = [0, 0.24, -0.22];
+          pose.uPos = [0, 0.25, 0.22];
+          pose.uRot = [0, 0, 0];
+          pose.uLHip = [-1.35, 0, -0.2]; pose.uLKnee = [1.45, 0, 0];
+          pose.uRHip = [-1.35, 0, 0.2]; pose.uRKnee = [1.45, 0, 0];
+          pose.tPos = [0, 0.26, -0.22];
+          pose.tRot = [0, 0, 0];
           pose.tLHip = [-1.4, -0.35, -0.3]; pose.tRHip = [-1.4, 0.35, 0.3];
           pose.tRSh = [-1.25, 0.4, -0.3]; pose.tREl = [-1.75 - s * 0.35, 0, 0];
           pose.tLSh = [-1.4, -0.3, 0.4]; pose.tLEl = [-1.55 - s * 0.25, 0, 0];
         } else if (pos === "Standing / Judo") {
           pose.label = p < 0.5 ? "1/2 • Standing Grip-Fight & Kuzushi" : `2/2 • ${mType.toUpperCase()} Throw / Takedown`;
-          pose.tPos = [-0.42 + s * 0.24, 0.94 - s * 0.18, 0];
-          pose.tRot = [0, 1.57, 0];
-          pose.tTorso = [0.25 + s * 0.2, 0, 0];
-          pose.tRSh = [-1.2, 0, 0]; pose.tLSh = [-1.2, 0, 0];
-          pose.uPos = [0.28 + s * 0.12, 0.94 - s * 0.38, 0];
-          pose.uRot = [0, -1.57, -s * 1.15];
+          Object.assign(pose, BASE_STAND_PAIR);
+          pose.tPos = [-0.38 + s * 0.24, 0.92 - s * 0.22, 0];
+          pose.tTorso = [0.22 + s * 0.25, 0, 0];
+          pose.uPos = [0.32 + s * 0.08, 0.92 - s * 0.58, 0];
+          pose.uRot = [0, -1.57, -s * 1.38];
+        } else if (pos === "Leg Entanglements") {
+          pose.label = p < 0.5 ? "1/2 • Ashi Garami / Saddle Knee-Line Control" : `2/2 • ${mType.toUpperCase()} Leg Lock Finish`;
+          pose.uPos = [0.22, 0.24, 0];
+          pose.uRot = [0, 0, 1.57];
+          pose.uLHip = [-0.45, 0, -0.2]; pose.uLKnee = [1.45, 0, 0];
+          pose.tPos = [-0.22, 0.24, 0.06];
+          pose.tRot = [0.18, 0.42, -1.48];
+          pose.tTorso = [0.12 - s * 0.1, 0.12, 0];
+          pose.tLSh = [-1.35, 0.3, 0.25]; pose.tLEl = [-1.75 - s * 0.2, 0, 0];
+          pose.tRSh = [-1.35, -0.3, -0.25]; pose.tREl = [-1.75 - s * 0.2, 0, 0];
         } else {
-          pose.label = p < 0.5 ? `1/2 • ${pos || 'Guard'} Off-Balance & Angle` : `2/2 • ${mType.toUpperCase()} Execution From Guard`;
-          pose.tPos = [-0.35, 0.2, 0];
-          pose.tRot = [0, 0, -Math.PI / 2.25];
-          pose.tLHip = [-1.55 - s * 0.25, -0.25, -0.15]; pose.tLKnee = [1.55, 0, 0];
-          pose.tRHip = [-1.35 - s * 0.25, 0.25, 0.15]; pose.tRKnee = [1.45, 0, 0];
-          pose.uPos = [0.28, 0.35, 0];
-          pose.uRot = [0, -1.57, 0];
-          pose.uLHip = [-0.3, 0, 0]; pose.uLKnee = [1.6, 0, 0];
-          pose.uRHip = [-0.3, 0, 0]; pose.uRKnee = [1.6, 0, 0];
-          pose.uTorso = [0.65, 0, 0];
-          if (mId === "kimura") {
-            pose.uRSh = [-0.3 - s * 0.85, 0, -1.4];
-            pose.uREl = [1.57, 0, 0];
+          // Guard / Half Guard / Open Guard / Passing fallback
+          const isPass = mType === "pass";
+          pose.label = isPass
+            ? (p < 0.5 ? `1/2 • ${pos || 'Open Guard'} Angle & Grip Setup` : `2/2 • Pass Completed to Side Control`)
+            : (p < 0.5 ? `1/2 • ${pos || 'Guard'} Off-Balance & Angle` : `2/2 • ${mType.toUpperCase()} Execution From Guard`);
+
+          if (isPass) {
+            pose.uPos = [-0.24, 0.22, 0.04];
+            pose.uRot = [0, 0, -1.52];
+            pose.tPos = [0.28 - s * 0.34, 0.38, s * 0.08];
+            pose.tRot = [s * 0.32, -1.57 + s * 0.78, s * 0.2];
+            pose.tTorso = [0.48 + s * 0.14, -s * 0.18, 0];
+            pose.tLHip = [-0.42, 0, -0.22]; pose.tLKnee = [1.58, 0, 0];
+            pose.tRHip = [-0.42, 0, 0.22]; pose.tRKnee = [1.58, 0, 0];
+          } else {
+            Object.assign(pose, BASE_KNEEL_UKE, BASE_GUARD_TORI);
+            pose.tPos = [-0.34 + s * 0.08, 0.23, s * 0.06];
+            pose.tRot = [s * 0.22, s * 0.35, -1.45];
+            pose.tLHip = [-1.55 - s * 0.28, -0.22, -0.15]; pose.tLKnee = [1.55, 0, 0];
+            pose.tRHip = [-1.35 - s * 0.22, 0.22, 0.15]; pose.tRKnee = [1.45, 0, 0];
+            if (mType === "sweep") {
+              pose.uPos = [0.26 - s * 0.14, 0.38 - s * 0.16, s * 0.08];
+              pose.uRot = [0, -1.57, -s * 1.38];
+            }
           }
-          pose.tLSh = [-1.25, 0.2, 0.15]; pose.tLEl = [-1.2, 0, 0];
-          pose.tRSh = [-1.25, -0.2, -0.15]; pose.tREl = [-1.2, 0, 0];
         }
         return pose;
       }
@@ -2701,7 +2663,7 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    // ==================== RECORDED VIDEO SLOT REGISTRY & BELT CURRICULUM SYSTEM (v3.0.7.2) ====================
+    // ==================== RECORDED VIDEO SLOT REGISTRY & BELT CURRICULUM SYSTEM (v3.0.9.2) ====================
     // When Jamie uploads recorded technique videos in future updates, map moveId -> video filename/URL here:
     const RECORDED_VIDEO_SLOTS = {
       rev_triangle: { slotCode: "VID-REV_TRIANGLE", src: "", coachNote: "Upload clip from Side Control / North-South into Reverse Triangle" },
@@ -2800,6 +2762,21 @@
       deephalf_waiter: { minBelt: "Purple", difficulty: "Advanced • Level 3", ibjjf: "Legal All Belts", priority: false },
       kguard_krab: { minBelt: "Purple", difficulty: "Advanced • Level 3", ibjjf: "Legal All Belts", priority: false },
 
+      // Additional White, Blue, Purple & Brown Moves (v3.0.9)
+      knee_on_belly: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (2 Points)", priority: true },
+      scissor_sweep_only: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
+      hip_bump_sweep: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
+      von_flue: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
+      omoplata_sub: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
+      ankle_pick: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
+      sumi_gaeshi: { minBelt: "Blue", difficulty: "Intermediate • Level 2", ibjjf: "Legal All Belts", priority: false },
+      harai_goshi_single: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
+      xguard_classic: { minBelt: "Blue", difficulty: "Intermediate • Level 2", ibjjf: "Legal All Belts", priority: false },
+      slx_ankle_sweep: { minBelt: "Blue", difficulty: "Intermediate • Level 2", ibjjf: "Legal All Belts", priority: false },
+      bodylock_pressure: { minBelt: "Blue", difficulty: "Intermediate • Level 2", ibjjf: "Legal All Belts", priority: false },
+      calf_slicer: { minBelt: "Brown", difficulty: "Expert • Level 4", ibjjf: "Brown/Black IBJJF & ADCC (Banned White–Purple)", priority: false },
+      toe_hold: { minBelt: "Brown", difficulty: "Expert • Level 4", ibjjf: "Brown/Black IBJJF & ADCC (Banned White–Purple)", priority: false },
+      outside_heelhook: { minBelt: "Brown", difficulty: "Expert • Level 4", ibjjf: "Brown/Black No-Gi & ADCC Only (Banned Gi)", priority: false },
       // Brown / Black Belt & No-Gi Advanced (Slicers, Kneebars, Heel Hooks, Twister)
       heelhook_in: { minBelt: "Brown", difficulty: "Expert • Level 4", ibjjf: "Brown/Black No-Gi & ADCC Only (Banned Gi & White–Purple)", priority: false },
       kneebar: { minBelt: "Brown", difficulty: "Expert • Level 4", ibjjf: "Brown/Black IBJJF & ADCC (Banned White–Purple)", priority: false },
@@ -3422,7 +3399,7 @@
         cues: ["Use body weight and hip drop—not just arm pull", "Cover back of neck immediately when hands touch mat"],
         mistakes: ["Pulling straight down while standing square in front"]
       },
-      // --- EXPANDED SUBMISSIONS (v3.0.7.2) ---
+      // --- EXPANDED SUBMISSIONS (v3.0.9.2) ---
       { id: "crucifix", name: "Crucifix Choke & Armbar", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Turtle", "Back Control"],
         entries: {
@@ -3490,7 +3467,7 @@
         mistakes: ["Attempting Twister in IBJJF tournaments (strictly illegal)"]
       },
 
-      // --- EXPANDED SWEEPS & ESCAPES (v3.0.7.2) ---
+      // --- EXPANDED SWEEPS & ESCAPES (v3.0.9.2) ---
       { id: "lumberjack_sweep", name: "Lumberjack / Tripod & Sickle Sweep", cat: "Sweep", rule: "Both", diagram: "sweep",
         positions: ["Closed Guard", "De La Riva / RDLR", "Butterfly Guard"],
         entries: {
@@ -3577,7 +3554,7 @@
         mistakes: ["Pulling backward instead of driving your shoulder forward into Uke"]
       },
 
-      // --- EXPANDED GUARD PASSES (v3.0.7.2) ---
+      // --- EXPANDED GUARD PASSES (v3.0.9.2) ---
       { id: "longstep_pass", name: "Long-Step & Backstep Pass", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["De La Riva / RDLR", "Half Guard", "Deep Half / Z-Guard"],
         entries: {
@@ -3601,7 +3578,7 @@
         cues: ["Use your hip and chest weight to keep Uke's knees pinned together", "Walk hips toward Uke's head once knees are folded"],
         mistakes: ["Letting Uke square their hips back up before pinning the top knee"]
       },
-      // --- KESA GATAME (SCARF HOLD) CONTROL & SUBMISSIONS (v3.0.7.2) ---
+      // --- KESA GATAME (SCARF HOLD) CONTROL & SUBMISSIONS (v3.0.9.2) ---
       { id: "kesa_control", name: "Kesa Gatame (Scarf Hold) Pin & Chest Compression", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["Kesa Gatame", "Side Control", "Standing / Judo"],
         entries: {
@@ -3632,6 +3609,150 @@
         flow: ["Kesa Gatame Head & Tricep Clamp", "Pull head up into ribs & compress sternum (Chest-Compression Choke)", "If Uke bridges toward you → Switch straight to Arm Triangle (Kata Gatame)"],
         cues: ["Grip your own thigh/knee behind Uke's neck for maximum leverage", "Exhale and sink your ribcage weight directly onto Uke's solar plexus"],
         mistakes: ["Leaving space under Uke's neck or letting Uke slip their trapped elbow out"]
+      }
+,
+      // --- 14 NEW TECHNIQUES ADDED IN V3.0.9 ---
+      { id: "von_flue", name: "Von Flue Choke (Shoulder Pressure Counter)", cat: "Submission", rule: "Both", diagram: "choke",
+        positions: ["Side Control", "Half Guard"],
+        entries: {
+          "Side Control": "When bottom opponent refuses to let go of a guillotine headlock after you pass to side control, trap their choking arm against your hip, clasp hands under their far armpit, and drive your shoulder directly into their carotid.",
+          "Half Guard": "Pass half guard while opponent clings to headlock, trap the arm, and finish with shoulder pressure."
+        },
+        flow: ["Pass to Side Control while opponent holds Guillotine", "Trap choking arm & lock gable grip under far shoulder", "Drive shoulder into carotid (or switch to Americana if they release head)"],
+        cues: ["Keep your head low beside their chest so they cannot bridge you over", "Trap their wrist/elbow tightly against your body so they cannot pull the arm out"],
+        mistakes: ["Trying to pull your head backward instead of driving your shoulder downward"]
+      },
+      { id: "omoplata_sub", name: "Omoplata (Shoulder Lock & Sweep)", cat: "Submission", rule: "Both", diagram: "kimura",
+        positions: ["Closed Guard", "Spider & Lasso", "Rubber Guard"],
+        entries: {
+          "Closed Guard": "Control one wrist, pivot 90°, throw leg over opponent's shoulder, sit up while hugging their far hip so they cannot forward-roll, and lean forward.",
+          "Spider & Lasso": "Drop lasso leg over shoulder from bicep control and kick hip out into Omoplata.",
+          "Rubber Guard": "Clear arm from Mission Control to New York and swing leg over shoulder."
+        },
+        flow: ["Closed / Spider Guard Arm Isolation", "Swing leg over shoulder & sit up (Omoplata)", "If opponent forward-rolls to escape → Follow momentum into Top Side Control (+2 Sweep)"],
+        cues: ["Control the far hip/belt immediately upon sitting up to prevent the roll", "Angle chest toward opponent's head—not sideways"],
+        mistakes: ["Staying flat on your back after throwing the leg over"]
+      },
+      { id: "scissor_sweep_only", name: "Scissor Sweep (Classic Closed Guard)", cat: "Sweep", rule: "Both", diagram: "sweep",
+        positions: ["Closed Guard"],
+        entries: {
+          "Closed Guard": "Secure cross-collar and same-side sleeve grip, shrimp hips out onto your side, place top shin diagonally across opponent's chest, and chop bottom leg at the ankle (+2 Sweep)."
+        },
+        flow: ["Collar & Sleeve Grip → Shrimp onto hip", "Pull opponent's weight onto top shin & chop bottom ankle (+2 Sweep)", "Follow straight up to Top Mount (+4)"],
+        cues: ["Load opponent's weight forward onto your top shin before chopping", "Keep top knee angled upward toward their far shoulder"],
+        mistakes: ["Sweeping while flat on your spine without shrimping out first"]
+      },
+      { id: "hip_bump_sweep", name: "Hip Bump Sweep (Sit-Up Sweep)", cat: "Sweep", rule: "Both", diagram: "sweep",
+        positions: ["Closed Guard"],
+        entries: {
+          "Closed Guard": "When opponent postures tall inside closed guard with hands on your hips, open guard, post onto one hand behind you, drive hips explosively into their chest, and roll them over (+2 Sweep)."
+        },
+        flow: ["Opponent postures tall in Closed Guard", "Sit up onto hand & drive hips into chest (Hip Bump +2)", "If opponent posts hand on mat → Catch Figure-4 Kimura or Guillotine"],
+        cues: ["Rise up onto your hand—not just your elbow—for maximum hip height", "Trap opponent's posting arm on the sweeping side"],
+        mistakes: ["Driving backward instead of up and across at a 45° angle"]
+      },
+      { id: "knee_on_belly", name: "Knee on Belly (Control & +2 Points)", cat: "Guard Pass", rule: "Both", diagram: "pass",
+        positions: ["Side Control", "Mount"],
+        entries: {
+          "Side Control": "From side control, grip far collar/shoulder and near hip/belt, pop up onto active toes, and place shin diagonally across opponent's lower ribs/belt line (+2 Points).",
+          "Mount": "Transition from mount to Knee on Belly when opponent bridges or turns onto their side."
+        },
+        flow: ["Side Control Pin → Pop up to Knee on Belly (+2 Points)", "Opponent pushes knee with near hand → Spin into Far-Side Armbar or Baseball Bat Choke"],
+        cues: ["Keep outside foot posted wide for dynamic balance", "Drive shin pressure down through their solar plexus—not their hips"],
+        mistakes: ["Putting both knees down or leaning too far forward over their head"]
+      },
+      { id: "bodylock_pressure", name: "Bodylock Pass (Chest-to-Chest)", cat: "Guard Pass", rule: "Both", diagram: "pass",
+        positions: ["Butterfly Guard", "Half Guard", "Closed Guard"],
+        entries: {
+          "Butterfly Guard": "Pummel double underhooks, clasp hands around waist below ribs, pin head under opponent's chin, tripod hips high, and step over one leg at a time (+3 Pass).",
+          "Half Guard": "Lock around waist from top half guard to flatten knee shield and step across.",
+          "Closed Guard": "Break guard open directly into low hip bodylock."
+        },
+        flow: ["Double Underhooks → Clasp Bodylock around waist", "Tripod hips & clear hooks → Pass to Side Control (+3)", "Climb directly to Mount (+4) or Arm Triangle"],
+        cues: ["Keep forehead tucked tightly under opponent's jawline", "Walk hips side-to-side to clear butterfly hooks before stepping over"],
+        mistakes: ["Leaving hips low on knees where butterfly hooks can elevate you"]
+      },
+      { id: "xguard_classic", name: "X-Guard Sweep (Classic Stand-Up)", cat: "Sweep", rule: "Both", diagram: "sweep",
+        positions: ["X-Guard & SLX", "Butterfly Guard"],
+        entries: {
+          "X-Guard & SLX": "Trap opponent's leg over your shoulder, hook top foot on hip and bottom hook behind knee, extend legs to force hands to mat, and execute Technical Stand-Up (+2 Sweep).",
+          "Butterfly Guard": "Elevate standing passer with butterfly hook directly underneath into X-Guard."
+        },
+        flow: ["Butterfly / Shin-to-Shin → Enter X-Guard", "Extend X-hooks to stretch base → Technical Stand-Up (+2 Sweep)", "Follow immediately into Knee-Cut or Leg-Drag Pass"],
+        cues: ["Clamp opponent's ankle tightly between your ear and shoulder", "Never let go of the ankle until you are standing in base"],
+        mistakes: ["Letting opponent clear your top hip hook and sprawl on you"]
+      },
+      { id: "slx_ankle_sweep", name: "Single-Leg X Sweep (Ashi Garami)", cat: "Sweep", rule: "Both", diagram: "sweep",
+        positions: ["X-Guard & SLX", "De La Riva / RDLR", "Leg Entanglements"],
+        entries: {
+          "X-Guard & SLX": "Place outside foot firmly on opponent's hip, pinch knees tightly around thigh, hug heel to ribs, and twist hips onto your side to knock them down (+2 Sweep).",
+          "De La Riva / RDLR": "Switch from DLR hook to inside Single-Leg X against standing passer.",
+          "Leg Entanglements": "Use SLX twist sweep to off-balance before finishing Straight Ankle Lock."
+        },
+        flow: ["Shin-to-Shin / DLR → Lock Single-Leg X", "Twist hips & drop knees outward → Knock down (+2 Sweep)", "Attack Straight Ankle Lock or come up into Leg-Drag Pass"],
+        cues: ["Keep outside heel hooked into hip crease and knees pinched tight", "Turn your belly toward the mat as you sweep"],
+        mistakes: ["Leaving your knees wide open so opponent steps right out"]
+      },
+      { id: "harai_goshi_single", name: "Harai Goshi (Sweeping Hip Throw)", cat: "Judo Throw", rule: "Both", diagram: "judo",
+        positions: ["Standing / Judo"],
+        entries: {
+          "Standing / Judo": "Secure high collar/underhook and sleeve grip, pull opponent forward onto toes (Kuzushi), backstep across hips with knees bent, and sweep sweeping leg across their thigh."
+        },
+        flow: ["Collar/Underhook + Sleeve Pull (Kuzushi)", "Step across hips & sweep thigh (Harai Goshi)", "Land directly into Kesa Gatame or Side Control"],
+        cues: ["Load opponent's hips onto your lower back before sweeping", "Turn head and shoulders toward the mat as you finish"],
+        mistakes: ["Sweeping with a straight leg while leaning backward"]
+      },
+      { id: "sumi_gaeshi", name: "Sumi Gaeshi (Corner Reversal / Single-Leg Counter)", cat: "Judo Throw", rule: "Both", diagram: "judo",
+        positions: ["Standing / Judo", "Butterfly Guard"],
+        entries: {
+          "Standing / Judo": "When opponent shoots a Single-Leg takedown, grab overhook/belt grip, sit close to their supporting foot, place butterfly instep inside thigh, and roll overhead.",
+          "Butterfly Guard": "Pull opponent forward into butterfly hook elevation straight to Mount (+4)."
+        },
+        flow: ["Opponent shoots Single-Leg / drives forward", "Overhook + Sit underneath hips → Elevate overhead (Sumi Gaeshi)", "Land straight into Top Mount (+4) or Armbar"],
+        cues: ["Sit your hips right next to their planted heel—never far away", "Pull their chest tight to yours as you roll backward"],
+        mistakes: ["Sitting too far away so opponent simply steps over you"]
+      },
+      { id: "ankle_pick", name: "Ankle Pick (Collar-Tie Snap Entry)", cat: "Takedown", rule: "Both", diagram: "takedown",
+        positions: ["Standing / Judo", "Butterfly Guard"],
+        entries: {
+          "Standing / Judo": "Snap opponent's head downward with a heavy collar-tie so they step forward to catch balance, drop your level, scoop the near heel/ankle, and drive forward (+2 Takedown).",
+          "Butterfly Guard": "Seated collar-snap ankle pick wrestle-up."
+        },
+        flow: ["Heavy Collar-Tie Snap → Opponent steps lead foot forward", "Drop level & scoop heel while pulling head down (Ankle Pick +2)", "Pass directly into Side Control"],
+        cues: ["Pull the collar-tie downward toward the mat as you lift the heel", "Keep your back straight and head up when dropping levels"],
+        mistakes: ["Reaching for the ankle without snapping the head down first"]
+      },
+      { id: "calf_slicer", name: "Calf Slicer (Truck & Half-Guard Counter)", cat: "Submission", rule: "Both", diagram: "leglock",
+        positions: ["Leg Entanglements", "Back Control", "Half Guard"],
+        entries: {
+          "Leg Entanglements": "Place your shin directly behind opponent's knee crease, figure-4 your own ankles, and pull opponent's foot/shin toward their glute (Brown/Black IBJJF & ADCC).",
+          "Back Control": "From Truck control, lock figure-4 behind the knee and compress.",
+          "Half Guard": "Counter lockdown/half-guard pass from top turtle roll."
+        },
+        flow: ["Truck / Back-Take Entry", "Place shin behind knee crease & lock figure-4", "Pull ankle toward hip for Calf Slicer finish"],
+        cues: ["Place the sharp blade of your shin deep into the back of the knee", "Check IBJJF belt rules (legal Brown/Black & ADCC)"],
+        mistakes: ["Attempting at White, Blue, or Purple belt in IBJJF tournaments"]
+      },
+      { id: "toe_hold", name: "Figure-4 Toe Hold", cat: "Submission", rule: "Both", diagram: "leglock",
+        positions: ["Leg Entanglements", "Half Guard", "De La Riva / RDLR"],
+        entries: {
+          "Leg Entanglements": "Grip opponent's toes/ball of foot with one hand, weave other wrist under Achilles tendon to lock figure-4 on your own wrist, and rotate heel toward their hip.",
+          "Half Guard": "Backstep from top half guard to catch the exposed foot in a figure-4 Toe Hold.",
+          "De La Riva / RDLR": "Counter DLR hook with figure-4 foot grip when passer steps across."
+        },
+        flow: ["50/50 / Top Half Backstep", "Lock Figure-4 on ball of foot & rotate toward glute", "If opponent straightens leg → Switch to Kneebar"],
+        cues: ["Cup the ball/toes of the foot—never the ankle", "Keep opponent's knee bent and trapped between your thighs"],
+        mistakes: ["Applying toe hold while your own back or heel is exposed"]
+      },
+      { id: "outside_heelhook", name: "Outside Heel Hook (Outside Ashi)", cat: "Submission", rule: "No-Gi", diagram: "leglock",
+        positions: ["Leg Entanglements", "X-Guard & SLX"],
+        entries: {
+          "Leg Entanglements": "From Outside Ashi Garami, pinch knees tightly above opponent's knee line, cup heel in forearm pit, lock gable/butterfly grip, and bridge hips laterally (No-Gi Brown/Black & ADCC).",
+          "X-Guard & SLX": "Transition from Single-Leg X to Outside Ashi when opponent clears the hip foot."
+        },
+        flow: ["Single-Leg X → Switch to Outside Ashi Garami", "Pinch knees above knee line & expose heel", "Rotate heel smoothly with hip bridge"],
+        cues: ["Control the knee line first—if the knee slips out, the heel hook is gone", "Rotate with your whole torso and hips, not just your arms"],
+        mistakes: ["Reaping or heel hooking in Gi or beginner IBJJF divisions"]
       }
     ];
 
@@ -4299,7 +4420,7 @@
     ];
 
 
-    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v3.0.7.2) ====================
+    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v3.0.9.2) ====================
     const MOTIVATIONAL_QUOTES = [
       { text: "A black belt is a white belt who never quit.", author: "Brazilian Jiu-Jitsu Proverb" },
       { text: "Flow with the go. When the opponent pushes, pull; when they pull, push.", author: "Master Rickson Gracie" },
@@ -4636,7 +4757,7 @@
       renderWelcomeScreen();
     }
 
-    // ==================== NAVIGATION & ORGANIZED SUB-VIEWS (v3.0.7) ====================
+    // ==================== NAVIGATION & ORGANIZED SUB-VIEWS (v3.0.9) ====================
     function switchTab(tabName) {
       stop3DViewer();
       ["home", "academy", "positions", "diary", "drills", "tools"].forEach(t => {
@@ -4657,7 +4778,7 @@
       if (tabName === "positions") { initPositionPills(); renderMoves(); }
       if (tabName === "diary") { populateMoveSelect(); renderDiaryHistory(); renderClubFullTimetable(); renderWeeklyPlan(); runAiCoach(); }
       if (tabName === "drills") { renderExercises(); }
-      if (tabName === "tools") { renderBasics(); renderBeltRoadmap(); renderTeamSync(); renderStudy(); renderNoGiAndRules(); }
+      if (tabName === "tools") { renderBasics(); renderBeltRoadmap(); renderTeamSync(); renderFutureFrameworkCard(); renderStudy(); renderNoGiAndRules(); }
     }
 
     function setDiarySub(sub, btnEl) {
@@ -4675,7 +4796,7 @@
       if (sub === "timetable") { renderClubFullTimetable(); renderWeeklyPlan(); }
     }
 
-    // ==================== ACADEMY CURRICULUM & BEGINNER SYLLABUS DATABASE (v3.0.7) ====================
+    // ==================== ACADEMY CURRICULUM & BEGINNER SYLLABUS DATABASE (v3.0.9) ====================
     let activeAcademyBelt = "White";
 
     const ACADEMY_CURRICULUM_DB = {
@@ -4851,6 +4972,22 @@
             }).join("")}
           </div>
 
+          <div class="subcard mb-2" style="border-left: 3px solid var(--tatami-hi); background: #10151a;">
+            <div class="row-between mb-1">
+              <span class="eyebrow" style="color: var(--tatami-hi);">🔬 Deep Mastery Breakdown</span>
+              ${mod.items[0] && mod.items[0].moveId ? `<button type="button" class="btn btn-sm btn-tatami" style="padding:3px 9px;font-size:10.5px;" onclick="openMoveModal('${mod.items[0].moveId}')">🎥 Watch 3D Demo</button>` : ''}
+            </div>
+            <div style="font-size:12px;color:#e2e8f0;margin-bottom:5px;">
+              <strong style="color:#fda4af;">What to Improve:</strong> ${mod.whatToImprove || 'Eliminating late frames, rushing entries before off-balancing (Kuzushi), and losing hip/elbow connection.'}
+            </div>
+            <div style="font-size:12px;color:#e2e8f0;margin-bottom:5px;">
+              <strong style="color:#fcd34d;">How to Improve:</strong> ${mod.howToImprove || mod.homeDrill + ' ' + mod.gymDrill}
+            </div>
+            <div style="font-size:12px;color:#6ee7b7;">
+              <strong>📈 How to Know You're Getting Better:</strong> ${mod.progressionCheck || 'You hold or escape the position with less muscular tension, make higher-ranked or equal partners work harder, and chain to your next step smoothly.'}
+            </div>
+          </div>
+
           <div class="grid-2">
             <div class="subcard" style="border-left: 3px solid var(--gold);">
               <div class="eyebrow" style="color: #fcd34d;">🏠 Drill at Home</div>
@@ -4879,6 +5016,64 @@
         return { needsReminder: true, title: `Coach Rafa Check-In (${daysAgo}d since last log)`, msg: `Trained lately, ${athleteName}? Your last logged roll was ${daysAgo} day${daysAgo > 1 ? 's' : ''} ago.` };
       }
       return { needsReminder: false, title: "", msg: "" };
+    }
+
+
+    function toggleHomeQuickMoves() {
+      const mDrawer = document.getElementById("home-quick-moves-drawer");
+      const wDrawer = document.getElementById("home-quick-week-drawer");
+      if (wDrawer) wDrawer.classList.add("hidden");
+      if (mDrawer) {
+        mDrawer.classList.toggle("hidden");
+        if (!mDrawer.classList.contains("hidden")) renderHomeQuickDrawers();
+      }
+    }
+
+    function toggleHomeQuickWeek() {
+      const mDrawer = document.getElementById("home-quick-moves-drawer");
+      const wDrawer = document.getElementById("home-quick-week-drawer");
+      if (mDrawer) mDrawer.classList.add("hidden");
+      if (wDrawer) {
+        wDrawer.classList.toggle("hidden");
+        if (!wDrawer.classList.contains("hidden")) renderHomeQuickDrawers();
+      }
+    }
+
+    function renderHomeQuickDrawers() {
+      const mList = document.getElementById("home-quick-moves-list");
+      if (mList) {
+        const coreIds = ["americana", "kimura", "armbar", "rnc", "triangle", "scissor", "oldschool", "kneecut_pass"];
+        const topUsed = MOVES_DB.filter(m => (state.moveHits[m.id]?.train || 0) + (state.moveHits[m.id]?.comp || 0) > 0)
+          .sort((a, b) => ((state.moveHits[b.id]?.train || 0) + (state.moveHits[b.id]?.comp || 0)) - ((state.moveHits[a.id]?.train || 0) + (state.moveHits[a.id]?.comp || 0)))
+          .slice(0, 4);
+        const displayMoves = topUsed.length >= 4 ? topUsed : [...topUsed, ...MOVES_DB.filter(m => coreIds.includes(m.id) && !topUsed.some(t => t.id === m.id))].slice(0, 5);
+        mList.innerHTML = displayMoves.map(m => {
+          const tot = (state.moveHits[m.id]?.train || 0) + (state.moveHits[m.id]?.comp || 0);
+          return `
+            <div class="row-between" style="background: var(--surface-2); padding: 6px 9px; border-radius: 7px; font-size: 12px;">
+              <span style="font-weight: 700; cursor: pointer;" onclick="openMoveModal('${m.id}')">${m.name}</span>
+              <div class="row-center" style="gap: 5px;">
+                <span class="badge badge-tatami">${tot}</span>
+                <button type="button" class="btn btn-sm btn-ghost" style="padding: 2px 7px;" onclick="adjustMoveHit('${m.id}','train',-1,event); renderHomeQuickDrawers();">-</button>
+                <button type="button" class="btn btn-sm btn-tatami" style="padding: 2px 8px;" onclick="adjustMoveHit('${m.id}','train',1,event); renderHomeQuickDrawers();">+1</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      const wList = document.getElementById("home-quick-week-list");
+      if (wList) {
+        wList.innerHTML = DAYS_ORDER.map(day => {
+          const d = state.weeklyPlan[day] || { type: "", time: "", focus: "", done: false };
+          return `
+            <div class="row-between" style="background: var(--surface-2); padding: 6px 9px; border-radius: 7px; font-size: 12px;">
+              <div style="cursor: pointer;" onclick="openDayModal('${day}')">
+                <strong>${day.slice(0, 3)}</strong>: <span class="subtext">${d.type || 'Open (Tap to set)'}</span>
+              </div>
+              <button type="button" class="btn btn-sm ${d.done ? 'btn-emerald' : 'btn-ghost'}" style="padding: 2px 8px; font-size: 10.5px;" onclick="toggleDayDone('${day}'); renderHomeQuickDrawers();">${d.done ? '✓ Done' : 'Check'}</button>
+            </div>`;
+        }).join("");
+      }
     }
 
     function renderHome() {
@@ -4953,15 +5148,22 @@
         : `<p class="subtext" style="font-size:12.5px;">Tap <strong>3D Moves</strong> or <strong>Log & Coaches</strong> to start building your move stats.</p>`;
     }
 
-    // ==================== EXPANDED TIERED ACHIEVEMENTS (1, 10, 25, 50) & MAT CHALLENGES (v3.0.7) ====================
+    // ==================== LIFETIME & DYNAMIC ACHIEVEMENTS + SCALING MAT CHALLENGES (v3.0.9) ====================
+    function getNextMilestoneTarget(currentVal, baseSteps) {
+      for (const step of baseSteps) {
+        if (currentVal < step) return step;
+      }
+      // Beyond the highest base step, keep scaling forever by +100 / +250 / +500
+      const last = baseSteps[baseSteps.length - 1] || 100;
+      const mult = Math.floor((currentVal - last) / 100) + 1;
+      return last + mult * 100;
+    }
+
     function getAllAchievements() {
       const hits = state.moveHits || {};
       const sumMove = (id) => ((hits[id]?.train || 0) + (hits[id]?.comp || 0));
-      const trainMove = (id) => (hits[id]?.train || 0);
-      const compMove = (id) => (hits[id]?.comp || 0);
 
       let totalHits = 0;
-      let totalCompHits = 0;
       let totalSweeps = 0;
       let totalPasses = 0;
       let totalTakedowns = 0;
@@ -4972,7 +5174,6 @@
         const tr = hits[m.id]?.train || 0;
         const cp = hits[m.id]?.comp || 0;
         totalHits += tr + cp;
-        totalCompHits += cp;
         if (m.cat === "Sweep") totalSweeps += tr + cp;
         if (m.cat === "Guard Pass") totalPasses += tr + cp;
         if (m.cat === "Takedown" || m.cat === "Judo Throw") totalTakedowns += tr + cp;
@@ -4987,32 +5188,42 @@
       const triangleTotal = sumMove("triangle") + sumMove("rev_triangle");
       const kesaTotal = sumMove("kesa_control") + sumMove("kesa_armbar") + sumMove("kesa_choke");
 
+      // Dynamic lifetime scaling targets (never run out across White -> Black belt!)
+      const nextSessTarget = getNextMilestoneTarget(sessions, [1, 10, 25, 50, 100, 250, 500, 1000]);
+      const nextHitsTarget = getNextMilestoneTarget(totalHits, [10, 25, 50, 100, 250, 500, 1000, 2500]);
+      const nextKimTarget = getNextMilestoneTarget(sumMove("kimura"), [1, 10, 25, 50, 100, 250]);
+      const nextArmTarget = getNextMilestoneTarget(sumMove("armbar"), [1, 10, 25, 50, 100, 250]);
+      const nextAmeTarget = getNextMilestoneTarget(sumMove("americana"), [1, 10, 25, 50, 100, 250]);
+
       return [
-        // Sessions & Mat Consistency
+        // Dynamic Lifelong Scaling Milestones (Always push to the next horizon)
+        { id: "ach_dyn_sessions", badgeIcon: "♾️", tier: `Next: ${nextSessTarget}`, title: `Lifetime Mat Consistency (${nextSessTarget} Sessions)`, desc: `Dynamic lifelong goal: reach ${nextSessTarget} logged sessions (scales forever)`, rewardTitle: nextSessTarget >= 100 ? "Black Belt Ironman" : "Mat Dedicated", progress: `${sessions}/${nextSessTarget}`, done: sessions >= nextSessTarget },
+        { id: "ach_dyn_hits", badgeIcon: "⚡", tier: `Next: ${nextHitsTarget}`, title: `Lifetime Move Mastery (${nextHitsTarget} Moves Hit)`, desc: `Dynamic lifelong goal: land ${nextHitsTarget} total moves across all rolls`, rewardTitle: nextHitsTarget >= 250 ? "Lifetime Grappler" : "Technique Collector", progress: `${totalHits}/${nextHitsTarget}`, done: totalHits >= nextHitsTarget },
+        { id: "ach_dyn_kim", badgeIcon: "🦾", tier: `Next: ${nextKimTarget}`, title: `Kimura Lifetime Ladder (${nextKimTarget})`, desc: `Scaling Kimura milestone (${nextKimTarget} Kimuras landed)`, rewardTitle: "Kimura Lifter", progress: `${sumMove("kimura")}/${nextKimTarget}`, done: sumMove("kimura") >= nextKimTarget },
+        { id: "ach_dyn_arm", badgeIcon: "⚔️", tier: `Next: ${nextArmTarget}`, title: `Armbar Lifetime Ladder (${nextArmTarget})`, desc: `Scaling Juji Gatame milestone (${nextArmTarget} Armbars landed)`, rewardTitle: "Armbar Architect", progress: `${sumMove("armbar")}/${nextArmTarget}`, done: sumMove("armbar") >= nextArmTarget },
+        { id: "ach_dyn_ame", badgeIcon: "⚓", tier: `Next: ${nextAmeTarget}`, title: `Americana Lifetime Ladder (${nextAmeTarget})`, desc: `Scaling Americana milestone (${nextAmeTarget} Americanas landed)`, rewardTitle: "Shoulder Lock Specialist", progress: `${sumMove("americana")}/${nextAmeTarget}`, done: sumMove("americana") >= nextAmeTarget },
+
+        // Tiered Progression Milestones (1 • 10 • 25 • 50+)
         { id: "ach_sess_1", badgeIcon: "🥋", tier: "Tier 1", title: "First Step on the Mats", desc: "Log 1 training or sparring session", rewardTitle: "Mat Initiate", progress: `${Math.min(sessions, 1)}/1`, done: sessions >= 1 },
         { id: "ach_sess_10", badgeIcon: "🛡️", tier: "Tier 10", title: "Ten Sessions Logged", desc: "Log 10 training or sparring sessions", rewardTitle: "Tatami Regular", progress: `${Math.min(sessions, 10)}/10`, done: sessions >= 10 },
         { id: "ach_sess_25", badgeIcon: "🔥", tier: "Tier 25", title: "25 Mat Sessions", desc: "Log 25 training or sparring sessions", rewardTitle: "Iron Mat Warrior", progress: `${Math.min(sessions, 25)}/25`, done: sessions >= 25 },
         { id: "ach_sess_50", badgeIcon: "👑", tier: "Tier 50", title: "50 Sessions Milestone", desc: "Log 50 training or sparring sessions", rewardTitle: "Game Fight Veteran", progress: `${Math.min(sessions, 50)}/50`, done: sessions >= 50 },
 
-        // Kimura (1, 10, 25, 50)
         { id: "ach_kim_1", badgeIcon: "🦾", tier: "Tier 1", title: "First Kimura Tap", desc: "Hit 1 Kimura", rewardTitle: "Kimura Starter", progress: `${Math.min(sumMove("kimura"), 1)}/1`, done: sumMove("kimura") >= 1 },
         { id: "ach_kim_10", badgeIcon: "🦾", tier: "Tier 10", title: "Kimura Collector (10)", desc: "Hit 10 Kimuras", rewardTitle: "Kimura Trap Specialist", progress: `${Math.min(sumMove("kimura"), 10)}/10`, done: sumMove("kimura") >= 10 },
         { id: "ach_kim_25", badgeIcon: "🦾", tier: "Tier 25", title: "Kimura Enforcer (25)", desc: "Hit 25 Kimuras", rewardTitle: "Figure-4 Architect", progress: `${Math.min(sumMove("kimura"), 25)}/25`, done: sumMove("kimura") >= 25 },
         { id: "ach_kim_50", badgeIcon: "🦾", tier: "Tier 50", title: "Kimura Master (50)", desc: "Hit 50 Kimuras", rewardTitle: "Grandmaster of the Kimura", progress: `${Math.min(sumMove("kimura"), 50)}/50`, done: sumMove("kimura") >= 50 },
 
-        // Americana (1, 10, 25, 50)
         { id: "ach_ame_1", badgeIcon: "⚓", tier: "Tier 1", title: "First Americana Tap", desc: "Hit 1 Americana keylock", rewardTitle: "Keylock Initiate", progress: `${Math.min(sumMove("americana"), 1)}/1`, done: sumMove("americana") >= 1 },
         { id: "ach_ame_10", badgeIcon: "⚓", tier: "Tier 10", title: "Top Pressure Keylock (10)", desc: "Hit 10 Americanas", rewardTitle: "Top Pressure Enforcer", progress: `${Math.min(sumMove("americana"), 10)}/10`, done: sumMove("americana") >= 10 },
         { id: "ach_ame_25", badgeIcon: "⚓", tier: "Tier 25", title: "Americana Heavyweight (25)", desc: "Hit 25 Americanas", rewardTitle: "Chest-Pin Crusher", progress: `${Math.min(sumMove("americana"), 25)}/25`, done: sumMove("americana") >= 25 },
         { id: "ach_ame_50", badgeIcon: "⚓", tier: "Tier 50", title: "Americana Legend (50)", desc: "Hit 50 Americanas", rewardTitle: "Keylock Sovereign", progress: `${Math.min(sumMove("americana"), 50)}/50`, done: sumMove("americana") >= 50 },
 
-        // Armbar (1, 10, 25, 50)
         { id: "ach_arm_1", badgeIcon: "⚔️", tier: "Tier 1", title: "First Juji Gatame", desc: "Hit 1 Armbar", rewardTitle: "Armbar Initiate", progress: `${Math.min(sumMove("armbar"), 1)}/1`, done: sumMove("armbar") >= 1 },
         { id: "ach_arm_10", badgeIcon: "⚔️", tier: "Tier 10", title: "Juji Gatame Ace (10)", desc: "Hit 10 Armbars", rewardTitle: "Armbar Hunter", progress: `${Math.min(sumMove("armbar"), 10)}/10`, done: sumMove("armbar") >= 10 },
         { id: "ach_arm_25", badgeIcon: "⚔️", tier: "Tier 25", title: "Armbar Technician (25)", desc: "Hit 25 Armbars", rewardTitle: "Hip-Fulcrum Ace", progress: `${Math.min(sumMove("armbar"), 25)}/25`, done: sumMove("armbar") >= 25 },
         { id: "ach_arm_50", badgeIcon: "⚔️", tier: "Tier 50", title: "Armbar Virtuoso (50)", desc: "Hit 50 Armbars", rewardTitle: "Juji Gatame Master", progress: `${Math.min(sumMove("armbar"), 50)}/50`, done: sumMove("armbar") >= 50 },
 
-        // Triangle & RNC & Chokes (1, 10, 25, 50)
         { id: "ach_tri_1", badgeIcon: "🔺", tier: "Tier 1", title: "First Triangle Choke", desc: "Hit 1 Triangle or Reverse Triangle", rewardTitle: "Sankaku Starter", progress: `${Math.min(triangleTotal, 1)}/1`, done: triangleTotal >= 1 },
         { id: "ach_tri_10", badgeIcon: "🔺", tier: "Tier 10", title: "Sankaku Sniper (10)", desc: "Hit 10 Triangles / Reverse Triangles", rewardTitle: "Triangle Architect", progress: `${Math.min(triangleTotal, 10)}/10`, done: triangleTotal >= 10 },
         { id: "ach_rnc_1", badgeIcon: "🦁", tier: "Tier 1", title: "First Rear Naked Choke", desc: "Hit 1 Rear Naked Choke", rewardTitle: "Back-Take Starter", progress: `${Math.min(sumMove("rnc"), 1)}/1`, done: sumMove("rnc") >= 1 },
@@ -5020,7 +5231,6 @@
         { id: "ach_chk_25", badgeIcon: "🎯", tier: "Tier 25", title: "25 Chokes Landed", desc: "Land 25 chokes across training & comp", rewardTitle: "Choke Specialist", progress: `${Math.min(totalChokes, 25)}/25`, done: totalChokes >= 25 },
         { id: "ach_jnt_25", badgeIcon: "🔒", tier: "Tier 25", title: "25 Joint Locks Landed", desc: "Land 25 arm/shoulder/leg locks", rewardTitle: "Joint Lock Technician", progress: `${Math.min(totalJointLocks, 25)}/25`, done: totalJointLocks >= 25 },
 
-        // Sweeps, Passes, Kesa, Takedowns & 50-Hit Mastery
         { id: "ach_kesa_5", badgeIcon: "🧱", tier: "Tier 10", title: "Scarf Hold Specialist", desc: "Hit 5 Kesa Gatame pins or finishes", rewardTitle: "Kesa Gatame Anchor", progress: `${Math.min(kesaTotal, 5)}/5`, done: kesaTotal >= 5 },
         { id: "ach_swp_10", badgeIcon: "🌊", tier: "Tier 10", title: "Sweep Architect (10)", desc: "Hit 10 sweeps or escapes", rewardTitle: "Guard Off-Balancer", progress: `${Math.min(totalSweeps, 10)}/10`, done: totalSweeps >= 10 },
         { id: "ach_pas_10", badgeIcon: "🚜", tier: "Tier 10", title: "Guard Passer (10)", desc: "Complete 10 guard passes", rewardTitle: "Pressure Passer", progress: `${Math.min(totalPasses, 10)}/10`, done: totalPasses >= 10 },
@@ -5033,15 +5243,22 @@
     const MAT_CHALLENGES_DB = [
       { id: "ch_survive_higher_5m", badge: "🔥 Survival Challenge", title: "Survive a Full 5-Min Round With a Higher Belt", desc: "Roll for 5 full minutes against a Blue, Purple, Brown, or Black belt without tapping—keep frames tight and breathe through pressure." },
       { id: "ch_no_tap_session", badge: "🛡️ Defense Challenge", title: "Zero-Tap Sparring Night", desc: "Complete an entire class or open mat session without getting submitted by focusing on early frame-building and posture." },
-      { id: "ch_5step_chain", badge: "🥋 Standing & Sweep Challenge", desc: "Attempt a Multi-Step Chain (e.g., Sasai → Ouchi → Uchi Mata or Scissor → Hip Bump → Kimura) in live sparring.", title: "Chain Attacks Instead of Stopping at Move 1" },
-      { id: "ch_escape_3_pins", badge: "⚡ Escape Challenge", desc: "Escape from bottom Side Control or Mount back to guard 3 times during live rolling.", title: "3 Clean Pin Escapes in One Session" },
-      { id: "ch_kesa_hold_30s", badge: "🧱 Control Challenge", desc: "Pin and control an equal or larger partner in Side Control or Kesa Gatame for 30+ seconds without losing chest/hip connection.", title: "Heavy 30-Second Pin Control" },
-      { id: "ch_weak_side_roll", badge: "🧭 Adaptability Challenge", desc: "Roll a full round leading with your non-dominant side or starting in your least favourite position.", title: "Test Your Weak Side Under Pressure" }
+      { id: "ch_5step_chain", badge: "🥋 Standing & Sweep Challenge", title: "Chain Attacks Instead of Stopping at Move 1", desc: "Attempt a Multi-Step Chain (e.g., Sasai → Ouchi → Uchi Mata or Scissor → Hip Bump → Kimura) in live sparring." },
+      { id: "ch_escape_3_pins", badge: "⚡ Escape Challenge", title: "3 Clean Pin Escapes in One Session", desc: "Escape from bottom Side Control or Mount back to guard 3 times during live rolling." },
+      { id: "ch_kesa_hold_30s", badge: "🧱 Control Challenge", title: "Heavy 30-Second Pin Control", desc: "Pin and control an equal or larger partner in Side Control or Kesa Gatame for 30+ seconds without losing chest/hip connection." },
+      { id: "ch_weak_side_roll", badge: "🧭 Adaptability Challenge", title: "Test Your Weak Side Under Pressure", desc: "Roll a full round leading with your non-dominant side or starting in your least favourite position." },
+      { id: "ch_higher_belt_sweep_or_pass", badge: "💎 Belt-Up Challenge", title: "Sweep or Pass a Higher Belt Cleanly", desc: "Off-balance and sweep or pass the guard of a belt rank above yours during live sparring or positional rounds." },
+      { id: "ch_sub_from_chain", badge: "🔗 Dilemma Challenge", title: "Land a Submission Off a Defended Attack", desc: "When your partner defends your first pass, sweep, or pin, immediately switch to a second attack to get the tap." }
     ];
 
     function toggleMatChallenge(chId) {
       if (!state.completedChallenges) state.completedChallenges = {};
       state.completedChallenges[chId] = !state.completedChallenges[chId];
+      // Lifetime cycle counter: each time a challenge is completed, increment its lifetime completion count!
+      if (!state.challengeCompletionsCount) state.challengeCompletionsCount = {};
+      if (state.completedChallenges[chId]) {
+        state.challengeCompletionsCount[chId] = (state.challengeCompletionsCount[chId] || 0) + 1;
+      }
       saveState();
       renderHomeWidgets();
     }
@@ -5055,7 +5272,6 @@
     }
 
     function renderHomeWidgets() {
-      // 1. Technique Library Categories
       const catBox = document.getElementById("home-cat-breakdown");
       const countLbl = document.getElementById("home-total-lib-count");
       if (catBox) {
@@ -5081,37 +5297,42 @@
         }).join("");
       }
 
-      // 2. Mat Challenges (Push the User to Level Up!)
       const achList = document.getElementById("home-achievements-list");
       const achBadge = document.getElementById("home-ach-badge");
       if (!state.completedChallenges) state.completedChallenges = {};
+      if (!state.challengeCompletionsCount) state.challengeCompletionsCount = {};
 
       if (achList) {
         const chDoneCount = MAT_CHALLENGES_DB.filter(c => state.completedChallenges[c.id]).length;
+        const totalLifetimeChRuns = Object.values(state.challengeCompletionsCount).reduce((a, b) => a + b, 0);
         const achDoneCount = getAllAchievements().filter(a => a.done).length;
-        if (achBadge) achBadge.textContent = `${achDoneCount} Badges • ${chDoneCount}/${MAT_CHALLENGES_DB.length} Challenges`;
+        if (achBadge) achBadge.textContent = `${achDoneCount} Badges • ${chDoneCount}/${MAT_CHALLENGES_DB.length} (${totalLifetimeChRuns}x Lifetime)`;
 
         const challengesHTML = `
-          <div class="eyebrow mb-2" style="color:#fda4af;">🔥 High-Push Mat Challenges (Tap to Mark Complete)</div>
+          <div class="eyebrow mb-2" style="color:#fda4af;">🔥 Lifelong Mat Challenges (Tap to Complete • Repeatable Forever)</div>
           ${MAT_CHALLENGES_DB.map(ch => {
             const isDone = Boolean(state.completedChallenges[ch.id]);
+            const runs = state.challengeCompletionsCount[ch.id] || 0;
             return `
             <div class="challenge-card ${isDone ? 'done' : ''}" onclick="toggleMatChallenge('${ch.id}')" style="cursor:pointer;">
               <div class="row-between mb-1">
-                <span class="badge ${isDone ? 'badge-emerald' : 'badge-red'}">${ch.badge}</span>
-                <span class="btn btn-sm ${isDone ? 'btn-emerald' : 'btn-ghost'}" style="padding:3px 8px;font-size:10.5px;">${isDone ? '✓ Completed' : 'Mark Done'}</span>
+                <div class="row-center" style="gap:5px;flex-wrap:wrap;">
+                  <span class="badge ${isDone ? 'badge-emerald' : 'badge-red'}">${ch.badge}</span>
+                  ${runs > 0 ? `<span class="badge badge-gold">Completed ${runs}x</span>` : ''}
+                </div>
+                <span class="btn btn-sm ${isDone ? 'btn-emerald' : 'btn-ghost'}" style="padding:3px 8px;font-size:10.5px;">${isDone ? '✓ Done' : 'Mark Done'}</span>
               </div>
               <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${ch.title}</div>
               <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;">${ch.desc}</div>
             </div>`;
           }).join("")}
-          <div class="eyebrow mt-3 mb-2" style="color:#fcd34d;">🏅 Tiered Achievements & Equippable Titles (1 • 10 • 25 • 50)</div>
+          <div class="eyebrow mt-3 mb-2" style="color:#fcd34d;">🏅 Scaling & Tiered Achievements (1 • 10 • 25 • 50 • 100+)</div>
         `;
 
         const achievements = getAllAchievements();
         achList.innerHTML = challengesHTML + achievements.map(a => {
           const isEquipped = state.profile.equippedTitle === a.rewardTitle;
-          const tierBadge = a.tier === "Tier 50" ? "badge-red" : (a.tier === "Tier 25" ? "badge-gold" : (a.tier === "Tier 10" ? "badge-tatami" : "badge-blue"));
+          const tierBadge = a.tier.includes("50") || a.tier.includes("100") || a.tier.includes("250") ? "badge-red" : (a.tier.includes("25") ? "badge-gold" : (a.tier.includes("10") ? "badge-tatami" : "badge-blue"));
           return `
           <div class="ach-card" style="${a.done ? 'border-color:rgba(16,185,129,0.45);' : ''}">
             <div class="row-center" style="flex:1;">
@@ -5238,7 +5459,7 @@
     }
 
 
-    // ==================== LOGICAL MULTI-STEP DECISION-TREE FLOWCHARTS (v3.0.7) ====================
+    // ==================== LOGICAL MULTI-STEP DECISION-TREE FLOWCHARTS (v3.0.9) ====================
     // Inspired by Owen Livesey's 5-step Judo/Wrestling chain (Sasai -> Ouchi -> Uchi Mata -> Kouchi -> Ankle Pick) & full escape trees
     const DECISION_TREES_DB = {
       deashi: {
@@ -5874,7 +6095,7 @@
         : `<p class="subtext">No rolls logged yet. Log a session above or ask Coach Rafa & Coach Thiago for a custom game plan.</p>`;
     }
 
-    // ==================== FUZZY NLP PARSER + DEEP-REASONING COACH RAFA & COACH THIAGO (V3.0.7) ====================
+    // ==================== FUZZY NLP PARSER + DEEP-REASONING COACH RAFA & COACH THIAGO (V3.0.9) ====================
     function levenshteinDist(a, b) {
       if (a === b) return 0;
       const al = a.length, bl = b.length;
@@ -6175,7 +6396,7 @@
       }
     }
 
-    // Deep-Reasoning Weight- & Belt-Aware BJJ & Judo Coach Engine (v3.0.7)
+    // Deep-Reasoning Weight- & Belt-Aware BJJ & Judo Coach Engine (v3.0.9)
     function generateCoachReply(coachId, userText) {
       const athleteName = state.profile.name || "Champ";
       const belt = state.profile.belt || "White";
@@ -6320,10 +6541,30 @@
       if (t.noteThemes.kesa > 0) strengths.push(`Strong <strong>Kesa Gatame</strong> control`);
       if (isUltraHeavy) strengths.push(`<strong>${wKg}kg</strong> heavyweight top-pressure profile active`);
 
-      return `<strong>🦁 Coach Rafa — Corner Evaluation (${state.diary.length} Sessions Logged):</strong><br/>
-      • <strong>What's Working:</strong> ${strengths.length ? strengths.join(' • ') : 'Building your baseline—log a roll or tell me how tonight’s session went!'}<br/>
-      • <strong>What to Tighten Up:</strong> ${t.topSubLeak ? 'Early defense vs ' + t.topSubLeak[0] : 'Focus on frames first, submissions second'}<br/>
-      <em>Coach Rafa's Question: Which position or sparring partner challenged you most this week? Tell me below and we'll game-plan it.</em>`;
+      const levelReadiness = state.diary.length >= 15
+        ? `Solid ${belt} belt trajectory with consistent mat data—ready to sharpen two-step dilemmas and positional transitions.`
+        : (state.diary.length >= 4
+          ? `Building ${belt} belt foundations—focus on calm defensive frames, grip-fighting, and repeatable fundamentals.`
+          : `Early ${belt} belt baseline—prioritise survival frames, grip breaks, and logging rolls so we can track your exact growth.`);
+
+      const weaknessNote = t.topSubLeak
+        ? `Getting caught by <strong>${t.topSubLeak[0]}</strong> (${t.topSubLeak[1]}x)${t.topPassLeak ? ' and guard passed via ' + t.topPassLeak[0] : ''}.`
+        : (t.topPassLeak ? `Guard passing defense vs <strong>${t.topPassLeak[0]}</strong>.` : 'Late-stage defensive reactions when under pressure.');
+
+      const focusTarget = isUltraHeavy
+        ? `Heavyweight top-pin stability + ${t.topMove ? t.topMove.name : 'Americana / Kimura'} chains + knee-safe half-guard escapes.`
+        : `Clean grip breaks, early frames, and chaining ${t.topMove ? t.topMove.name : 'your primary sweep'} into top control.`;
+
+      const headerLabel = coachId === "thiago"
+        ? `🧭 <strong>Coach Thiago — Level Assessment & Game Focus (${belt} Belt • ${state.diary.length} Sessions):</strong>`
+        : `🦁 <strong>Coach Rafa — Level Assessment, Strengths & Weaknesses (${belt} Belt • ${state.diary.length} Sessions):</strong>`;
+
+      return `${headerLabel}<br/>
+      • <strong>Current Level Read:</strong> ${levelReadiness}<br/>
+      • <strong>Strengths:</strong> ${strengths.length ? strengths.join(' • ') : 'Developing mat awareness—log your rolls and class notes to build your profile.'}<br/>
+      • <strong>Weaknesses to Fix:</strong> ${weaknessNote}<br/>
+      • <strong>Where to Focus Next:</strong> ${focusTarget}<br/>
+      <em>Question for you: Which position or sparring partner gave you the toughest test recently?</em>`;
     }
 
     function sendCoachMessage(prefilledText) {
@@ -6607,6 +6848,125 @@ Guard Passed Most By: ${s.passedMostBy}`;
       saveState();
       renderTeamSync();
     }
+
+    // ==================== FUTURE LIVE PLATFORM, COACH DAILY FOCUS & SMOOTHCOMP BRIDGE FRAMEWORK (v3.0.9) ====================
+    // Designed for future live multi-user backend + SmoothComp integration without breaking 100% local offline use.
+    const FUTURE_PLATFORM_SCHEMA = {
+      version: "0.1.0-scaffold",
+      userProfile: {
+        username: "", // e.g. "@jamie_gf_wakefield"
+        clubCode: "GF-WAKEFIELD",
+        visibility: "club-teammates", // "private" | "club-teammates" | "public"
+        bio: ""
+      },
+      coachDailyClassFocus: {
+        // Coaches can publish daily class focus per date/branch when live backend connects
+        date: new Date().toISOString().slice(0, 10),
+        branch: "Wakefield",
+        coachName: "",
+        topic: "",
+        keyDetails: ""
+      },
+      communityFeed: {
+        enabled: false,
+        peers: [] // Future synced training partners & progress cards
+      },
+      smoothCompBridge: {
+        enabled: false,
+        athleteProfileUrl: "",
+        lastSyncAt: null,
+        competitions: [] // Future imported tournament matches, medals, wins/losses, division & points
+      }
+    };
+
+    function ensurePlatformFrameworkState() {
+      if (!state.platformFramework) {
+        state.platformFramework = JSON.parse(JSON.stringify(FUTURE_PLATFORM_SCHEMA));
+      }
+    }
+
+    function savePlatformFrameworkInputs() {
+      ensurePlatformFrameworkState();
+      const uEl = document.getElementById("future-username-input");
+      const cEl = document.getElementById("future-coach-topic-input");
+      const nEl = document.getElementById("future-coach-notes-input");
+      const sEl = document.getElementById("future-smoothcomp-url-input");
+      if (uEl) state.platformFramework.userProfile.username = uEl.value.trim();
+      if (cEl) state.platformFramework.coachDailyClassFocus.topic = cEl.value.trim();
+      if (nEl) state.platformFramework.coachDailyClassFocus.keyDetails = nEl.value.trim();
+      if (sEl) state.platformFramework.smoothCompBridge.athleteProfileUrl = sEl.value.trim();
+      state.platformFramework.coachDailyClassFocus.date = new Date().toISOString().slice(0, 10);
+      saveState();
+      renderFutureFrameworkCard();
+    }
+
+    function importSmoothCompJsonPreview() {
+      ensurePlatformFrameworkState();
+      const raw = (document.getElementById("future-smoothcomp-json-input")?.value || "").trim();
+      if (!raw) {
+        alert("Paste SmoothComp match/event JSON (or leave blank to save your SmoothComp profile link for future sync).");
+        savePlatformFrameworkInputs();
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        const matches = Array.isArray(parsed) ? parsed : (parsed.matches || parsed.events || [parsed]);
+        state.platformFramework.smoothCompBridge.competitions = matches;
+        state.platformFramework.smoothCompBridge.lastSyncAt = new Date().toISOString();
+        savePlatformFrameworkInputs();
+        alert(`Imported ${matches.length} SmoothComp record(s) into the future competition bridge.`);
+      } catch (e) {
+        alert("Could not parse SmoothComp JSON — ensure it is valid JSON format.");
+      }
+    }
+
+    function renderFutureFrameworkCard() {
+      const box = document.getElementById("future-platform-framework-box");
+      if (!box) return;
+      ensurePlatformFrameworkState();
+      const pf = state.platformFramework;
+      const compCount = (pf.smoothCompBridge && pf.smoothCompBridge.competitions) ? pf.smoothCompBridge.competitions.length : 0;
+
+      box.innerHTML = `
+        <div class="row-between mb-1">
+          <span class="badge badge-blue">Future Release Architecture</span>
+          <span class="badge badge-tatami">v3.0.9 Scaffold</span>
+        </div>
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">Live Profiles, Coach Daily Class Focus, Teammate Comms & SmoothComp Bridge</div>
+        <p class="subtext mb-2" style="font-size:12px;">Built in the background for when the app goes live: reserve a username, log today's coach class focus, prepare teammate progress sharing, and stage SmoothComp competition data.</p>
+
+        <div class="mb-2">
+          <label>Reserved Live Username / Handle</label>
+          <input type="text" id="future-username-input" value="${(pf.userProfile.username || '').replace(/"/g, '&quot;')}" placeholder="e.g. @jamie_gamefight" oninput="savePlatformFrameworkInputs()" />
+        </div>
+
+        <div class="subcard mb-2" style="border-left:3px solid var(--gold);">
+          <div class="eyebrow" style="color:#fcd34d;">📋 Coach Daily Class Focus Board (Future Live Sync)</div>
+          <div class="mt-2 mb-2">
+            <label>Today's Class Focus / Theme</label>
+            <input type="text" id="future-coach-topic-input" value="${(pf.coachDailyClassFocus.topic || '').replace(/"/g, '&quot;')}" placeholder="e.g. Kuzushi, Kesa Gatame & Knee-Cut Passing" oninput="savePlatformFrameworkInputs()" />
+          </div>
+          <div>
+            <label>Coach Key Points / Drills for the Day</label>
+            <input type="text" id="future-coach-notes-input" value="${(pf.coachDailyClassFocus.keyDetails || '').replace(/"/g, '&quot;')}" placeholder="e.g. Pin near tricep, stay on active toes, chain sweeps" oninput="savePlatformFrameworkInputs()" />
+          </div>
+        </div>
+
+        <div class="subcard" style="border-left:3px solid var(--tatami-hi);">
+          <div class="eyebrow" style="color:var(--tatami-hi);">🏆 SmoothComp Competition Bridge (${compCount} Staged)</div>
+          <div class="mt-2 mb-2">
+            <label>SmoothComp Athlete Profile URL</label>
+            <input type="text" id="future-smoothcomp-url-input" value="${(pf.smoothCompBridge.athleteProfileUrl || '').replace(/"/g, '&quot;')}" placeholder="https://smoothcomp.com/en/profile/..." oninput="savePlatformFrameworkInputs()" />
+          </div>
+          <div class="mb-2">
+            <label>Optional: Paste SmoothComp Match/Event JSON (Future Importer)</label>
+            <textarea id="future-smoothcomp-json-input" rows="2" placeholder='{"event":"UK Open","division":"White Heavy","result":"Gold"}'></textarea>
+          </div>
+          <button type="button" class="btn btn-sm btn-tatami btn-block" onclick="importSmoothCompJsonPreview()">Save SmoothComp Bridge Data</button>
+        </div>
+      `;
+    }
+
 
     let beltGuideFilter = "White";
     function setBeltGuideFilter(val, btn) {
