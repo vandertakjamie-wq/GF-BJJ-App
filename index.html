@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.5.1</title>
+  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.5.3</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -887,6 +887,20 @@
       margin-bottom: 7px;
     }
 
+
+    /* V3.5.2 Step-by-Step Stills Panel */
+    .stills-panel-box {
+      background: #090a0d;
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .stills-poster-img {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
   </style>
 </head>
 <body>
@@ -895,7 +909,7 @@
   <div id="welcome-screen" class="app-shell" style="padding: 26px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 18px;">
       <div id="welcome-logo-slot" style="width: 96px; height: 96px; margin: 0 auto 12px;"></div>
-      <span class="badge badge-red">Game Fight BJJ • V3.5.1</span>
+      <span class="badge badge-red">Game Fight BJJ • V3.5.3</span>
       <h1 id="welcome-heading" class="title-xl" style="margin-top: 8px;">Game Fight Mat Log</h1>
       <p id="welcome-sub" class="subtext" style="margin-top: 4px;">Your personal grappling logbook, 3D studio & dual AI corner coaches.</p>
     </div>
@@ -913,7 +927,7 @@
     <!-- What's New in V3.3 (Collapsible) -->
     <details class="card" style="border-left: 3px solid var(--tatami-hi); padding: 11px 14px;">
       <summary class="row-between" style="cursor: pointer; list-style: none;">
-        <span class="eyebrow" style="color: var(--tatami-hi);">Release Notes • V3.5.1</span>
+        <span class="eyebrow" style="color: var(--tatami-hi);">Release Notes • V3.5.3</span>
         <span class="badge badge-tatami">Expand ▾</span>
       </summary>
       <ul style="padding-left: 16px; font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-top: 9px;">
@@ -3311,42 +3325,101 @@
 
 
     function switchMoveMediaTab(mode, moveId) {
-      const tab3d = document.getElementById("media-tab-3d");
-      const tabVid = document.getElementById("media-tab-video");
-      const pan3d = document.getElementById("media-panel-3d");
-      const panVid = document.getElementById("media-panel-video");
-      if (mode === "video") {
-        if (tab3d) tab3d.classList.remove("on");
-        if (tabVid) tabVid.classList.add("on");
-        if (pan3d) pan3d.classList.add("hidden");
-        if (panVid) panVid.classList.remove("hidden");
-      } else {
-        if (tabVid) tabVid.classList.remove("on");
-        if (tab3d) tab3d.classList.add("on");
-        if (panVid) panVid.classList.add("hidden");
-        if (pan3d) pan3d.classList.remove("hidden");
+      const modes = [
+        { k: "stills", tab: "media-tab-stills", pan: "media-panel-stills" },
+        { k: "video", tab: "media-tab-video", pan: "media-panel-video" },
+        { k: "3d", tab: "media-tab-3d", pan: "media-panel-3d" }
+      ];
+      modes.forEach(m => {
+        const t = document.getElementById(m.tab);
+        const p = document.getElementById(m.pan);
+        if (t) t.classList.toggle("on", m.k === mode);
+        if (p) p.classList.toggle("hidden", m.k !== mode);
+      });
+    }
+
+    function slugifyPosition(posName) {
+      if (!posName) return "";
+      return String(posName).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    }
+
+    function attachMoveStill(event, moveId, posKey) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      if (!state.moveStills) state.moveStills = {};
+      state.moveStills[posKey || moveId] = { url: objUrl, name: file.name };
+      const img = document.getElementById("move-still-img");
+      const status = document.getElementById("move-still-status");
+      if (img) { img.dataset.fallbackTried = "1"; img.src = objUrl; img.classList.remove("hidden"); }
+      if (status) status.innerHTML = `<strong style="color:#5eead4;">✓ Loaded Still Guide:</strong> ${file.name}`;
+    }
+
+    function onMoveStillReady(moveId, imgEl) {
+      if (imgEl) imgEl.classList.remove("hidden");
+      const status = document.getElementById("move-still-status");
+      if (status && imgEl && imgEl.getAttribute("src")) {
+        status.innerHTML = `<strong style="color:#5eead4;">✓ Loaded:</strong> <code>${imgEl.getAttribute("src")}</code>`;
+      }
+      const v = document.getElementById("teammate-video-player");
+      if (!v || v.classList.contains("hidden") || v.readyState < 2) {
+        switchMoveMediaTab("stills", moveId);
       }
     }
 
-    function attachTeammateVideo(event, moveId) {
+    function handleMoveStillError(imgEl, moveId, posSlug) {
+      if (posSlug && !imgEl.dataset.fallbackTried) {
+        imgEl.dataset.fallbackTried = "1";
+        imgEl.src = `images/${moveId}.jpg`;
+        return;
+      }
+      imgEl.classList.add("hidden");
+      const st = document.getElementById("move-still-status");
+      if (st) {
+        const primary = posSlug ? `images/${moveId}_${posSlug}.jpg` : `images/${moveId}.jpg`;
+        const fbNote = posSlug ? ` (or fallback <code>images/${moveId}.jpg</code>)` : "";
+        st.innerHTML = `No still guide found at <code>${primary}</code>${fbNote} yet. Upload to your repo <strong>images/</strong> folder or attach a local guide below.`;
+      }
+    }
+
+    function attachTeammateVideo(event, moveId, posKey) {
       const file = event && event.target && event.target.files ? event.target.files[0] : null;
       if (!file) return;
       const objUrl = URL.createObjectURL(file);
       if (!state.moveVideos) state.moveVideos = {};
-      state.moveVideos[moveId] = { url: objUrl, name: file.name };
+      state.moveVideos[posKey || moveId] = { url: objUrl, name: file.name };
       const player = document.getElementById("teammate-video-player");
       const status = document.getElementById("teammate-video-status");
-      if (player) { player.src = objUrl; player.classList.remove("hidden"); }
+      if (player) { player.dataset.fallbackTried = "1"; player.src = objUrl; player.classList.remove("hidden"); }
       if (status) status.innerHTML = `<strong style="color:#5eead4;">✓ Loaded Clip:</strong> ${file.name}`;
     }
 
-
     let videoLoopState = { a: null, b: null };
 
-    function onMoveVideoReady(moveId) {
+    function onMoveVideoReady(moveId, vidEl) {
       // Automatically switch to the Video Clip tab when a real clip loads!
       videoLoopState = { a: null, b: null };
+      if (vidEl) vidEl.classList.remove("hidden");
+      const status = document.getElementById("teammate-video-status");
+      if (status && vidEl && vidEl.getAttribute("src")) {
+        status.innerHTML = `<strong style="color:#5eead4;">✓ Loaded Clip:</strong> <code>${vidEl.getAttribute("src")}</code>`;
+      }
       switchMoveMediaTab("video", moveId);
+    }
+
+    function handleMoveVideoError(vidEl, moveId, posSlug) {
+      if (posSlug && !vidEl.dataset.fallbackTried) {
+        vidEl.dataset.fallbackTried = "1";
+        vidEl.src = `videos/${moveId}.mp4`;
+        return;
+      }
+      vidEl.classList.add("hidden");
+      const st = document.getElementById("teammate-video-status");
+      if (st) {
+        const primary = posSlug ? `videos/${moveId}_${posSlug}.mp4` : `videos/${moveId}.mp4`;
+        const fbNote = posSlug ? ` (or fallback <code>videos/${moveId}.mp4</code>)` : "";
+        st.innerHTML = `No uploaded clip found at <code>${primary}</code>${fbNote} yet. Upload to your repo <strong>videos/</strong> folder or attach a local clip below.`;
+      }
     }
 
     function setVideoSpeed(rate, btnEl) {
@@ -3400,20 +3473,46 @@
 
     function get3DViewerHTML(moveId, type, posName, isSolo, titleLabel) {
       const badgeTitle = (titleLabel || moveId || "").toUpperCase();
+      const posSlug = slugifyPosition(posName);
+      const posKey = posSlug ? `${moveId}_${posSlug}` : moveId;
       const slotMeta = RECORDED_VIDEO_SLOTS[moveId] || { slotCode: `VID-${(moveId || 'MOVE').toUpperCase()}`, src: "", coachNote: "Attach recorded technique clip" };
-      const autoRepoSrc = `videos/${moveId}.mp4`;
-      const savedClip = (state.moveVideos && state.moveVideos[moveId]) || (slotMeta.src ? { url: slotMeta.src, name: slotMeta.slotCode } : { url: autoRepoSrc, name: `${moveId}.mp4 (Repo videos/ folder)`, isAuto: true });
+
+      const primaryVideoSrc = posSlug ? `videos/${moveId}_${posSlug}.mp4` : `videos/${moveId}.mp4`;
+      const savedClip = (state.moveVideos && (state.moveVideos[posKey] || state.moveVideos[moveId])) || (slotMeta.src ? { url: slotMeta.src, name: slotMeta.slotCode } : { url: primaryVideoSrc, name: primaryVideoSrc, isAuto: true });
+
+      const primaryStillSrc = posSlug ? `images/${moveId}_${posSlug}.jpg` : `images/${moveId}.jpg`;
+      const savedStill = (state.moveStills && (state.moveStills[posKey] || state.moveStills[moveId])) || { url: primaryStillSrc, name: primaryStillSrc, isAuto: true };
 
       const switcherHeader = isSolo ? "" : `
         <div class="media-tabs">
-          <button type="button" id="media-tab-3d" class="chip on" style="flex:1;" onclick="switchMoveMediaTab('3d','${moveId}')">3D Biomechanics</button>
+          <button type="button" id="media-tab-stills" class="chip" style="flex:1;" onclick="switchMoveMediaTab('stills','${moveId}')">Stills Guide</button>
           <button type="button" id="media-tab-video" class="chip" style="flex:1;" onclick="switchMoveMediaTab('video','${moveId}')">Video Clip</button>
+          <button type="button" id="media-tab-3d" class="chip on" style="flex:1;" onclick="switchMoveMediaTab('3d','${moveId}')">3D View</button>
+        </div>
+      `;
+
+      const stillsPanel = isSolo ? "" : `
+        <div id="media-panel-stills" class="stills-panel-box hidden">
+          <img id="move-still-img" class="stills-poster-img" src="${savedStill.url}" alt="${badgeTitle} step-by-step guide" onload="onMoveStillReady('${moveId}', this)" onerror="handleMoveStillError(this, '${moveId}', '${posSlug}')" />
+          <div style="padding:12px;">
+            <div class="row-between mb-1">
+              <span class="kicker" style="color:#5eead4;">Step-by-Step Visual Guide</span>
+              <span class="tag tag-steel">${primaryStillSrc}</span>
+            </div>
+            <div id="move-still-status" class="dim mb-2" style="font-size:12px;">
+              <strong style="color:#5eead4;">✓ Auto-wired path:</strong> <code>${primaryStillSrc}</code>${posSlug ? ` (fallback: <code>images/${moveId}.jpg</code>)` : ''}
+            </div>
+            <label class="btn btn-tatami btn-block" style="cursor:pointer;margin:0;">
+              Attach Local Still Guide (.jpg / .png)
+              <input type="file" accept="image/*" style="display:none;" onchange="attachMoveStill(event, '${moveId}', '${posKey}')" />
+            </label>
+          </div>
         </div>
       `;
 
       const videoPanel = isSolo ? "" : `
         <div id="media-panel-video" class="real-video-box hidden">
-          <video id="teammate-video-player" controls playsinline loop class="${savedClip ? '' : 'hidden'}" ${savedClip ? `src="${savedClip.url}"` : ''} onloadeddata="onMoveVideoReady('${moveId}')" ontimeupdate="checkVideoABLoop(this)" onerror="this.classList.add('hidden'); var st=document.getElementById('teammate-video-status'); if(st) st.innerHTML='No uploaded clip found at <code>videos/${moveId}.mp4</code> yet. Upload it to your repo <strong>videos/</strong> folder or attach a local clip below.';"></video>
+          <video id="teammate-video-player" controls playsinline loop class="${savedClip ? '' : 'hidden'}" ${savedClip ? `src="${savedClip.url}"` : ''} onloadeddata="onMoveVideoReady('${moveId}', this)" ontimeupdate="checkVideoABLoop(this)" onerror="handleMoveVideoError(this, '${moveId}', '${posSlug}')"></video>
           <div class="vid-study-bar">
             <div class="vid-ctrl-group">
               <span style="font-size:10px;color:var(--ink-muted);font-weight:800;margin-right:2px;">SPEED</span>
@@ -3431,16 +3530,16 @@
           <div style="padding:12px;">
             <div class="row-between mb-1">
               <span class="kicker" style="color:#93c5fd;">Technique Video Slot</span>
-              <span class="tag tag-steel">${slotMeta.slotCode}</span>
+              <span class="tag tag-steel">${primaryVideoSrc}</span>
             </div>
             <div id="teammate-video-status" class="dim mb-2" style="font-size:12px;">
               ${savedClip
-                ? `<strong style="color:#5eead4;">✓ Loaded Clip (${slotMeta.slotCode}):</strong> ${savedClip.name}`
+                ? `<strong style="color:#5eead4;">✓ Auto-wired path:</strong> <code>${primaryVideoSrc}</code>${posSlug ? ` (fallback: <code>videos/${moveId}.mp4</code>)` : ''}`
                 : `${slotMeta.coachNote}. Record with your teammate and attach below.`}
             </div>
             <label class="btn btn-tatami btn-block" style="cursor:pointer;margin:0;">
               Attach / Record Video (.mp4 / .mov)
-              <input type="file" accept="video/*" style="display:none;" onchange="attachTeammateVideo(event, '${moveId}')" />
+              <input type="file" accept="video/*" style="display:none;" onchange="attachTeammateVideo(event, '${moveId}', '${posKey}')" />
             </label>
           </div>
         </div>
@@ -3474,7 +3573,8 @@
           </div>
         </div>
       </div>
-      ${videoPanel}`;
+      ${videoPanel}
+      ${stillsPanel}`;
     }
 
     // ==================== POSITIONS & MOVE DATABASE ====================
