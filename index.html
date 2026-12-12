@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.0.9</title>
+  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.1</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -579,7 +579,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Academy Syllabus & Interactive Decision-Tree Flowcharts (v3.0.9) */
+    /* Academy Syllabus & Interactive Decision-Tree Flowcharts (v3.1) */
     .academy-hero {
       background: linear-gradient(145deg, #161d24 0%, #111419 100%);
       border: 1px solid var(--border-hi);
@@ -681,7 +681,7 @@
     }
 
 
-    /* Mat Challenges & Timetable Class Picker (v3.0.9) */
+    /* Mat Challenges & Timetable Class Picker (v3.1) */
     .challenge-card {
       background: var(--surface-2);
       border: 1px solid var(--border-hi);
@@ -705,6 +705,112 @@
       background: rgba(45, 212, 191, 0.08);
     }
 
+
+    /* V3.1 Refined Pro Mobile Studio Aesthetics */
+    :root {
+      --bg: #090a0d;
+      --surface-1: #111318;
+      --surface-2: #171a21;
+      --surface-3: #1e222b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.14);
+      --ink: #f8fafc;
+      --ink-sub: #94a3b8;
+      --ink-muted: #64748b;
+      --crimson: #e11d48;
+      --tatami: #0d9488;
+      --tatami-hi: #2dd4bf;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+    body {
+      background-color: #050608;
+      letter-spacing: -0.01em;
+    }
+    .app-shell {
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-hero {
+      background: linear-gradient(165deg, #161922 0%, #101217 100%);
+      border: 1px solid var(--border-hi);
+      border-top: 2px solid var(--crimson);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+    .subcard {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .topbar {
+      background: rgba(9, 10, 13, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .tabbar {
+      background: rgba(13, 15, 20, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-hi);
+      padding: 8px 6px 12px;
+    }
+    .pill {
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .btn {
+      border-radius: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .studio3d-box {
+      border-radius: 14px;
+      border: 1px solid var(--border-hi);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .studio3d-canvas {
+      height: 295px;
+    }
+    .step-badge-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 8px;
+      background: #0b0d11;
+      border-top: 1px solid var(--border);
+    }
+    .step-chip {
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 2px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--ink-sub);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .step-chip.active {
+      background: rgba(45, 212, 191, 0.16);
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+
   </style>
 </head>
 <body>
@@ -713,7 +819,7 @@
   <div id="welcome-screen" class="app-shell" style="padding: 26px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 18px;">
       <div id="welcome-logo-slot" style="width: 96px; height: 96px; margin: 0 auto 12px;"></div>
-      <span class="badge badge-red">Game Fight BJJ • V3.0.9</span>
+      <span class="badge badge-red">Game Fight BJJ • V3.1</span>
       <h1 id="welcome-heading" class="title-xl" style="margin-top: 8px;">Game Fight Mat Log</h1>
       <p id="welcome-sub" class="subtext" style="margin-top: 4px;">Your personal grappling logbook, 3D studio & dual AI corner coaches.</p>
     </div>
@@ -728,16 +834,16 @@
       <div id="welcome-quote-author" style="font-size: 11px; color: var(--tatami-hi); font-weight: 800; margin-top: 4px; text-transform: uppercase;"></div>
     </div>
 
-    <!-- What's New in V3.0.9 (Collapsible) -->
-    <details class="card" style="border-left: 4px solid var(--tatami-hi); padding: 12px 14px;">
+    <!-- What's New in V3.1 (Collapsible) -->
+    <details class="card" style="border-left: 3px solid var(--tatami-hi); padding: 11px 14px;">
       <summary class="row-between" style="cursor: pointer; list-style: none;">
-        <span class="eyebrow" style="color: var(--tatami-hi);">🆕 What's New in V3.0.9 (Tap to Expand)</span>
-        <span class="badge badge-tatami">Details ▾</span>
+        <span class="eyebrow" style="color: var(--tatami-hi);">Release Notes • V3.1</span>
+        <span class="badge badge-tatami">Expand ▾</span>
       </summary>
-      <ul style="padding-left: 16px; font-size: 12px; color: #e2e8f0; line-height: 1.48; margin-top: 10px;">
-        <li><strong>Overhauled 3D Mat Animations:</strong> Fixed floating/clipping limbs, duplicate joint overrides, and position-aware keyframes across standing throws, guard sweeps, passes, and submissions.</li>
-        <li><strong>14 New Moves Added (60 Total Techniques):</strong> Expanded library with Von Flue Choke, Omoplata, Scissor Sweep, Hip Bump Sweep, Calf Slicer, Heel Hook, Toe Hold, Knee on Belly, Bodylock Pass, X-Guard Sweep, Single-Leg X Sweep, Harai Goshi, Sumi Gaeshi, and Ankle Pick.</li>
-        <li><strong>Cleaner, Interactive Home Stats Bar:</strong> Compact, tap-to-open Sessions, Moves Hit, and Week Plan strip—tap any metric to jump straight to your log, move breakdown, or interactive week checklist.</li>
+      <ul style="padding-left: 16px; font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-top: 9px;">
+        <li><strong>Refined Studio UI:</strong> Cleaner spacing, tactile glass headers, and streamlined cards built for quick mat-side use.</li>
+        <li><strong>Pro-Grade 3D Technique Animations:</strong> Added smooth 4-step scrub buttons, non-clipping lateral separation, contact target rings, and position-specific biomechanics anyone can follow.</li>
+        <li><strong>Deep White & Blue Belt Academy + Advanced Upper-Belt Coaching:</strong> Expanded White & Blue belt curriculums with clear visual cues, plus conceptual game-architecture advice for Purple, Brown & Black belts.</li>
       </ul>
     </details>
 
@@ -826,7 +932,7 @@
 
     <main style="padding: 14px;">
 
-      <!-- ===== TAB 1: HOME DASHBOARD (CLEAN & UNCLUTTERED v3.0.9) ===== -->
+      <!-- ===== TAB 1: HOME DASHBOARD (CLEAN & UNCLUTTERED v3.1) ===== -->
       <section id="tab-home">
         <div id="coach-rafa-reminder" class="card hidden" style="border-left: 4px solid var(--gold); background: #181612; padding: 12px 14px;"></div>
 
@@ -953,7 +1059,7 @@
         <div id="moves-list"></div>
       </section>
 
-      <!-- ===== TAB 3: DIARY, COACHES & TIMETABLE (ORGANIZED SUB-VIEWS v3.0.9) ===== -->
+      <!-- ===== TAB 3: DIARY, COACHES & TIMETABLE (ORGANIZED SUB-VIEWS v3.1) ===== -->
       <section id="tab-diary" class="hidden">
         <div class="pill-strip mb-3">
           <button type="button" class="pill on" id="dsub-btn-log" onclick="setDiarySub('log',this)">✍️ Log Roll & History</button>
@@ -1275,7 +1381,7 @@
           </div>
         </div>
       </section>
-      <!-- ===== TAB 6: ACADEMY CURRICULUM & BEGINNER ROADMAP (v3.0.9) ===== -->
+      <!-- ===== TAB 6: ACADEMY CURRICULUM & BEGINNER ROADMAP (v3.1) ===== -->
       <section id="tab-academy" class="hidden">
         <div class="academy-hero">
           <div class="row-between mb-1">
@@ -1562,7 +1668,7 @@
     </svg>`;
 
 
-    // ==================== DIGITSU-GRADE ANATOMICAL 3D GRAPPLING & DRILL ENGINE (v3.0.9) ====================
+    // ==================== DIGITSU-GRADE ANATOMICAL 3D GRAPPLING & DRILL ENGINE (v3.1) ====================
     let active3DAnimId = null;
     let viewer3DState = {
       yaw: 0.58,
@@ -1632,7 +1738,7 @@
       return frames[0];
     }
 
-    // 4-Phase Biomechanical Keyframe Library — Fixed Mat Grounding & Joint Geometry (v3.0.9)
+    // 4-Phase Biomechanical Keyframe Library — Fixed Mat Grounding & Joint Geometry (v3.1)
     // Coordinate system: Y=0 is mat surface. Supine pelvis center at Y=0.22; seated/kneeling pelvis at Y=0.38; standing pelvis at Y=0.92.
     // Default limb rest poses included in every frame so no joint ever snaps or carries stale rotations.
     const BASE_SUPINE_UKE = {
@@ -2612,8 +2718,34 @@
           scene.add(tori.root);
           if (!viewer3DState.isSolo) scene.add(uke.root);
 
+          // Subtle Mat Contact Halo & Focus Ring (Helps anyone immediately see the center of action)
+          const focusRing = new THREE.Mesh(
+            new THREE.RingGeometry(0.46, 0.50, 48),
+            new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+          );
+          focusRing.rotation.x = -Math.PI / 2;
+          focusRing.position.y = 0.005;
+          scene.add(focusRing);
+
+          // Color-coded Rashguard Trim so Tori (Attacker) & Uke (Partner) are crystal clear from every angle
+          const toriBeltTrim = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.228, 0.232, 0.036, 24),
+            new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.45 })
+          );
+          toriBeltTrim.position.y = 0.11;
+          tori.root.add(toriBeltTrim);
+
+          const ukeBeltTrim = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.228, 0.232, 0.036, 24),
+            new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.45 })
+          );
+          ukeBeltTrim.position.y = 0.11;
+          uke.root.add(ukeBeltTrim);
+
           function applyPose(g, posArr, rotArr, torsoArr, lSh, lEl, rSh, rEl, lHip, lKnee, rHip, rKnee) {
-            g.root.position.set(...posArr);
+            // Floor clamp prevents pelvis/hips from ever sinking below mat surface
+            const safeY = Math.max(0.21, posArr[1]);
+            g.root.position.set(posArr[0], safeY, posArr[2]);
             g.root.rotation.set(...rotArr);
             g.torso.rotation.set(...torsoArr);
             g.lShoulder.rotation.set(...lSh); g.lElbow.rotation.set(...lEl);
@@ -2622,10 +2754,29 @@
             g.rHip.rotation.set(...rHip); g.rKnee.rotation.set(...rKnee);
           }
 
+          // Anti-clipping separation guard: ensures Tori and Uke pelvis centers maintain realistic physical clearance
+          function enforceBodyClearance(uPos, tPos, isSoloFlag) {
+            if (isSoloFlag) return;
+            const dx = tPos[0] - uPos[0];
+            const dy = tPos[1] - uPos[1];
+            const dz = tPos[2] - uPos[2];
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            const minClearance = 0.24;
+            if (dist > 0.0001 && dist < minClearance) {
+              const push = (minClearance - dist) * 0.5;
+              const nx = dx / dist;
+              const nz = dz / dist;
+              tPos[0] += nx * push;
+              tPos[2] += nz * push;
+              uPos[0] -= nx * push;
+              uPos[2] -= nz * push;
+            }
+          }
+
           function animate3D() {
             active3DAnimId = requestAnimationFrame(animate3D);
             if (viewer3DState.playing) {
-              viewer3DState.progress += 0.0042;
+              viewer3DState.progress += 0.0036;
               if (viewer3DState.progress > 1) viewer3DState.progress = 0;
               if (scrubEl) scrubEl.value = Math.round(viewer3DState.progress * 100);
             }
@@ -2638,15 +2789,35 @@
               viewer3DState.isSolo
             );
 
-            applyPose(uke, kf.uPos, kf.uRot, kf.uTorso, kf.uLSh, kf.uLEl, kf.uRSh, kf.uREl, kf.uLHip, kf.uLKnee, kf.uRHip, kf.uRKnee);
-            applyPose(tori, kf.tPos, kf.tRot, kf.tTorso, kf.tLSh, kf.tLEl, kf.tRSh, kf.tREl, kf.tLHip, kf.tLKnee, kf.tRHip, kf.tRKnee);
+            const uPosSafe = [...kf.uPos];
+            const tPosSafe = [...kf.tPos];
+            enforceBodyClearance(uPosSafe, tPosSafe, viewer3DState.isSolo);
+
+            applyPose(uke, uPosSafe, kf.uRot, kf.uTorso, kf.uLSh, kf.uLEl, kf.uRSh, kf.uREl, kf.uLHip, kf.uLKnee, kf.uRHip, kf.uRKnee);
+            applyPose(tori, tPosSafe, kf.tRot, kf.tTorso, kf.tLSh, kf.tLEl, kf.tRSh, kf.tREl, kf.tLHip, kf.tLKnee, kf.tRHip, kf.tRKnee);
+
+            if (!viewer3DState.isSolo) {
+              focusRing.position.x = (uPosSafe[0] + tPosSafe[0]) * 0.5;
+              focusRing.position.z = (uPosSafe[2] + tPosSafe[2]) * 0.5;
+            } else {
+              focusRing.position.x = tPosSafe[0];
+              focusRing.position.z = tPosSafe[2];
+            }
+
             if (phaseEl && kf.label) phaseEl.textContent = kf.label;
 
-            const dist = 2.58;
+            // Highlight active step chip (0..3)
+            const activeStep = viewer3DState.progress < 0.25 ? 0 : (viewer3DState.progress < 0.55 ? 1 : (viewer3DState.progress < 0.85 ? 2 : 3));
+            for (let idx = 0; idx < 4; idx++) {
+              const chip = document.getElementById("step-chip-" + idx);
+              if (chip) chip.classList.toggle("active", idx === activeStep);
+            }
+
+            const dist = 2.62;
             camera.position.x = Math.sin(viewer3DState.yaw) * Math.cos(viewer3DState.pitch) * dist;
             camera.position.y = Math.max(0.38, Math.sin(viewer3DState.pitch) * dist + 0.42);
             camera.position.z = Math.cos(viewer3DState.yaw) * Math.cos(viewer3DState.pitch) * dist;
-            camera.lookAt(0, 0.35, 0);
+            camera.lookAt(0, 0.36, 0);
 
             renderer.render(scene, camera);
           }
@@ -2663,7 +2834,7 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    // ==================== RECORDED VIDEO SLOT REGISTRY & BELT CURRICULUM SYSTEM (v3.0.9.2) ====================
+    // ==================== RECORDED VIDEO SLOT REGISTRY & BELT CURRICULUM SYSTEM (v3.1.2) ====================
     // When Jamie uploads recorded technique videos in future updates, map moveId -> video filename/URL here:
     const RECORDED_VIDEO_SLOTS = {
       rev_triangle: { slotCode: "VID-REV_TRIANGLE", src: "", coachNote: "Upload clip from Side Control / North-South into Reverse Triangle" },
@@ -2762,7 +2933,7 @@
       deephalf_waiter: { minBelt: "Purple", difficulty: "Advanced • Level 3", ibjjf: "Legal All Belts", priority: false },
       kguard_krab: { minBelt: "Purple", difficulty: "Advanced • Level 3", ibjjf: "Legal All Belts", priority: false },
 
-      // Additional White, Blue, Purple & Brown Moves (v3.0.9)
+      // Additional White, Blue, Purple & Brown Moves (v3.1)
       knee_on_belly: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (2 Points)", priority: true },
       scissor_sweep_only: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
       hip_bump_sweep: { minBelt: "White", difficulty: "Basics • Level 1", ibjjf: "Legal All Belts (White+)", priority: true },
@@ -2802,6 +2973,16 @@
     }
 
 
+    function jump3DStep(stepIdx) {
+      const targets = [0.0, 0.34, 0.68, 0.98];
+      viewer3DState.playing = false;
+      viewer3DState.progress = targets[stepIdx] ?? 0;
+      const scrubEl = document.getElementById("studio3d-scrubber");
+      if (scrubEl) scrubEl.value = Math.round(viewer3DState.progress * 100);
+      const playBtn = document.getElementById("studio3d-play-btn");
+      if (playBtn) playBtn.textContent = "▶ Play";
+    }
+
     function get3DViewerHTML(moveId, type, posName, isSolo, titleLabel) {
       const badgeTitle = (titleLabel || moveId || "").toUpperCase();
       const slotMeta = RECORDED_VIDEO_SLOTS[moveId] || { slotCode: `VID-${(moveId || 'MOVE').toUpperCase()}`, src: "", coachNote: "Attach recorded technique clip" };
@@ -2809,8 +2990,8 @@
 
       const switcherHeader = isSolo ? "" : `
         <div class="media-tabs">
-          <button type="button" id="media-tab-3d" class="chip on" style="flex:1;" onclick="switchMoveMediaTab('3d','${moveId}')">🥋 3D Studio Model</button>
-          <button type="button" id="media-tab-video" class="chip" style="flex:1;" onclick="switchMoveMediaTab('video','${moveId}')">🎥 Teammate Video Clip</button>
+          <button type="button" id="media-tab-3d" class="chip on" style="flex:1;" onclick="switchMoveMediaTab('3d','${moveId}')">3D Biomechanics</button>
+          <button type="button" id="media-tab-video" class="chip" style="flex:1;" onclick="switchMoveMediaTab('video','${moveId}')">Video Clip</button>
         </div>
       `;
 
@@ -2825,10 +3006,10 @@
             <div id="teammate-video-status" class="dim mb-2" style="font-size:12px;">
               ${savedClip
                 ? `<strong style="color:#5eead4;">✓ Loaded Clip (${slotMeta.slotCode}):</strong> ${savedClip.name}`
-                : `${slotMeta.coachNote}. Record with your teammate and attach below—or upload in chat citing <strong>${slotMeta.slotCode}</strong> to embed permanently.`}
+                : `${slotMeta.coachNote}. Record with your teammate and attach below.`}
             </div>
             <label class="btn btn-tatami btn-block" style="cursor:pointer;margin:0;">
-              📹 Attach / Record Teammate Video (.mp4 / .mov)
+              Attach / Record Video (.mp4 / .mov)
               <input type="file" accept="video/*" style="display:none;" onchange="attachTeammateVideo(event, '${moveId}')" />
             </label>
           </div>
@@ -2840,26 +3021,31 @@
       <div id="media-panel-3d" class="studio3d-box">
         <canvas id="move-3d-canvas" class="studio3d-canvas"></canvas>
         <div class="studio3d-titleplate">${badgeTitle}${posName ? ' • ' + posName.toUpperCase() : ''}</div>
-        <div style="background:#111317;padding:6px 10px;border-top:1px solid var(--border);">
+        <div style="background:#0d0f14;padding:8px 10px;border-top:1px solid var(--border);">
           <div class="row-between mb-1">
-            <span id="studio3d-phase-label" style="font-size:11px;font-weight:800;color:#5eead4;text-transform:uppercase;">1/4 • Setup & Entry</span>
-            <span style="font-size:10px;color:var(--ink-dim);font-weight:700;">Scrub Timeline</span>
+            <span id="studio3d-phase-label" style="font-size:11.5px;font-weight:800;color:#5eead4;">Step 1 • Setup & Grips</span>
+            <span style="font-size:10px;color:var(--ink-sub);font-weight:700;">Drag 360° • Scrub</span>
           </div>
           <input type="range" id="studio3d-scrubber" min="0" max="100" value="0" oninput="scrub3DProgress(this.value)" style="padding:0;height:6px;accent-color:#e11d48;" />
         </div>
+        <div class="step-badge-strip">
+          <button type="button" id="step-chip-0" class="step-chip active" onclick="jump3DStep(0)">1. Setup</button>
+          <button type="button" id="step-chip-1" class="step-chip" onclick="jump3DStep(1)">2. Entry</button>
+          <button type="button" id="step-chip-2" class="step-chip" onclick="jump3DStep(2)">3. Control</button>
+          <button type="button" id="step-chip-3" class="step-chip" onclick="jump3DStep(3)">4. Finish</button>
+        </div>
         <div class="studio3d-toolbar">
-          <span style="font-size:10.5px;color:var(--ink-dim);font-weight:800;text-transform:uppercase;">360° Drag • <span style="color:#f4f4f6;">Tori</span> vs <span style="color:#9ca3af;">Uke</span></span>
+          <span style="font-size:10px;color:var(--ink-sub);font-weight:800;text-transform:uppercase;"><span style="color:#f8fafc;">● You (Tori)</span> • <span style="color:#94a3b8;">● Partner (Uke)</span></span>
           <div style="display:flex;gap:4px;">
             <button type="button" class="btn btn-sm btn-ghost" style="padding:4px 7px;font-size:10px;" onclick="setCamera3D(0.0, 0.35)">Front</button>
             <button type="button" class="btn btn-sm btn-ghost" style="padding:4px 7px;font-size:10px;" onclick="setCamera3D(2.35, 0.45)">Back</button>
             <button type="button" class="btn btn-sm btn-ghost" style="padding:4px 7px;font-size:10px;" onclick="setCamera3D(0.55, 1.25)">Top</button>
-            <button type="button" class="btn btn-sm btn-red" style="padding:4px 8px;font-size:10px;" onclick="toggle3DPlay(this)">⏸ Pause</button>
+            <button type="button" id="studio3d-play-btn" class="btn btn-sm btn-primary" style="padding:4px 9px;font-size:10px;" onclick="toggle3DPlay(this)">⏸ Pause</button>
           </div>
         </div>
       </div>
       ${videoPanel}`;
     }
-
 
     // ==================== POSITIONS & MOVE DATABASE ====================
     const ALL_POSITIONS = [
@@ -3399,7 +3585,7 @@
         cues: ["Use body weight and hip drop—not just arm pull", "Cover back of neck immediately when hands touch mat"],
         mistakes: ["Pulling straight down while standing square in front"]
       },
-      // --- EXPANDED SUBMISSIONS (v3.0.9.2) ---
+      // --- EXPANDED SUBMISSIONS (v3.1.2) ---
       { id: "crucifix", name: "Crucifix Choke & Armbar", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Turtle", "Back Control"],
         entries: {
@@ -3467,7 +3653,7 @@
         mistakes: ["Attempting Twister in IBJJF tournaments (strictly illegal)"]
       },
 
-      // --- EXPANDED SWEEPS & ESCAPES (v3.0.9.2) ---
+      // --- EXPANDED SWEEPS & ESCAPES (v3.1.2) ---
       { id: "lumberjack_sweep", name: "Lumberjack / Tripod & Sickle Sweep", cat: "Sweep", rule: "Both", diagram: "sweep",
         positions: ["Closed Guard", "De La Riva / RDLR", "Butterfly Guard"],
         entries: {
@@ -3554,7 +3740,7 @@
         mistakes: ["Pulling backward instead of driving your shoulder forward into Uke"]
       },
 
-      // --- EXPANDED GUARD PASSES (v3.0.9.2) ---
+      // --- EXPANDED GUARD PASSES (v3.1.2) ---
       { id: "longstep_pass", name: "Long-Step & Backstep Pass", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["De La Riva / RDLR", "Half Guard", "Deep Half / Z-Guard"],
         entries: {
@@ -3578,7 +3764,7 @@
         cues: ["Use your hip and chest weight to keep Uke's knees pinned together", "Walk hips toward Uke's head once knees are folded"],
         mistakes: ["Letting Uke square their hips back up before pinning the top knee"]
       },
-      // --- KESA GATAME (SCARF HOLD) CONTROL & SUBMISSIONS (v3.0.9.2) ---
+      // --- KESA GATAME (SCARF HOLD) CONTROL & SUBMISSIONS (v3.1.2) ---
       { id: "kesa_control", name: "Kesa Gatame (Scarf Hold) Pin & Chest Compression", cat: "Guard Pass", rule: "Both", diagram: "pass",
         positions: ["Kesa Gatame", "Side Control", "Standing / Judo"],
         entries: {
@@ -3611,7 +3797,7 @@
         mistakes: ["Leaving space under Uke's neck or letting Uke slip their trapped elbow out"]
       }
 ,
-      // --- 14 NEW TECHNIQUES ADDED IN V3.0.9 ---
+      // --- 14 NEW TECHNIQUES ADDED IN V3.1 ---
       { id: "von_flue", name: "Von Flue Choke (Shoulder Pressure Counter)", cat: "Submission", rule: "Both", diagram: "choke",
         positions: ["Side Control", "Half Guard"],
         entries: {
@@ -4420,7 +4606,7 @@
     ];
 
 
-    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v3.0.9.2) ====================
+    // ==================== MOTIVATIONAL QUOTES & GAME FIGHT ACADEMY TIMETABLES (v3.1.2) ====================
     const MOTIVATIONAL_QUOTES = [
       { text: "A black belt is a white belt who never quit.", author: "Brazilian Jiu-Jitsu Proverb" },
       { text: "Flow with the go. When the opponent pushes, pull; when they pull, push.", author: "Master Rickson Gracie" },
@@ -4757,7 +4943,7 @@
       renderWelcomeScreen();
     }
 
-    // ==================== NAVIGATION & ORGANIZED SUB-VIEWS (v3.0.9) ====================
+    // ==================== NAVIGATION & ORGANIZED SUB-VIEWS (v3.1) ====================
     function switchTab(tabName) {
       stop3DViewer();
       ["home", "academy", "positions", "diary", "drills", "tools"].forEach(t => {
@@ -4796,118 +4982,170 @@
       if (sub === "timetable") { renderClubFullTimetable(); renderWeeklyPlan(); }
     }
 
-    // ==================== ACADEMY CURRICULUM & BEGINNER SYLLABUS DATABASE (v3.0.9) ====================
+    // ==================== ACADEMY CURRICULUM & BEGINNER SYLLABUS DATABASE (v3.1) ====================
     let activeAcademyBelt = "White";
 
     const ACADEMY_CURRICULUM_DB = {
       White: {
-        coachDirective: "New fighters & white belts: Do NOT chase fancy submissions yet. Your #1 job is winning grip-fights, breaking opponent grips immediately, establishing heavy chest/hip control, and escaping bad pins calmly.",
+        coachDirective: "White Belt Mission: Build an unbreakable defensive shell first. Master breaking opponent grips before they settle, keeping T-Rex elbows glued to your ribs, escaping bad pins without panic, and linking 2 basic sweeps with 2 high-percentage submissions.",
         modules: [
           {
             id: "w_grips",
-            title: "1. Grips & Breaking Grips (Standing & Guard)",
-            badge: "Priority #1 • Control",
-            summary: "Whoever controls the grips dictates the takedown, guard pass, or sweep. Never let an opponent hold a dominant collar or sleeve grip for more than 2 seconds.",
+            title: "1. Grip-Fighting & Breaking Grips (Standing & Guard)",
+            badge: "Foundation • Module 1",
+            summary: "In Gi and No-Gi, grips are the steering wheel. Never accept an opponent's dominant collar, sleeve, or ankle grip for more than 2 seconds—strip it immediately and claim inside space.",
             items: [
-              { id: "ac_w_g1", title: "2-on-1 Sleeve Strip (Pistol / Pocket Grip Break)", detail: "Grab opponent's cuff with both hands, pin wrist to your hip/chest, and pop your elbow sharply backward while circling away.", moveId: "armdrag" },
-              { id: "ac_w_g2", title: "Cross-Collar Grip Strip (Push-Pull Pop)", detail: "Cup opponent's wrist with your opposite hand, place your other palm on their elbow/forearm, and punch downward while pulling posture back.", moveId: "snapdown" },
-              { id: "ac_w_g3", title: "Winning Inside Space (Collar-Tie + Inside Bicep Control)", detail: "Keep elbows tucked to ribs; pummel inside their arms so your forearms control their biceps and collar.", moveId: "ouchi_kouchi" },
-              { id: "ac_w_g4", title: "Breaking Pant Grips in Open Guard", detail: "Kick your leg straight in a sharp circular whip (heel toward your own glute) rather than pulling slowly.", moveId: "toreando_pass" }
+              { id: "ac_w_g1", title: "2-on-1 Sleeve Strip (Pocket / Cuff Break)", detail: "Grip their cuff with both hands, pin their wrist against your hip/chest, and pop your elbows sharply backward while circling toward their thumb.", moveId: "armdrag" },
+              { id: "ac_w_g2", title: "Cross-Collar Grip Strip (Push-Pull Pop)", detail: "Cup their wrist with your opposite hand, place your other palm on the back of their elbow, and punch downward while pulling your posture back.", moveId: "snapdown" },
+              { id: "ac_w_g3", title: "Winning Inside Channel (Collar-Tie + Inside Bicep)", detail: "Keep elbows tucked tight to your ribs; pummel your forearms inside their arms so you control their biceps and collar.", moveId: "ouchi_kouchi" },
+              { id: "ac_w_g4", title: "Circular Leg Whip (Breaking Open-Guard Pant Grips)", detail: "Kick your leg straight in a sharp circular whip—heel toward your own glute—to break pant grips without pulling your knee out of alignment.", moveId: "toreando_pass" }
             ],
-            homeDrill: "Loop a BJJ belt or resistance band on a door handle and practice 3 x 20 explosive 2-on-1 sleeve strips & circular foot-pummeling circles.",
+            whatToImprove: "Waiting passively while your opponent sets both grips, or pulling backward in a straight line instead of circling toward the thumb.",
+            howToImprove: "Drill 20 explosive 2-on-1 sleeve strips per side on a resistance band/belt before class, and spend the first 30 seconds of every roll strictly grip-fighting.",
+            progressionCheck: "You strip dominant collar/sleeve grips before your opponent can pull guard or load a throw, and you consistently secure the first inside grip.",
+            homeDrill: "Loop a BJJ belt around a door handle and drill 3 x 20 explosive 2-on-1 sleeve strips + circular foot-pummeling circles.",
             gymDrill: "Grip-Fighting Round (2 mins): Start standing or seated—first person to strip opponent's grip and secure inside collar + sleeve scores 1 point and resets."
           },
           {
             id: "w_control",
-            title: "2. Establishing & Maintaining Top Control",
-            badge: "Priority #2 • Pins",
-            summary: "Before hunting any submission, stabilize your base for 3 full seconds so your opponent cannot bridge or shrimp out.",
+            title: "2. Posture, Base & Top Pin Control",
+            badge: "Foundation • Module 2",
+            summary: "Before attacking any submission, stabilize your base for 3 full seconds. Good top control makes 80kg feel like 120kg through hip alignment and active toes.",
             items: [
-              { id: "ac_w_c1", title: "Side Control Chest-to-Chest & Cross-Face / Underhook", detail: "Drive your shoulder into their jaw (cross-face) to turn their face away, block their near hip with your elbow/knee, and stay on active toes.", moveId: "americana" },
-              { id: "ac_w_c2", title: "Kesa Gatame (Scarf Hold) Hip & Tricep Clamp", detail: "Clamp their near arm tightly under your armpit, keep your head low over their sternum, and scissor your legs wide with hips hovering off the mat.", moveId: "kesa_control" },
-              { id: "ac_w_c3", title: "Closed Guard Posture & Hip Alignment", detail: "Hands on opponent's hips/belt, elbows tucked inside thighs, hips tucked forward, and eyes looking slightly upward.", moveId: "overunder_pass" }
+              { id: "ac_w_c1", title: "Closed Guard Posture (Hands on Hips, Elbows In)", detail: "Keep hands pinned on opponent's hip bones/belt, elbows tucked inside thighs, hips tucked forward, and eyes looking slightly upward so you cannot be snapped down.", moveId: "overunder_pass" },
+              { id: "ac_w_c2", title: "Side Control Cross-Face + Hip Block + Active Toes", detail: "Drive your shoulder into their jaw (cross-face) to turn their head away, block their near hip with your elbow/knee, and stay off your knees on active toes.", moveId: "americana" },
+              { id: "ac_w_c3", title: "Kesa Gatame (Scarf Hold) Tricep Clamp & Hip Hover", detail: "Clamp their near tricep tightly under your armpit, keep your head low over their sternum, and scissor your legs wide with hips hovering just off the mat.", moveId: "kesa_control" }
             ],
-            homeDrill: "3 x 60s Windshield-Wiper & Knee-Cut Transitions on the floor—keep hips low and toes active.",
+            whatToImprove: "Resting flat on your knees (which takes your weight off your partner) or leaning your head forward inside closed guard.",
+            howToImprove: "During top sparring, curl your toes into the mat and focus on keeping your sternum glued to theirs for a full 10 seconds before reaching for a submission.",
+            progressionCheck: "Training partners struggle to bridge or shrimp out of your Side Control or Kesa Gatame, and you rarely get swept forward inside Closed Guard.",
+            homeDrill: "3 x 60s Windshield-Wiper & Knee-Cut Transitions on the floor—keep hips low and toes curled active.",
             gymDrill: "Top Pin Retention (3 mins): Hold Side Control or Kesa Gatame while your partner tries at 70% to recover guard; switch sides smoothly when they bridge."
           },
           {
             id: "w_escapes",
-            title: "3. Essential Pin Escapes (Side Control, Mount & Back)",
-            badge: "Priority #3 • Survival",
-            summary: "Never accept being flat on your back. Build bone-on-bone frames first, bridge to make space, and shrimp onto your side.",
+            title: "3. Survival Frames & Pin Escapes (Side, Mount & Back)",
+            badge: "Foundation • Module 3",
+            summary: "Never accept being flat on your back with both shoulders pinned. Build bone-on-bone frames first, bridge to create 6 inches of space, and shrimp onto your side.",
             items: [
-              { id: "ac_w_e1", title: "Side Control Forearm Frames → Bridge → Shrimp → Knee Shield", detail: "Tuck elbows to ribs, lock one forearm across throat/collarbone and one inside near hip, bridge, shrimp hips out, and thread bottom knee across.", moveId: "upa_shrimp" },
-              { id: "ac_w_e2", title: "Mount Trap & Roll (Upa) Chained to Elbow-Knee Escape", detail: "Trap opponent's arm + same-side ankle and bridge over your shoulder; if they post wide, shrimp your knee inside to Half Guard.", moveId: "upa_shrimp" },
-              { id: "ac_w_e3", title: "Back Control Hand-Fight & Shoulder-to-Mat Escape", detail: "Immediately protect your neck with two-on-one hand control, peel hooks, and slide your back/shoulders flat to the mat on the non-choking side.", moveId: "rnc" }
+              { id: "ac_w_e1", title: "Side Control: Forearm Frames → Bridge → Shrimp → Knee Shield", detail: "Tuck elbows to ribs (T-Rex arms), lock one forearm across collarbone/throat and one inside near hip, bridge into them, shrimp hips out, and thread bottom knee across.", moveId: "upa_shrimp" },
+              { id: "ac_w_e2", title: "Mount: Trap & Roll (Upa) Chained to Elbow-Knee Escape", detail: "Trap opponent's arm + same-side ankle and bridge over your shoulder; when they post wide to stop the roll, shrimp your knee inside to Half Guard.", moveId: "upa_shrimp" },
+              { id: "ac_w_e3", title: "Back Control: Two-on-One Hand-Fight & Shoulder-to-Mat", detail: "Immediately protect your neck with two-on-one hand control on the choking wrist, peel the bottom hook, and slide your back/shoulders flat to the mat on the non-choking side.", moveId: "rnc" }
             ],
+            whatToImprove: "Pushing upward on a top player's chest with straight arms (handing them an easy armbar) or trying to shrimp without bridging first.",
+            howToImprove: "Start 50% of your sparring rounds in bottom Side Control or Mount. Count 3 slow nasal breaths while holding your frames before bridging.",
+            progressionCheck: "You stay completely calm under heavy side control or mount, avoid getting submitted by panic reaches, and recover Half Guard or Closed Guard consistently.",
             homeDrill: "3 x 60s Hip Escapes (Shrimping) + 3 x 12 Technical Stand-Ups every morning before class.",
             gymDrill: "Bad Position Start: Start every sparring round in bottom Side Control or Mount for the first 2 weeks until panic disappears."
           },
           {
             id: "w_chains",
-            title: "4. First High-Percentage Sweep & Submission Chains",
-            badge: "Priority #4 • Offense",
-            summary: "Never rely on a single move in isolation—pair two attacks so defending Move A opens Move B.",
+            title: "4. Your First Two-Move Attack Chains (Offense)",
+            badge: "Foundation • Module 4",
+            summary: "Single isolated moves rarely work against resisting partners. Pair two opposite attacks so defending Move A directly opens Move B.",
             items: [
-              { id: "ac_w_o1", title: "Closed Guard Chain: Scissor Sweep → Hip Bump → Kimura / Guillotine", detail: "Threaten Scissor Sweep; when partner sits back tall, explode into Hip Bump Sweep or catch their posted wrist in a Kimura.", moveId: "scissor" },
+              { id: "ac_w_o1", title: "Closed Guard Chain: Scissor Sweep → Hip Bump → Kimura", detail: "Threaten Scissor Sweep; when partner sits back tall, explode into Hip Bump Sweep or catch their posted wrist in a Figure-4 Kimura.", moveId: "scissor" },
               { id: "ac_w_o2", title: "Half Guard Chain: Knee Shield → Old School Underhook → John Wayne Lever", detail: "Pummel underhook to Dogfight for Old School Sweep; if they whizzer hard, drop into John Wayne Knee-Lever Sweep.", moveId: "oldschool" },
-              { id: "ac_w_o3", title: "Top Pin Chain: Americana → Straight Armbar → Kimura / Back Take", detail: "Attack Americana in Side Control; if they straighten their arm, rotate to Straight Armbar or step over into Kimura.", moveId: "kimura" }
+              { id: "ac_w_o3", title: "Top Side Chain: Americana → Straight Armbar → Kimura / Back Take", detail: "Attack Americana in Side Control; if they straighten their arm, rotate to Straight Armbar or step over into Kimura.", moveId: "kimura" }
             ],
+            whatToImprove: "Forcing Move A with brute strength when it is blocked instead of riding their defensive reaction into Move B.",
+            howToImprove: "Drill the 2-step chain slowly 15 times per side with a compliant partner before trying it in live rolling.",
+            progressionCheck: "When a partner blocks your first sweep or pin attack, you transition smoothly to your follow-up without resetting.",
             homeDrill: "20 reps per side of Triangle & Armbar Hip-Up Drills + 90/90 Hip Switches.",
             gymDrill: "Positional Sparring: Closed Guard (sweep or submit vs. pass) — 3-minute rounds, reset immediately on score."
           }
         ]
       },
       Blue: {
-        coachDirective: "Blue belt focus: Connect standing Judo/wrestling grip-fighting into guard pulls or foot sweeps, build a two-way passing system (lateral + pressure), and link guard retention layers.",
+        coachDirective: "Blue Belt Mission: Transition from isolated techniques to connected systems. Link standing Judo/wrestling grip-fighting into guard pulls or foot sweeps, pair an outside pass with an inside pressure pass, and layer your open-guard retention.",
         modules: [
           {
-            id: "b_sys",
-            title: "1. Passing Dilemmas & Open Guard Retention",
-            badge: "Blue Belt Core",
-            summary: "Pair an outside lateral pass with an inside pressure pass so guard players cannot settle their frames.",
+            id: "b_retention",
+            title: "1. Layered Open-Guard Retention & Hip Mobility",
+            badge: "Blue Belt • System 1",
+            summary: "At Blue Belt, opponents will unlock your Closed Guard immediately. Defend passes in 3 layers—feet first, knees second, frames third—so passers never reach your hips.",
             items: [
-              { id: "ac_b_1", title: "Knee-Cut Pass ↔ Long-Step / Backstep Chain", detail: "Drive Knee-Cut into Half Guard; when blocked by a high knee shield, backstep or wide long-step around the legs.", moveId: "kneecut_pass" },
-              { id: "ac_b_2", title: "Toreando ↔ Leg-Drag Pass Combination", detail: "Fake Toreando to one side to make partner turn their hips, then drag the top ankle across into Leg-Drag.", moveId: "toreando_pass" },
+              { id: "ac_b_r1", title: "Layer 1 & 2: Active Feet on Hips/Biceps → Knee-Shield & Granby", detail: "Keep ankles flexed and connected to opponent's hips/biceps; if they clear your feet laterally, invert across your shoulders (Granby) to square your hips back up.", moveId: "spider_lasso" },
+              { id: "ac_b_r2", title: "Butterfly & Seated Guard Hand-Fighting → Arm Drag / Wrestle-Up", detail: "Never accept lying flat on your shoulders in open guard—sit up, win inside wrist/underhook control, and threaten Arm Drags or Single-Leg wrestle-ups.", moveId: "butterfly" },
+              { id: "ac_b_r3", title: "Straight Ankle Lock Defense (Boot & Clear Hip Foot)", detail: "Immediately put the 'boot' on (flex toes toward shin), peel their outside foot off your hip, and drive your weight forward into them.", moveId: "anklelock" }
+            ],
+            whatToImprove: "Lying flat on your back in open guard without grips, or letting passers control both of your ankles simultaneously.",
+            howToImprove: "Do 2-minute guard retention rounds where you are not allowed to use your hands—use only feet, knees, and Granby shoulder rolls.",
+            progressionCheck: "Passers have to work through multiple layers to pass your open guard, and you off-balance them into sweeps or wrestle-ups.",
+            homeDrill: "3 x 10 Granby Shoulder Rolls + 3 x 60s Guard Retention Leg Circles.",
+            gymDrill: "Open Guard Retention Rounds (3 mins): Bottom player keeps guard; reset only if top player stabilizes Side Control for 3 seconds."
+          },
+          {
+            id: "b_passing",
+            title: "2. Two-Way Guard Passing Dilemmas (Outside + Inside)",
+            badge: "Blue Belt • System 2",
+            summary: "Pair an outside lateral pass (Toreando / Leg-Drag) with an inside pressure pass (Knee-Cut / Over-Under) so guard players cannot settle their frames.",
+            items: [
+              { id: "ac_b_1", title: "Knee-Cut Pass ↔ Long-Step / Backstep Chain", detail: "Drive Knee-Cut into Half Guard; when blocked by a high knee shield, backstep or wide long-step around the legs into North-South.", moveId: "kneecut_pass" },
+              { id: "ac_b_2", title: "Toreando ↔ Leg-Drag Pass Combination", detail: "Fake Toreando to one side to make partner turn their hips, then drag the top ankle across into Leg-Drag (+3 Pass).", moveId: "toreando_pass" },
               { id: "ac_b_3", title: "Butterfly Guard → Single-Leg X → Technical Stand-Up", detail: "Elevate with butterfly hook directly underneath into SLX or X-Guard and stand up for +2 points.", moveId: "slx_sweep" }
             ],
-            homeDrill: "3 x 10 Granby Shoulder Rolls + 3 x 60s Guard Retention Leg Circles.",
-            gymDrill: "5-minute Headquarters Passing rounds (passer must connect Knee-Cut and Toreando/Leg-Drag without disengaging)."
+            whatToImprove: "Spamming only one pass straight down the middle, or stepping into guard without controlling the bottom player's ankles or hips first.",
+            howToImprove: "Run 5-minute Headquarters Passing rounds where you must switch between Knee-Cut and Toreando/Leg-Drag without disengaging.",
+            progressionCheck: "You pass White and Blue belt guards consistently by forcing hip turns and chaining lateral movement with chest pressure.",
+            homeDrill: "3 x 60s Knee-Cut & Windshield-Wiper Pass Footwork Drills.",
+            gymDrill: "Headquarters Positional Sparring: Start with one leg between opponent's legs—score +3 pass or reset."
+          },
+          {
+            id: "b_standing",
+            title: "3. Standing Grip-Fighting & Takedown-to-Pass Chains",
+            badge: "Blue Belt • System 3",
+            summary: "Stop conceding bottom position for free. Connect Judo foot sweeps and wrestling snap-downs directly into immediate guard passes.",
+            items: [
+              { id: "ac_b_s1", title: "Collar-Tie Snap-Down → Ankle Pick or Go-Behind", detail: "Snap opponent's head down to force a heavy lead step, then scoop the near heel or spin behind to seatbelt.", moveId: "ankle_pick" },
+              { id: "ac_b_s2", title: "Kouchi Gari / Ouchi Gari → Knee-Cut Pass Landing", detail: "Reap the inside heel while driving chest forward so you land directly inside half guard ready to slice across.", moveId: "ouchi_kouchi" }
+            ],
+            whatToImprove: "Stalling in a 50/50 collar-tie without changing levels or pulling guard with zero grips.",
+            howToImprove: "Start every open-mat round standing and commit to either a snap-down/foot-sweep attempt or a controlled collar-sleeve guard pull.",
+            progressionCheck: "You dictate where the match hits the mat and land in top passing position or an active guard every time.",
+            homeDrill: "4 x 15 Judo Uchikomi Band Entries + Penetration Step Level Changes.",
+            gymDrill: "First Takedown / Guard Pull Scoring Rounds (2 mins): First clean takedown or sweep-ready guard pull wins."
           }
         ]
       },
       Purple: {
-        coachDirective: "Purple belt focus: Architect your A-game funnels—every sweep should land directly into your best pass, and every pass should threaten the back.",
+        coachDirective: "Purple Belt Mission: You have surpassed the basics. Focus on A-game architecture, invisible Kuzushi (off-balancing before committing), mirroring your top and bottom games so every sweep lands directly into your best pass, and high-percentage back-take retention.",
         modules: [
           {
             id: "p_sys",
-            title: "1. Back-Take Architecture & Inversions",
-            badge: "Purple Belt Core",
-            summary: "Use off-balancing (Kuzushi) from De La Riva, RDLR, and K-Guard to expose the back instead of settling for 2-point sweeps.",
+            title: "1. A-Game Funnel Architecture & Back-Take Systems",
+            badge: "Purple Belt • Advanced",
+            summary: "Instead of collecting random techniques, funnel every opponent into your highest-percentage positional hubs (e.g., Headquarters, Crab Ride, Saddle, or Seatbelt Back Control).",
             items: [
-              { id: "ac_p_1", title: "De La Riva → Berimbolo → Crab Ride Back Take", detail: "Force partner's hands/hips to the mat before inverting underneath into double-hook Crab Ride.", moveId: "dlr_berimbolo" },
-              { id: "ac_p_2", title: "Reverse De La Riva (Kiss of the Dragon) Counter to Knee-Cut", detail: "Spin underneath the far leg as the passer drops their knee across.", moveId: "rdlr_kiss" },
-              { id: "ac_p_3", title: "Crucifix & Reverse Triangle Top Transitions", detail: "Punish turtle and side-control frames with inverted angles and crucifix control.", moveId: "rev_triangle" }
+              { id: "ac_p_1", title: "De La Riva → Berimbolo → Crab Ride Back Take", detail: "Force partner's hands/hips to the mat via off-balancing before inverting underneath into double-hook Crab Ride and climbing to seatbelt.", moveId: "dlr_berimbolo" },
+              { id: "ac_p_2", title: "Reverse De La Riva (Kiss of the Dragon) Counter to Knee-Cut", detail: "Spin underneath the far leg the instant the passer drops their knee across, emerging directly behind their hips.", moveId: "rdlr_kiss" },
+              { id: "ac_p_3", title: "Straightjacket Back Control & Crucifix Transitions", detail: "Use cross-grip wrist trapping with your legs to strip defending hands systematically before sliding the choking arm under the chin.", moveId: "crucifix" }
             ],
-            homeDrill: "Granby inversion drills + 90/90 thoracic & hip mobility flow.",
-            gymDrill: "Crab Ride & Seatbelt Straightjacket back-retention positional rounds."
+            whatToImprove: "Settling for 2-point sweeps when the back is exposed, or losing back control because hooks aren't paired with hip/shoulder rotational control.",
+            howToImprove: "Drill 5-minute Back-Control Straightjacket rounds where your sole objective is trapping one arm with your leg and finishing without losing the back.",
+            progressionCheck: "You funnel rolling partners of all body types into your A-game hub and finish from Back Control or top chains with minimal energy expenditure.",
+            homeDrill: "Granby inversion flows + 90/90 thoracic & hip mobility.",
+            gymDrill: "Seatbelt & Crab Ride Positional Rounds (5 mins): Start with seatbelt/hooks; top retains/finishes, bottom escapes shoulder-to-mat."
           }
         ]
       },
       Brown: {
-        coachDirective: "Brown & Black belt focus: Invisible weight distribution, camping pressure, seamless transitions, and full IBJJF/ADCC leg-entanglement awareness.",
+        coachDirective: "Brown & Black Belt Mission: Mastery of economy of motion, suffocating 'camping' pressure, predictive counters, and complete IBJJF/ADCC leg-entanglement & saddle awareness.",
         modules: [
           {
             id: "br_sys",
-            title: "1. Suffocating Pressure & Leg-Line Mastery",
-            badge: "Brown / Black Core",
-            summary: "Eliminate wasted motion—cook frames with chest/hip weight and control the knee line in every leg entanglement.",
+            title: "1. Invisible Weight Distribution, Camping & Leg-Line Control",
+            badge: "Brown / Black • Mastery",
+            summary: "Eliminate every wasted grip and micro-gap. Cook bottom frames with chest/hip 'camping' pressure before passing, and dictate the knee line in all 50/50 and Inside Sankaku exchanges.",
             items: [
-              { id: "ac_br_1", title: "Bodylock & Camping Pass → Arm Triangle / Back Take", detail: "Pin both hips flat, exhaust bottom frames, and step straight into Mount or Back Control.", moveId: "bodylock_pass" },
-              { id: "ac_br_2", title: "K-Guard → Backside 50/50 & Inside Sankaku", detail: "Invert cleanly underneath standing passers while trapping the knee line.", moveId: "heelhook_in" }
+              { id: "ac_br_1", title: "Bodylock & Camping Pass → Arm Triangle / Back Take", detail: "Pin both hips flat, exhaust bottom frames via hip-switch camping, and step straight into Mount or Back Control.", moveId: "bodylock_pass" },
+              { id: "ac_br_2", title: "K-Guard → Backside 50/50 & Inside Sankaku (Knee-Line Mastery)", detail: "Invert cleanly underneath standing passers while trapping the knee line above the thigh to threaten Inside Heel Hooks or Crab Ride.", moveId: "heelhook_in" }
             ],
+            whatToImprove: "Telegraphing weight shifts or allowing high-level leg-lockers to win inside knee-line position during open-guard entries.",
+            howToImprove: "Roll 6-minute rounds using minimal grips and pure hip/head alignment, plus positional Saddle/50-50 knee-line escape rounds.",
+            progressionCheck: "Effortless pacing across multi-round sparring, seamless transitions between upper-body pins and leg entanglements, and sharp mentorship of lower belts.",
             homeDrill: "Isometric hollow-body holds + slow-tempo single-leg mobility.",
-            gymDrill: "6-minute submission-only rounds focusing on minimal grips and maximum hip/head pressure."
+            gymDrill: "6-minute submission-only rounds focusing on minimal grips, camping pressure, and clean knee-line exits."
           }
         ]
       }
@@ -5148,7 +5386,7 @@
         : `<p class="subtext" style="font-size:12.5px;">Tap <strong>3D Moves</strong> or <strong>Log & Coaches</strong> to start building your move stats.</p>`;
     }
 
-    // ==================== LIFETIME & DYNAMIC ACHIEVEMENTS + SCALING MAT CHALLENGES (v3.0.9) ====================
+    // ==================== LIFETIME & DYNAMIC ACHIEVEMENTS + SCALING MAT CHALLENGES (v3.1) ====================
     function getNextMilestoneTarget(currentVal, baseSteps) {
       for (const step of baseSteps) {
         if (currentVal < step) return step;
@@ -5459,7 +5697,7 @@
     }
 
 
-    // ==================== LOGICAL MULTI-STEP DECISION-TREE FLOWCHARTS (v3.0.9) ====================
+    // ==================== LOGICAL MULTI-STEP DECISION-TREE FLOWCHARTS (v3.1) ====================
     // Inspired by Owen Livesey's 5-step Judo/Wrestling chain (Sasai -> Ouchi -> Uchi Mata -> Kouchi -> Ankle Pick) & full escape trees
     const DECISION_TREES_DB = {
       deashi: {
@@ -6095,7 +6333,7 @@
         : `<p class="subtext">No rolls logged yet. Log a session above or ask Coach Rafa & Coach Thiago for a custom game plan.</p>`;
     }
 
-    // ==================== FUZZY NLP PARSER + DEEP-REASONING COACH RAFA & COACH THIAGO (V3.0.9) ====================
+    // ==================== FUZZY NLP PARSER + DEEP-REASONING COACH RAFA & COACH THIAGO (V3.1) ====================
     function levenshteinDist(a, b) {
       if (a === b) return 0;
       const al = a.length, bl = b.length;
@@ -6396,10 +6634,12 @@
       }
     }
 
-    // Deep-Reasoning Weight- & Belt-Aware BJJ & Judo Coach Engine (v3.0.9)
+    // Deep-Reasoning Weight- & Belt-Aware BJJ & Judo Coach Engine (v3.1)
     function generateCoachReply(coachId, userText) {
       const athleteName = state.profile.name || "Champ";
       const belt = state.profile.belt || "White";
+      const isAdvancedBelt = ["Purple", "Brown", "Black"].includes(belt);
+      const isBlueBelt = belt === "Blue";
       const wKg = Number(state.profile.weightKg || 0);
       const isUltraHeavy = wKg >= 100;
       const isLightweight = wKg > 0 && wKg <= 70;
@@ -6408,7 +6648,7 @@
       const t = analyzeDiaryTelemetry();
       const writeUpMoves = Object.entries(t.detectedWriteUpMoves).map(([k, v]) => `${k} (${v}x)`);
 
-      // 1. Specific technique lookup across all 46 moves
+      // 1. Specific technique lookup across all 60 moves
       const matchedMove = MOVES_DB.find(m =>
         q.includes(m.name.toLowerCase()) ||
         m.id.replace("_", " ").split(" ").every(tok => tok.length > 3 && q.includes(tok)) ||
@@ -6430,9 +6670,9 @@
         const curr = getMoveCurriculum(matchedMove.id);
         const primaryPos = matchedMove.positions[0];
         const entryDetail = matchedMove.entries[primaryPos] || "";
-        const weightNote = isUltraHeavy
-          ? `<br/>• <strong>${wKg}kg Heavyweight Adjustment:</strong> Use chest-to-chest gravity and hip pressure rather than speed—make them carry your weight before locking the finish.`
-          : "";
+        const beltAdjustment = isAdvancedBelt
+          ? `<br/>• <strong>${belt} Belt System Nuance:</strong> Use off-balancing (Kuzushi) and secondary dilemmas to disguise your entry—don't telegraph the grip until their base is compromised.`
+          : (isUltraHeavy ? `<br/>• <strong>${wKg}kg Heavyweight Adjustment:</strong> Use chest-to-chest gravity and hip pressure rather than speed—make them carry your weight before locking the finish.` : "");
         const personaHeader = coachId === "thiago"
           ? `🧭 <strong>Coach Thiago's Game-Plan Integration for ${matchedMove.name}:</strong>`
           : `🦁 <strong>Coach Rafa's Technical Breakdown — ${matchedMove.name}:</strong>`;
@@ -6440,62 +6680,73 @@
         • <strong>Belt Level & Ruleset:</strong> ${curr.difficulty} (${curr.ibjjf}).<br/>
         • <strong>Best Entry (${primaryPos}):</strong> ${entryDetail}<br/>
         • <strong>Key Micro-Detail:</strong> ${matchedMove.cues[0]} — and avoid <em>${matchedMove.mistakes[0].toLowerCase()}</em>.<br/>
-        • <strong>Chain Reaction:</strong> ${matchedMove.flow.join(" → ")}.${weightNote}<br/>
-        <em>Open <strong>3D Moves → ${matchedMove.name}</strong> to inspect the Digitsu 3D model from every angle.</em>`;
+        • <strong>Chain Reaction:</strong> ${matchedMove.flow.join(" → ")}.${beltAdjustment}<br/>
+        <em>Open <strong>3D Moves → ${matchedMove.name}</strong> to scrub through all 4 steps in 360°.</em>`;
       }
 
       // 2. Weight-specific gameplan & body-type questions
       if (q.includes("weight") || q.includes("heavy") || q.includes("130") || q.includes("kg") || q.includes("size") || q.includes("body type")) {
         const targetKg = wKg || 130;
-        return `<strong>${coachId === 'thiago' ? '🧭 Coach Thiago' : '🦁 Coach Rafa'} — ${targetKg}kg Heavyweight Game-Plan Blueprint:</strong><br/>
-        1. <strong>Top Game (Your Biggest Weapon):</strong> Force Half Guard or Side Control, establish a deep cross-face + underhook, and cook their hips with <strong>Over-Under Passing</strong>, <strong>Bodylock Passing</strong>, and <strong>Kesa Gatame</strong> chest compression.<br/>
-        2. <strong>High-Percentage Submissions:</strong> Attack <strong>Americana</strong>, <strong>Kimura</strong>, <strong>Arm Triangle (Kata Gatame)</strong>, and <strong>Kesa Straight Armbar</strong>—moves where your upper-body weight multiplies leverage without risking losing top position.<br/>
-        3. <strong>Bottom & Knee-Safe Guard:</strong> Avoid inverted guards or kneeling on hard mats; play <strong>Half Guard with a Knee Shield</strong> (chaining <strong>Old School Underhook Sweep</strong> → <strong>John Wayne Knee-Lever Sweep</strong>) and <strong>Closed Guard Hip Bump → Kimura</strong>.<br/>
-        <em>Make sure your weight (${targetKg}kg) is saved in your Profile (tap your belt top-right) so I always factor it in!</em>`;
+        return `<strong>${coachId === 'thiago' ? '🧭 Coach Thiago' : '🦁 Coach Rafa'} — ${targetKg}kg Heavyweight Game-Plan (${belt} Belt):</strong><br/>
+        1. <strong>Top Game & Pressure Architecture:</strong> Force Half Guard or Side Control, establish a deep cross-face + underhook, and cook their hips with <strong>Over-Under Passing</strong>, <strong>Bodylock Passing</strong>, and <strong>Kesa Gatame</strong> chest compression.<br/>
+        2. <strong>High-Percentage Finishes:</strong> Attack <strong>Americana</strong>, <strong>Kimura</strong>, <strong>Arm Triangle (Kata Gatame)</strong>, and <strong>Kesa Straight Armbar</strong>—moves where upper-body gravity multiplies leverage without risking top position.<br/>
+        3. <strong>Bottom & Knee-Safe Guard:</strong> Play <strong>Half Guard with a Knee Shield</strong> (chaining <strong>Old School Underhook Sweep</strong> → <strong>John Wayne Knee-Lever Sweep</strong>) and <strong>Closed Guard Hip Bump → Kimura</strong>.`;
       }
 
-      // 3. Positional & situational coaching
+      // 3. Positional & situational coaching (Tailored to Belt Level!)
       if (q.includes("side control") || q.includes("flattened") || q.includes("smashed") || q.includes("pin")) {
-        return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Side Control Mastery${weightLabel ? ' (' + weightLabel + ')' : ''}:</strong><br/>
+        if (isAdvancedBelt) {
+          return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Advanced Side Control Systems (${belt} Belt):</strong><br/>
+          1. <strong>Bottom Counter-Offense:</strong> As soon as the passer transitions, use an inside-elbow hip heist into <strong>Octopus Guard</strong>, <strong>Reverse Triangle</strong> traps, or immediate <strong>K-Guard / Shin-to-Shin</strong> re-entries before chest-to-chest settles.<br/>
+          2. <strong>Top Pin & Back-Take Funnel:</strong> Float between North-South, Kesa Gatame, and Knee-on-Belly—punish their far-side underhook escape with a <strong>Kimura Trap</strong> or <strong>Darce/Anaconda</strong> chain.`;
+        }
+        return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Side Control Mastery (${belt} Belt${weightLabel ? ', ' + weightLabel : ''}):</strong><br/>
         1. <strong>Bottom Escape:</strong> Tuck elbows to ribs (T-Rex arms), lock forearm frames across collarbone and hip, bridge onto shoulder, shrimp hips out, and re-insert your bottom knee shield.<br/>
         2. <strong>Top Control & Finish:</strong> ${isUltraHeavy ? `At ${wKg}kg, keep active toes off your knees so 100% of your weight sinks through your sternum—switch to <strong>Kesa Gatame</strong> or <strong>Americana/Kimura</strong> as soon as they frame.` : `Keep chest heavy, block their near hip, and chain Americana → Straight Armbar → Back Take.`}`;
       }
 
       if (q.includes("half guard") || q.includes("knee shield") || q.includes("underhook")) {
+        if (isAdvancedBelt) {
+          return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Advanced Half Guard & Z-Guard Meta (${belt} Belt):</strong><br/>
+          • <strong>Bottom Half Dilemma:</strong> Pair <strong>Coyote / Dogfight Underhook</strong> wrestle-ups with <strong>Deep Half Waiter Sweeps</strong> and <strong>Reverse-X / Inside Sankaku</strong> entries whenever the top player sprawls or backsteps.<br/>
+          • <strong>Top Half Passing:</strong> Use hip-switch camping to kill their knee shield, then chain <strong>Knee-Cut ↔ Long-Step ↔ Folding Smash Pass</strong> while threatening the Darce.`;
+        }
         return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Half Guard System (${belt} Belt):</strong><br/>
         • <strong>Bottom Half:</strong> Stay on your side with a high knee shield—never let them flatten your shoulders. Pummel for a deep <strong>Underhook</strong> → come up to Dogfight for the <strong>Old School Sweep</strong>, or drop into the <strong>John Wayne Knee-Lever Sweep</strong> if they whizzer hard.<br/>
         • <strong>Top Half:</strong> ${isUltraHeavy ? `Tripod hips up, clear their knee shield with an <strong>Over-Under</strong> or <strong>Bodylock Pass</strong>, and settle chest-to-chest.` : `Win the underhook and slice across with the <strong>Knee-Cut Pass</strong>.`}`;
       }
 
-      if (q.includes("closed guard") || q.includes("posture")) {
-        return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Closed Guard Blueprint:</strong><br/>
-        • <strong>On Bottom:</strong> Break posture first with collar drags and knees-to-chest. Chain <strong>Hip Bump Sweep → Kimura / Guillotine</strong> when they posture tall, and <strong>Scissor Sweep → Cross-Collar / Armbar</strong> when they drive forward.<br/>
-        • <strong>On Top:</strong> Hands on hips/belt, elbows inside thighs, hips tucked forward, look slightly upward, and stand one foot at a time to break the guard.`;
-      }
-
-      if (q.includes("cardio") || q.includes("tired") || q.includes("gassed") || q.includes("breath")) {
-        return `<strong>${coachId === 'thiago' ? 'Coach Thiago' : 'Coach Rafa'} — Mat Cardio & Energy Conservation:</strong><br/>
-        • <strong>Kill Isometric Tension:</strong> ${isUltraHeavy ? `Moving ${wKg}kg takes energy—let gravity and chest pressure do the work on top instead of squeezing with your arms.` : `Stop death-gripping once a guard pass is complete.`}<br/>
-        • <strong>Frame & Breathe:</strong> On bottom, lock bone-on-bone frames (forearm on collarbone + hip), take 3 slow nasal breaths while your skeleton holds their weight, then shrimp explosively.`;
-      }
-
-      // 4. Coach Thiago Specific Modes (Weight- & Belt-Tailored Game Plan + Partner Belt Matchups)
+      // 4. Coach Thiago Specific Modes
       if (coachId === "thiago") {
         if (q.includes("higher") || q.includes("same") || q.includes("belt") || q.includes("partner") || q.includes("matchup") || q.includes("lower")) {
           const m = t.matchups;
           return `<strong>🧭 Coach Thiago — Belt Matchup Review for ${athleteName} (${belt} Belt${weightLabel ? ', ' + weightLabel : ''}):</strong><br/>
-          • <strong>Vs. Higher Belts:</strong> ${m.higher.rolls} roll(s)${m.higher.partners.length ? ' with ' + m.higher.partners.join(', ') : ''}. Focus on denying cross-faces, surviving pins calmly, and making them carry your weight.<br/>
-          • <strong>Vs. Same Belt (${belt}):</strong> ${m.same.rolls} roll(s) (${m.same.hits} score(s), ${m.same.caught} catch(es)). Test your primary sweep-to-pass chain here.<br/>
-          • <strong>Vs. Lower Belts:</strong> ${m.lower.rolls} roll(s). ${isUltraHeavy ? `Use lighter grips against smaller partners—focus on smooth pressure passing, Kesa Gatame control, and technical sweeps rather than muscling.` : `Practice your secondary submissions and weak side.`}`;
+          • <strong>Vs. Higher Belts:</strong> ${m.higher.rolls} roll(s)${m.higher.partners.length ? ' with ' + m.higher.partners.join(', ') : ''}. ${isAdvancedBelt ? 'Focus on winning the first grip/angle exchange and forcing predictive dilemmas.' : 'Focus on denying cross-faces, surviving pins calmly, and making them carry your weight.'}<br/>
+          • <strong>Vs. Same Belt (${belt}):</strong> ${m.same.rolls} roll(s) (${m.same.hits} score(s), ${m.same.caught} catch(es)). Test your primary A-game chain under full resistance.<br/>
+          • <strong>Vs. Lower Belts:</strong> ${m.lower.rolls} roll(s). ${isAdvancedBelt ? 'Restrict yourself to your weak side, secondary guards, or catch-and-release positional transitions.' : 'Focus on clean technique and control rather than pure strength.'}`;
         }
         if (q.includes("basic") || q.includes("white") || q.includes("blue") || q.includes("priorit") || q.includes("curriculum")) {
+          if (isAdvancedBelt) {
+            return `<strong>🧭 Coach Thiago — ${belt} Belt Advanced System Priorities:</strong><br/>
+            You've already surpassed white/blue fundamentals. Focus on:<br/>
+            1. <strong>A-Game Funneling & Tempo Control:</strong> Dictating grip exchanges from standing into your primary passing or guard hub within the first 15 seconds.<br/>
+            2. <strong>Submission Retention & Back Control:</strong> Straightjacket hand-fighting, Crab Ride / Matrix back-takes, and seamless transitions between upper-body locks and leg entanglements.<br/>
+            3. <strong>Energy Economy:</strong> Camping pressure and timing-based Kuzushi rather than forced scrambles.`;
+          }
           return `<strong>🧭 Coach Thiago — ${belt} Belt${isUltraHeavy ? ' Heavyweight' : ''} Priority Curriculum:</strong><br/>
           1. <strong>Top Pins & Subs:</strong> Side Control & Kesa Gatame → Americana, Kimura, Arm Triangle, and Kesa Straight Armbar.<br/>
           2. <strong>Guard & Sweeps:</strong> Half Guard Knee-Shield (Old School + John Wayne Sweep) & Closed Guard Hip Bump → Kimura.<br/>
           3. <strong>Guard Passing:</strong> ${isUltraHeavy ? `Over-Under Pass, Bodylock Pass, and Knee-Cut pressure passing.` : `Knee-Cut Pass paired with Toreando / Over-Under Pass.`}`;
         }
-        const anchorMove = t.topMove ? t.topMove.name : (isUltraHeavy ? "Americana / Kimura" : "Kimura / Armbar");
-        const secondaryMove = t.secondMove ? t.secondMove.name : "Arm Triangle / Kesa Straight Armbar";
+        const anchorMove = t.topMove ? t.topMove.name : (isAdvancedBelt ? "Back Control / Kimura Trap" : (isUltraHeavy ? "Americana / Kimura" : "Kimura / Armbar"));
+        const secondaryMove = t.secondMove ? t.secondMove.name : (isAdvancedBelt ? "Inside Sankaku / Darce Chain" : "Arm Triangle / Kesa Straight Armbar");
+
+        if (isAdvancedBelt) {
+          return `<strong>🧭 Coach Thiago — ${belt} Belt Conceptual Game Plan for ${athleteName}:</strong><br/>
+          • <strong>Phase 1 (Grip & Kuzushi Entry):</strong> Win inside collar/wrist control or shin-to-shin connection; force an early post before committing to your guard pull or foot sweep.<br/>
+          • <strong>Phase 2 (Mirroring Top & Bottom Hubs):</strong> Connect your bottom sweeps directly into <strong>${isUltraHeavy ? 'Bodylock / Over-Under Camping' : 'Leg-Drag / Knee-Cut / Long-Step'}</strong> passing so there is zero transition gap.<br/>
+          • <strong>Phase 3 (Dilemma Finish):</strong> Funnel toward <strong>${anchorMove}</strong>; when they defend the primary threat, ride their reaction straight into <strong>${secondaryMove}</strong>.`;
+        }
         if (isUltraHeavy) {
           return `<strong>🧭 Coach Thiago — Personalised ${wKg}kg Heavyweight Game Plan for ${athleteName} (${belt} Belt):</strong><br/>
           • <strong>Step 1 (Standing / Guard Entry):</strong> Clinch collar-tie & inside bicep control → use <strong>Kouchi Gari</strong> or <strong>Snap-Down</strong> to bring them down without shooting low on your knees, or pull Half Guard with a strong knee shield.<br/>
@@ -6511,23 +6762,27 @@
       // 5. Coach Rafa Specific Modes
       if (q.includes("hole") || q.includes("caught") || q.includes("weak") || q.includes("leak")) {
         const subMsg = t.topSubLeak
-          ? `Your #1 submission leak is <strong>${t.topSubLeak[0]}</strong> (${t.topSubLeak[1]}x). Keep elbows glued to your ribs and address their collar/wrist grip before it locks.`
+          ? `Your #1 submission leak is <strong>${t.topSubLeak[0]}</strong> (${t.topSubLeak[1]}x). ${isAdvancedBelt ? 'Address the early grip/angle setup 2 steps before the finish locks.' : 'Keep elbows glued to your ribs and address their collar/wrist grip before it locks.'}`
           : `No repeated submission catches logged yet—select what catches you in the Diary dropdowns or mention it in your roll write-up.`;
         const passMsg = t.topPassLeak
-          ? `Your guard is getting passed most by <strong>${t.topPassLeak[0]}</strong> (${t.topPassLeak[1]}x). Drill hip escapes (shrimping) and re-inserting your knee shield.`
+          ? `Your guard is getting passed most by <strong>${t.topPassLeak[0]}</strong> (${t.topPassLeak[1]}x). ${isAdvancedBelt ? 'Counter with RDLR inversions, K-Guard entries, or early collar-sleeve off-balancing.' : 'Drill hip escapes (shrimping) and re-inserting your knee shield.'}`
           : `No recurring guard pass leaks recorded yet—log any passes that beat your guard so I can give you the exact counter.`;
-        return `<strong>🦁 Coach Rafa — Corner Diagnosis (Holes in Your Game):</strong><br/>
+        return `<strong>🦁 Coach Rafa — Corner Diagnosis (${belt} Belt):</strong><br/>
         • ${subMsg}<br/>
         • ${passMsg}<br/>
-        <em>Question back to you: Are you getting caught while flat on your back, or when trying to pass?</em>`;
+        <em>Question back to you: Are you getting caught during mid-transition scrambles, or after a pin settles?</em>`;
       }
 
       if (q.includes("focus") || q.includes("week") || q.includes("next") || q.includes("drill") || q.includes("improve")) {
-        const defFocus = t.topPassLeak ? `Stopping ${t.topPassLeak[0]} early with active knee-shield & collar frames` : "Building bone-on-bone forearm frames before reaching for grips";
-        const offFocus = isUltraHeavy
-          ? `Using chest-to-chest pressure in Side Control & Kesa Gatame to force ${t.topMove ? t.topMove.name : 'Americana / Kimura'} openings`
-          : (t.topMove ? `Chaining off ${t.topMove.name} into a secondary finish when partners defend` : "Connecting 1 fundamental sweep (Scissor/Hip Bump) straight into 1 pass (Knee-Cut)");
-        return `<strong>🦁 Coach Rafa — This Week's Mat Focus (${athleteName}${weightLabel ? ' • ' + weightLabel : ''}):</strong><br/>
+        const defFocus = t.topPassLeak
+          ? `Shutting down ${t.topPassLeak[0]} during the initial grip/angle entry`
+          : (isAdvancedBelt ? "Early knee-line & hip-angle prevention during transitions" : "Building bone-on-bone forearm frames before reaching for grips");
+        const offFocus = isAdvancedBelt
+          ? `Chaining ${t.topMove ? t.topMove.name : 'your primary A-game attack'} into a secondary back-take or leg-lock dilemma with zero hesitation`
+          : (isUltraHeavy
+            ? `Using chest-to-chest pressure in Side Control & Kesa Gatame to force ${t.topMove ? t.topMove.name : 'Americana / Kimura'} openings`
+            : (t.topMove ? `Chaining off ${t.topMove.name} into a secondary finish when partners defend` : "Connecting 1 fundamental sweep (Scissor/Hip Bump) straight into 1 pass (Knee-Cut)"));
+        return `<strong>🦁 Coach Rafa — This Week's Mat Focus (${athleteName} • ${belt} Belt${weightLabel ? ' • ' + weightLabel : ''}):</strong><br/>
         1. <strong>Defensive Priority:</strong> ${defFocus}.<br/>
         2. <strong>Offensive Priority:</strong> ${offFocus}.<br/>
         3. <strong>Smart Tracking:</strong> Log your sparring partners' first names & belt ranks in the Diary so Coach Thiago and I can compare your progress across belt levels.`;
@@ -6541,19 +6796,23 @@
       if (t.noteThemes.kesa > 0) strengths.push(`Strong <strong>Kesa Gatame</strong> control`);
       if (isUltraHeavy) strengths.push(`<strong>${wKg}kg</strong> heavyweight top-pressure profile active`);
 
-      const levelReadiness = state.diary.length >= 15
-        ? `Solid ${belt} belt trajectory with consistent mat data—ready to sharpen two-step dilemmas and positional transitions.`
-        : (state.diary.length >= 4
-          ? `Building ${belt} belt foundations—focus on calm defensive frames, grip-fighting, and repeatable fundamentals.`
-          : `Early ${belt} belt baseline—prioritise survival frames, grip breaks, and logging rolls so we can track your exact growth.`);
+      const levelReadiness = isAdvancedBelt
+        ? `Advanced ${belt} belt practitioner—past basic survival; focus is on system integration, Kuzushi timing, and high-percentage dilemma chains.`
+        : (state.diary.length >= 12
+          ? `Strong ${belt} belt momentum—ready to sharpen two-step combinations and positional transitions.`
+          : (state.diary.length >= 4
+            ? `Building ${belt} belt foundations—focus on calm defensive frames, grip-fighting, and repeatable fundamentals.`
+            : `Early ${belt} belt baseline—prioritise survival frames, grip breaks, and logging rolls so we can track your exact growth.`));
 
       const weaknessNote = t.topSubLeak
         ? `Getting caught by <strong>${t.topSubLeak[0]}</strong> (${t.topSubLeak[1]}x)${t.topPassLeak ? ' and guard passed via ' + t.topPassLeak[0] : ''}.`
-        : (t.topPassLeak ? `Guard passing defense vs <strong>${t.topPassLeak[0]}</strong>.` : 'Late-stage defensive reactions when under pressure.');
+        : (t.topPassLeak ? `Guard passing defense vs <strong>${t.topPassLeak[0]}</strong>.` : (isAdvancedBelt ? 'Closing micro-gaps during rapid scrambles and back-take transitions.' : 'Late-stage defensive reactions when under pressure.'));
 
-      const focusTarget = isUltraHeavy
-        ? `Heavyweight top-pin stability + ${t.topMove ? t.topMove.name : 'Americana / Kimura'} chains + knee-safe half-guard escapes.`
-        : `Clean grip breaks, early frames, and chaining ${t.topMove ? t.topMove.name : 'your primary sweep'} into top control.`;
+      const focusTarget = isAdvancedBelt
+        ? `Refining transitions off ${t.topMove ? t.topMove.name : 'your A-game hub'} into back control or secondary submissions with minimal energy.`
+        : (isUltraHeavy
+          ? `Heavyweight top-pin stability + ${t.topMove ? t.topMove.name : 'Americana / Kimura'} chains + knee-safe half-guard escapes.`
+          : `Clean grip breaks, early frames, and chaining ${t.topMove ? t.topMove.name : 'your primary sweep'} into top control.`);
 
       const headerLabel = coachId === "thiago"
         ? `🧭 <strong>Coach Thiago — Level Assessment & Game Focus (${belt} Belt • ${state.diary.length} Sessions):</strong>`
@@ -6849,7 +7108,7 @@ Guard Passed Most By: ${s.passedMostBy}`;
       renderTeamSync();
     }
 
-    // ==================== FUTURE LIVE PLATFORM, COACH DAILY FOCUS & SMOOTHCOMP BRIDGE FRAMEWORK (v3.0.9) ====================
+    // ==================== FUTURE LIVE PLATFORM, COACH DAILY FOCUS & SMOOTHCOMP BRIDGE FRAMEWORK (v3.1) ====================
     // Designed for future live multi-user backend + SmoothComp integration without breaking 100% local offline use.
     const FUTURE_PLATFORM_SCHEMA = {
       version: "0.1.0-scaffold",
@@ -6930,7 +7189,7 @@ Guard Passed Most By: ${s.passedMostBy}`;
       box.innerHTML = `
         <div class="row-between mb-1">
           <span class="badge badge-blue">Future Release Architecture</span>
-          <span class="badge badge-tatami">v3.0.9 Scaffold</span>
+          <span class="badge badge-tatami">v3.1 Scaffold</span>
         </div>
         <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">Live Profiles, Coach Daily Class Focus, Teammate Comms & SmoothComp Bridge</div>
         <p class="subtext mb-2" style="font-size:12px;">Built in the background for when the app goes live: reserve a username, log today's coach class focus, prepare teammate progress sharing, and stage SmoothComp competition data.</p>
