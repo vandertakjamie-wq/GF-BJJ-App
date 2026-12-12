@@ -954,7 +954,7 @@
         </div>
         <div>
           <label for="onboard-weight">Weight (kg)</label>
-          <input type="number" id="onboard-weight" placeholder="e.g. 85" min="40" max="200" />
+          <input type="number" id="onboard-weight" placeholder="e.g. 85" min="40" max="200" oninput="updateOnboardPreview()" />
         </div>
       </div>
       <div class="mb-3">
@@ -5316,7 +5316,6 @@
         if (document.getElementById("onboard-stripes")) document.getElementById("onboard-stripes").value = String(state.profile.stripes || 0);
         if (document.getElementById("onboard-weight") && wKg) document.getElementById("onboard-weight").value = String(wKg);
         if (document.getElementById("onboard-discipline")) document.getElementById("onboard-discipline").value = disc;
-        onboardCard.classList.remove("hidden");
 
         const todayName = DAYS_ORDER[(new Date().getDay() + 6) % 7];
         const todayObj = state.weeklyPlan[todayName];
