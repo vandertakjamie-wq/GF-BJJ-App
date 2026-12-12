@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Fight BJJ" />
-  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.5.3</title>
+  <title>Game Fight BJJ — Academy Mat Log & 3D Studio v3.5.4</title>
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -909,7 +909,7 @@
   <div id="welcome-screen" class="app-shell" style="padding: 26px 16px; display: flex; flex-direction: column; justify-content: center;">
     <div style="text-align: center; margin-bottom: 18px;">
       <div id="welcome-logo-slot" style="width: 96px; height: 96px; margin: 0 auto 12px;"></div>
-      <span class="badge badge-red">Game Fight BJJ • V3.5.3</span>
+      <span class="badge badge-red">Game Fight BJJ • V3.5.4</span>
       <h1 id="welcome-heading" class="title-xl" style="margin-top: 8px;">Game Fight Mat Log</h1>
       <p id="welcome-sub" class="subtext" style="margin-top: 4px;">Your personal grappling logbook, 3D studio & dual AI corner coaches.</p>
     </div>
@@ -927,7 +927,7 @@
     <!-- What's New in V3.3 (Collapsible) -->
     <details class="card" style="border-left: 3px solid var(--tatami-hi); padding: 11px 14px;">
       <summary class="row-between" style="cursor: pointer; list-style: none;">
-        <span class="eyebrow" style="color: var(--tatami-hi);">Release Notes • V3.5.3</span>
+        <span class="eyebrow" style="color: var(--tatami-hi);">Release Notes • V3.5.4</span>
         <span class="badge badge-tatami">Expand ▾</span>
       </summary>
       <ul style="padding-left: 16px; font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-top: 9px;">
@@ -1530,6 +1530,14 @@
               <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
             </label>
             <button type="button" class="btn btn-ghost btn-block" style="border-color:rgba(225,29,72,0.5);color:#fda4af;" onclick="wipeAllData()">🗑️ Erase All Device Data</button>
+          </div>
+          <div class="card">
+            <div class="row-between mb-2">
+              <span class="title-md">📁 GitHub Image Filename Guide</span>
+              <span class="badge badge-tatami">images/</span>
+            </div>
+            <p class="subtext mb-2" style="font-size:12px;">Upload guides into your repo's <code>images/</code> folder using <code>&lt;moveId&gt;_&lt;position&gt;.jpg</code> (accepts <code>.jpg</code>, <code>.jpeg</code>, or <code>.png</code>).</p>
+            <div id="asset-filenames-list" style="display:grid;gap:5px;font-size:11.5px;"></div>
           </div>
         </div>
       </section>
@@ -3367,10 +3375,49 @@
       }
     }
 
+    // Registry of planned move+position still guides (all 9 guides generated so far)
+    const PLANNED_STILLS_MAP = {
+      darce_mount: { moveId: "darce", pos: "Mount", file: "images/darce_mount.jpg" },
+      americana_side_control: { moveId: "americana", pos: "Side Control", file: "images/americana_side_control.jpg" },
+      kimura_side_control: { moveId: "kimura", pos: "Side Control", file: "images/kimura_side_control.jpg" },
+      rnc_back_control: { moveId: "rnc", pos: "Back Control", file: "images/rnc_back_control.jpg" },
+      armbar_closed_guard: { moveId: "armbar", pos: "Closed Guard", file: "images/armbar_closed_guard.jpg" },
+      triangle_closed_guard: { moveId: "triangle", pos: "Closed Guard", file: "images/triangle_closed_guard.jpg" },
+      scissor_closed_guard: { moveId: "scissor", pos: "Closed Guard", file: "images/scissor_closed_guard.jpg" },
+      upa_shrimp_mount: { moveId: "upa_shrimp", pos: "Mount", file: "images/upa_shrimp_mount.jpg" },
+      kneecut_pass_half_guard: { moveId: "kneecut_pass", pos: "Half Guard", file: "images/kneecut_pass_half_guard.jpg" }
+    };
+
+    function getDefaultPosForMove(moveObj) {
+      if (!moveObj || !moveObj.positions || !moveObj.positions.length) return "";
+      if (moveFilters.pos !== "All" && moveObj.positions.includes(moveFilters.pos)) return moveFilters.pos;
+      // Prefer a position that already has a planned still guide so it loads immediately
+      for (const p of moveObj.positions) {
+        const k = `${moveObj.id}_${slugifyPosition(p)}`;
+        if (PLANNED_STILLS_MAP[k]) return p;
+      }
+      return moveObj.positions[0];
+    }
+
+    function getStillCandidatePaths(moveId, posSlug) {
+      const list = [];
+      if (posSlug) {
+        list.push(`images/${moveId}_${posSlug}.jpg`);
+        list.push(`images/${moveId}_${posSlug}.jpeg`);
+        list.push(`images/${moveId}_${posSlug}.png`);
+      }
+      list.push(`images/${moveId}.jpg`);
+      list.push(`images/${moveId}.jpeg`);
+      list.push(`images/${moveId}.png`);
+      return list;
+    }
+
     function handleMoveStillError(imgEl, moveId, posSlug) {
-      if (posSlug && !imgEl.dataset.fallbackTried) {
-        imgEl.dataset.fallbackTried = "1";
-        imgEl.src = `images/${moveId}.jpg`;
+      const candidates = getStillCandidatePaths(moveId, posSlug);
+      const nextIdx = Number(imgEl.dataset.tryIdx || "0") + 1;
+      if (nextIdx < candidates.length) {
+        imgEl.dataset.tryIdx = String(nextIdx);
+        imgEl.src = candidates[nextIdx];
         return;
       }
       imgEl.classList.add("hidden");
@@ -3493,7 +3540,7 @@
 
       const stillsPanel = isSolo ? "" : `
         <div id="media-panel-stills" class="stills-panel-box hidden">
-          <img id="move-still-img" class="stills-poster-img" src="${savedStill.url}" alt="${badgeTitle} step-by-step guide" onload="onMoveStillReady('${moveId}', this)" onerror="handleMoveStillError(this, '${moveId}', '${posSlug}')" />
+          <img id="move-still-img" class="stills-poster-img" data-try-idx="0" src="${savedStill.url}" alt="${badgeTitle} step-by-step guide" onload="onMoveStillReady('${moveId}', this)" onerror="handleMoveStillError(this, '${moveId}', '${posSlug}')" />
           <div style="padding:12px;">
             <div class="row-between mb-1">
               <span class="kicker" style="color:#5eead4;">Step-by-Step Visual Guide</span>
@@ -3691,8 +3738,9 @@
         mistakes: ["Pulling guard flat on back without hip angle"]
       },
       { id: "darce", name: "D'Arce & Anaconda Choke Chain", cat: "Submission", rule: "Both", diagram: "choke",
-        positions: ["Half Guard", "Deep Half / Z-Guard", "Side Control", "Turtle"],
+        positions: ["Mount", "Half Guard", "Deep Half / Z-Guard", "Side Control", "Turtle"],
         entries: {
+          "Mount": "From mount, isolate head and arm across chest, thread right arm deep under neck until elbow passes, dismount to the side trapping opponent on their side, lock figure-four to your bicep, walk hips in and squeeze.",
           "Half Guard": "From top half, thread choking arm under near armpit and across back of neck as they frame.",
           "Deep Half / Z-Guard": "Counter Z-guard knee shield by shooting D'Arce over top shoulder.",
           "Side Control": "Shoot underhook/head wrap from top side when partner turns onto side.",
@@ -6478,7 +6526,7 @@
     function openMoveModal(moveId, selectedPos) {
       const m = MOVES_DB.find(x => x.id === moveId);
       if (!m) return;
-      const activePos = selectedPos || (moveFilters.pos !== "All" && m.positions.includes(moveFilters.pos) ? moveFilters.pos : m.positions[0]);
+      const activePos = selectedPos || getDefaultPosForMove(m);
       const hits = state.moveHits[m.id] || { train: 0, comp: 0 };
       const body = document.getElementById("move-modal-body");
       body.dataset.moveId = moveId;
@@ -7715,7 +7763,22 @@
     }
 
     // ==================== STUDY, BASICS, COACH SYNC, ROADMAP, TIMER & RULES ====================
+        function renderAssetFilenamesList() {
+      const box = document.getElementById("asset-filenames-list");
+      if (!box) return;
+      const items = Object.values(PLANNED_STILLS_MAP);
+      box.innerHTML = items.map(it => {
+        const m = MOVES_DB.find(x => x.id === it.moveId);
+        const label = m ? `${m.name} (${it.pos})` : it.file;
+        return `<div class="subcard row-between" style="padding:7px 10px;">
+          <span style="font-weight:700;color:var(--ink);">${label}</span>
+          <code style="color:#5eead4;font-size:11px;">${it.file.replace('images/', '')}</code>
+        </div>`;
+      }).join("");
+    }
+
     function setToolSub(sub, btn) {
+      if (sub === 'backup') renderAssetFilenamesList();
       ["basics", "belts", "teamsync", "study", "timer", "rules", "nogi", "backup"].forEach(s => document.getElementById("tool-" + s).classList.add("hidden"));
       document.getElementById("tool-" + sub).classList.remove("hidden");
       if (btn && btn.parentElement) {
